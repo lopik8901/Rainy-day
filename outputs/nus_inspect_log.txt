@@ -1,0 +1,76 @@
+files: 1827  expected days 2020-2024: 1827  missing: none
+files per year: {2020: 366, 2021: 365, 2022: 365, 2023: 365, 2024: 366}
+most common file sizes (bytes, count): [(2763486, 7), (2870863, 1), (3231298, 1)]
+zip: 10.09 GB compressed, 13.71 GB as .nc files
+
+== structure (first sample) ==
+<xarray.Dataset> Size: 191MB
+Dimensions:   (time: 288, lat: 311, lon: 532)
+Coordinates:
+  * time      (time) int64 2kB 0 5 10 15 20 25 ... 1410 1415 1420 1425 1430 1435
+  * lat       (lat) float64 2kB 1.47 1.469 1.468 1.467 ... 1.191 1.191 1.19
+  * lon       (lon) float64 4kB 103.6 103.6 103.6 103.6 ... 104.1 104.1 104.1
+Data variables:
+    rainfall  (time, lat, lon) float32 191MB nan nan nan nan ... nan nan nan nan
+global attrs: {}
+  rainfall: dtype=float32 attrs={'_FillValue': np.float32(nan)} zlib=True level=4 shuffle=True chunks=(96, 104, 178)
+  lat: dtype=float64 attrs={'_FillValue': np.float64(nan)} zlib=False level=None shuffle=False chunks=None
+  lon: dtype=float64 attrs={'_FillValue': np.float64(nan)} zlib=False level=None shuffle=False chunks=None
+  time: dtype=int64 attrs={'units': 'minutes since 2020-01-01 00:00:00', 'calendar': 'proleptic_gregorian'} zlib=False level=None shuffle=False chunks=None
+
+== 2020-01-01  (2.9 MB on disk, 190.6 MB in memory) ==
+  shape=(288, 311, 532) same grid as first=True time units='minutes since 2020-01-01 00:00:00'
+  time: n=288 first=0 last=1435 all steps 5 min=True
+  NaN share=56.7500%  frames entirely NaN=0  NaN mask constant in time=True
+  min=0.0000 max=6.527 negatives=0 zero share=99.89%
+  wet pixels: smallest=0.00000 median=0.009 p99=2.44 distinct values=20643
+
+== 2020-03-01  (2.8 MB on disk, 190.6 MB in memory) ==
+  shape=(288, 311, 532) same grid as first=True time units='minutes since 2020-03-01 00:00:00'
+  time: n=288 first=0 last=1435 all steps 5 min=True
+  NaN share=56.7500%  frames entirely NaN=0  NaN mask constant in time=True
+  min=0.0000 max=0.000 negatives=0 zero share=100.00%
+
+== 2021-01-10  (60.8 MB on disk, 190.6 MB in memory) ==
+  shape=(288, 311, 532) same grid as first=True time units='minutes since 2021-01-10 00:00:00'
+  time: n=288 first=0 last=1435 all steps 5 min=True
+  NaN share=56.7500%  frames entirely NaN=0  NaN mask constant in time=True
+  min=0.0000 max=7.771 negatives=0 zero share=3.96%
+  wet pixels: smallest=0.00000 median=0.309 p99=2.47 distinct values=14372612
+
+== 2022-07-15  (4.3 MB on disk, 190.6 MB in memory) ==
+  shape=(288, 311, 532) same grid as first=True time units='minutes since 2022-07-15 00:00:00'
+  time: n=288 first=0 last=1435 all steps 5 min=True
+  NaN share=56.7500%  frames entirely NaN=0  NaN mask constant in time=True
+  min=0.0000 max=13.052 negatives=0 zero share=97.99%
+  wet pixels: smallest=0.00000 median=0.046 p99=5.20 distinct values=403611
+
+== 2023-11-30  (25.0 MB on disk, 190.6 MB in memory) ==
+  shape=(288, 311, 532) same grid as first=True time units='minutes since 2023-11-30 00:00:00'
+  time: n=288 first=0 last=1435 all steps 5 min=True
+  NaN share=56.7500%  frames entirely NaN=0  NaN mask constant in time=True
+  min=0.0000 max=32.266 negatives=0 zero share=66.07%
+  wet pixels: smallest=0.00000 median=0.315 p99=4.10 distinct values=6433395
+
+== 2024-12-31  (13.9 MB on disk, 190.6 MB in memory) ==
+  shape=(288, 311, 532) same grid as first=True time units='minutes since 2024-12-31 00:00:00'
+  time: n=288 first=0 last=1435 all steps 5 min=True
+  NaN share=56.7500%  frames entirely NaN=0  NaN mask constant in time=True
+  min=0.0000 max=15.488 negatives=0 zero share=84.07%
+  wet pixels: smallest=0.00000 median=0.141 p99=3.70 distinct values=3193547
+
+== grid ==
+lat 1.46996 -> 1.18961 (311 rows, step 0.000904 deg = 100.0 m, uniform=True)
+lon 103.60544 -> 104.08833 (532 cols, step 0.000909 deg = 101.2 m, uniform=True)
+bounding box (pixel edges): S=1.1892 N=1.4704 W=103.6050 E=104.0888
+size: 31.1 km N-S x 53.8 km E-W
+reach from Changi (1.36, 103.99): north 12.2 km, south 18.9 km, east 11.0 km, west 42.8 km
+one day float32 in memory: 190.6 MB; 1827 days: 348 GB
+pixels that are NaN at some time in any sample day: 56.7500%
+
+== diurnal cycle, April 2022 (domain-mean mm summed per file-hour) ==
+00:2.9 01:5.6 02:10.6 03:6.3 04:2.7 05:5.6 06:11.8 07:9.1 08:8.7 09:10.8 10:10.6 11:17.3 12:7.9 13:8.2 14:20.3 15:16.3 16:16.8 17:21.8 18:17.8 19:7.8 20:5.9 21:2.9 22:0.2 23:0.9
+peak file-hour: 17; all-NaN frames in April 2022: 0
+plot: rainiest 2021-01-10 step 6 (00:30)
+plot: storm 2023-11-30 step 187 (15:35)
+plot: context

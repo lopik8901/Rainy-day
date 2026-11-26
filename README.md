@@ -8,7 +8,8 @@ Status: data inspection only. No models or baselines yet.
 ## Layout
 
 - `scripts/` - Python scripts
-- `data/raw/` - downloaded data (git-ignored)
+- `%USERPROFILE%\rainy-day-data\raw\` - downloaded data, kept outside the
+  repo because the repo folder is OneDrive-synced and the zip is 10 GB
 - `outputs/` - plots and reports
 
 ## Data

@@ -70,6 +70,8 @@ bucket into `sevir\`, then rerun `prep_sevir.py` (it rebuilds the train / valida
 
 - `events` (about 1 minute) writes `results\changi_events.csv`, `results\changi_5a_summary.csv`, `fig_5a_breakdown.png`.
 - `skill` (about 20 minutes) writes `results\changi_skill.csv`, `fig_changi_skill.png`.
+- `.\.venv\Scripts\python scripts\changi.py figure_us` (needs the Phase 4 checkpoint) writes
+  `fig_controller_view_us_sevir.png` and `results\controller_us_skill.csv`.
 - `figure` writes `fig_controller_view_land_arrival.png`, `fig_controller_view_sea_arrival.png`,
   `results\controller_examples.csv`. It needs the two files from the steps before.
 

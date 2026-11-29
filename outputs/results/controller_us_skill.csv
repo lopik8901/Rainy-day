@@ -1,0 +1,14 @@
+part,method,lead_min,n,hits,misses,false_alarms,POD,FAR
+"box state, SEVIR test",simvp,5,1578,567,81,1,0.875,0.0018
+"box state, SEVIR test",simvp,10,1578,530,88,13,0.8576,0.0239
+"box state, SEVIR test",simvp,15,1578,476,124,24,0.7933,0.048
+"box state, SEVIR test",simvp,20,1578,407,164,31,0.7128,0.0708
+"box state, SEVIR test",simvp,25,1578,369,189,37,0.6613,0.0911
+"box state, SEVIR test",simvp,30,1578,321,232,42,0.5805,0.1157
+"box state, SEVIR test",simvp,35,1578,285,251,51,0.5317,0.1518
+"box state, SEVIR test",simvp,40,1578,263,295,51,0.4713,0.1624
+"box state, SEVIR test",simvp,45,1578,258,327,50,0.441,0.1623
+"box state, SEVIR test",simvp,50,1578,273,353,33,0.4361,0.1078
+"box state, SEVIR test",simvp,55,1578,258,378,24,0.4057,0.0851
+"box state, SEVIR test",simvp,60,1578,239,385,24,0.383,0.0913
+onsets warned within 60 min,simvp,,454,192,262,,,

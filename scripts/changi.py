@@ -3,6 +3,7 @@
   python scripts/changi.py events     5a: find heavy-rain events at Changi and classify how they arrived
   python scripts/changi.py skill      5b: baseline skill at the Changi box, overall (2024) and by 5a class (all years)
   python scripts/changi.py figure     controller-style example figures for two 2024 events (needs both steps above)
+  python scripts/changi.py figure_us  the same figure for one US storm (SEVIR test set, trained SimVP)
 
 Definitions (all placeholders, chosen from the data; see outputs/PROGRESS.md):
 - Changi box: land cells within 5 km east-west and north-south of 1.36 N, 103.99 E (266 cells of 500 m).
@@ -293,22 +294,30 @@ STYLE = {"Clear": ("#dff0e0", "#1e5a2a"), "Rain": ("#fbe8c4", "#7a4a00"), "Heavy
 FULL = {"N": "North", "NE": "North-east", "E": "East", "SE": "South-east", "S": "South", "SW": "South-west", "W": "West", "NW": "North-west"}
 
 
-def areas():
-    """[(label, cell mask, share of the area that is observed land)]: the airfield box, then sectors around it."""
-    dist, bearing = np.hypot(EAST, NORTH), (np.degrees(np.arctan2(EAST, NORTH)) + 360) % 360
-    out = [("Airfield (5 km box)", BOX, 1.0)]
-    for d, r0, r1 in [("W", 5, 20), ("W", 20, 40), ("SW", 5, 20), ("NW", 5, 20), ("NE", 5, 20), ("N", 5, 20), ("E", 5, 20), ("SE", 5, 20), ("S", 5, 20)]:
-        sec = MASK & ~BOX & (dist > r0) & (dist <= r1) & (((bearing - COMPASS.index(d) * 45 + 22.5) % 360) < 45)
-        seen = sec.sum() * CELL_E * CELL_N / (np.pi * (r1 ** 2 - r0 ** 2) / 8)
-        out.append((f"{FULL[d]} {r0}-{r1} km", sec, min(float(seen), 1.0)))
+def areas(cfg, sectors):
+    """[(label, cell mask, share of the area that is observed)]: the site box, then sectors (direction, km from, km to)."""
+    east, north, mask = cfg["east"], cfg["north"], cfg["mask"]
+    dist, bearing = np.hypot(east, north), (np.degrees(np.arctan2(east, north)) + 360) % 360
+    cell = abs((east[0, 1] - east[0, 0]) * (north[0, 0] - north[1, 0]))
+    out = [(cfg["site"], cfg["box"], 1.0)]
+    for d, r0, r1 in sectors:
+        sec = mask & ~cfg["box"] & (dist > r0) & (dist <= r1) & (((bearing - COMPASS.index(d) * 45 + 22.5) % 360) < 45)
+        out.append((f"{FULL[d]} {r0}-{r1} km", sec, min(float(sec.sum() * cell / (np.pi * (r1 ** 2 - r0 ** 2) / 8)), 1.0)))
     return out
 
 
-def state(frame, cells, seen):
+def state(frame, cells, seen, cfg):
     if seen < MIN_SEEN:
         return "No data"
     v = np.percentile(frame[cells], PCT)
-    return "Heavy" if v >= HEAVY else "Rain" if v >= RAIN else "Clear"
+    return "Heavy" if v >= cfg["heavy"] else "Rain" if v >= cfg["rain"] else "Clear"
+
+
+NUS_CFG = dict(unit="mm/h", heavy=HEAVY, rain=RAIN, mask=MASK, east=EAST, north=NORTH, box=BOX, half=HALF_KM, rings=(20, 40), vmax=60,
+               site="Airfield (5 km box)", place="airfield", origin="Changi", cells="observed 500 m cells (land only)",
+               tested="every 5-minute issue time in 2024", tested_short="2024 testing",
+               method="extrapolation, correlation motion" if FIG_METHOD == "correlation" else "optical-flow extrapolation")
+NUS_SECTORS = [("W", 5, 20), ("W", 20, 40), ("SW", 5, 20), ("NW", 5, 20), ("NE", 5, 20), ("N", 5, 20), ("E", 5, 20), ("SE", 5, 20), ("S", 5, 20)]
 
 
 def forecast(issue):
@@ -320,50 +329,44 @@ def forecast(issue):
     return fc, unk, float(np.hypot(ve, vn)) * 12, compass(-ve, -vn)
 
 
-def controller(k, tag, why):
+def draw(tag, header, why, obs, fc, unk, speed, came_from, ar, pct, cfg):
+    """One controller-style figure. obs[13] = issue frame and the 12 after it; fc[12], unk[12] = forecast and its unseen-inflow cells;
+    pct(lead_min, 'POD' | 'FAR') = tested hit / false-alarm percentage of this method at the site box."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
 
-    issue = k - 6  # issued 30 minutes before the observed onset
-    fc, unk, speed, came_from = forecast(issue)
-    obs = get(issue, issue + N_OUT + 1)
-    ar = areas()
+    box, mask, east, north, place = cfg["box"], cfg["mask"], cfg["east"], cfg["north"], cfg["place"]
     cols = [("Now", None), ("+15 min", 2), ("+30 min", 5), ("+45 min", 8), ("+60 min", 11)]
-    skill_rows = {int(r["lead_min"]): r for r in csv.DictReader(open(OUT / "results" / "changi_skill.csv"))
-                  if r["part"].startswith("box state") and r["method"] == FIG_METHOD}
-    pct = lambda L, key: round(100 * float(skill_rows[L][key]))
 
-    # headline, from the airfield row of the forecast at every 5-minute step
-    air = [state(f, BOX, 1.0) for f in fc]
-    now = state(obs[0], BOX, 1.0)
+    # headline, from the site row of the forecast at every 5-minute step
+    air = [state(f, box, 1.0, cfg) for f in fc]
+    now = state(obs[0], box, 1.0, cfg)
     if "Heavy" in air:
         first = air.index("Heavy")
         lead = 5 * (first + 1)
         run = next((i for i in range(first, N_OUT) if air[i] != "Heavy"), N_OUT) - first
         pod, far = pct(lead, "POD"), pct(lead, "FAR")
         conf = "high" if pod >= 70 and far <= 30 else "low" if pod < 40 or far > 60 else "medium"
-        head, worst = f"Heavy rain likely at airfield in about {lead} min", "Heavy"
+        head, worst = f"Heavy rain likely at {place} in about {lead} min", "Heavy"
         second = (f"Approaching from the {FULL[came_from].lower()} at about {speed:.0f} km/h" if speed >= 5 else "Little movement") + \
                  f"  |  expected to last {'at least ' if first + run == N_OUT else 'about '}{5 * run} min  |  confidence: {conf}"
     else:
         worst = "Rain" if "Rain" in air or now == "Rain" else "Clear"
-        head = ("Rain at airfield now, no heavy rain forecast in the next 60 min" if now == "Rain" else
-                f"Rain likely at airfield in about {5 * (air.index('Rain') + 1)} min, not heavy" if worst == "Rain" else
-                "No rain forecast at airfield in the next 60 min")
-        second = f"Caution: in 2024 testing this method missed {100 - pct(30, 'POD')}% of heavy-rain periods 30 min ahead"
-        if unk[5][BOX].mean() >= 0.25:
-            second += f"  |  {100 * unk[5][BOX].mean():.0f}% of the airfield's inflow at +30 min comes from unobserved sea"
+        head = (f"Rain at {place} now, no heavy rain forecast in the next 60 min" if now == "Rain" else
+                f"Rain likely at {place} in about {5 * (air.index('Rain') + 1)} min, not heavy" if worst == "Rain" else
+                f"No rain forecast at {place} in the next 60 min")
+        second = f"Caution: in {cfg['tested_short']} this method missed {100 - pct(30, 'POD')}% of heavy-rain periods 30 min ahead"
+        if unk[5][box].mean() >= 0.25:
+            second += f"  |  {100 * unk[5][box].mean():.0f}% of the {place}'s inflow at +30 min comes from unobserved sea"
 
-    d = dt.date.fromisoformat(DAYS[issue // 288].stem)
-    when = f"{issue % 288 // 12:02d}:{issue % 288 % 12 * 5:02d}, {d.day} {d.strftime('%b %Y')}"
     plt.rcParams["font.family"] = "sans-serif"
     fig = plt.figure(figsize=(15, 13), facecolor="white")
     ax = fig.add_axes([0.02, 0.01, 0.66, 0.98])
     ax.set_xlim(0, 100); ax.set_ylim(100, 0); ax.axis("off")
-    ax.text(0, 1.5, f"Issued {when} (data clock, assumed Singapore time)   |   Example from test data   |   "
-            "Illustration from historical data; areas and thresholds are placeholders", fontsize=8.5, color="#666666", va="center")
+    ax.text(0, 1.5, f"{header}   |   Example from test data   |   Illustration from historical data; areas and thresholds are placeholders",
+            fontsize=8.5, color="#666666", va="center")
     bg, fg = STYLE[worst]
     ax.add_patch(FancyBboxPatch((0.5, 3.5), 99, 7, boxstyle="round,pad=0.2,rounding_size=1", fc=bg, ec=fg, lw=1.2))
     ax.text(2.5, 6, head, fontsize=17, color=fg, weight="bold", va="center")
@@ -389,23 +392,23 @@ def controller(k, tag, why):
 
     def fc_cell(cells, seen, L):
         if L is None:
-            return state(obs[0], cells, seen), ""
-        st, u = state(fc[L], cells, seen), unk[L][cells].mean() if seen >= MIN_SEEN else 0
+            return state(obs[0], cells, seen, cfg), ""
+        st, u = state(fc[L], cells, seen, cfg), unk[L][cells].mean() if seen >= MIN_SEEN else 0
         return st, f"{100 * u:.0f}% of inflow unseen" if u >= 0.25 else ""
 
-    name = "extrapolation, correlation motion" if FIG_METHOD == "correlation" else "optical-flow extrapolation"
-    grid(13.5, f"Forecast ({name})", fc_cell)
+    grid(13.5, f"Forecast ({cfg['method']})", fc_cell)
     for j, (_, L) in enumerate(cols):
         txt = "observed" if L is None else f"hit {pct(5 * (L + 1), 'POD')}%, false alarm {pct(5 * (L + 1), 'FAR')}%"
         ax.text(x0 + j * cw + cw / 2 - 0.4, 17.2, txt, fontsize=7.5, ha="center", va="center", color="#666666")
-    grid(54.5, "What actually happened (observed)", lambda cells, seen, L: (state(obs[0 if L is None else L + 1], cells, seen), ""))
+    grid(54.5, "What actually happened (observed)", lambda cells, seen, L: (state(obs[0 if L is None else L + 1], cells, seen, cfg), ""))
 
-    for j, (st, text) in enumerate([("Clear", f"below {RAIN:g} mm/h"), ("Rain", f"{RAIN:g} to {HEAVY:g} mm/h"), ("Heavy", f"{HEAVY:g} mm/h or more"),
+    u, hv, rn = cfg["unit"], cfg["heavy"], cfg["rain"]
+    for j, (st, text) in enumerate([("Clear", f"below {rn:g} {u}"), ("Rain", f"{rn:g} to {hv:g} {u}"), ("Heavy", f"{hv:g} {u} or more"),
                                     ("No data", f"under {100 * MIN_SEEN:.0f}% of area observed")]):
         ax.add_patch(FancyBboxPatch((0.5 + j * 25, 92.6), 3, 1.6, boxstyle="round,pad=0.1,rounding_size=0.4", fc=STYLE[st][0], ec="none"))
         ax.text(4.5 + j * 25, 93.4, f"{st}: {text}", fontsize=8.5, va="center", color=STYLE[st][1])
-    notes = [f"State of an area = rain rate exceeded by the wettest 10% of its observed 500 m cells (land only). \"% seen\" = share of the sector that is observed land.",
-             f"Hit and false-alarm figures: heavy rain at the airfield box, this method, every 5-minute issue time in 2024 (hit = share of heavy periods forecast; "
+    notes = [f"State of an area = level exceeded by the wettest 10% of its {cfg['cells']}. \"% seen\" = share of the sector that is observed.",
+             f"Hit and false-alarm figures: heavy rain at the {place} box, this method, {cfg['tested']} (hit = share of heavy periods forecast; "
              f"false alarm = share of heavy forecasts that were wrong).",
              "Confidence word: high if hit >= 70% and false alarm <= 30%, low if hit < 40% or false alarm > 60%, otherwise medium (placeholder rule).",
              "Thunderstorm state needs lightning data, not yet included.",
@@ -413,23 +416,37 @@ def controller(k, tag, why):
     for i, t in enumerate(notes):
         ax.text(0, 95.3 + i * 1.05, t, fontsize=7.2, color="#666666", va="center")
 
+    ce, cn = abs(east[0, 1] - east[0, 0]), abs(north[0, 0] - north[1, 0])
+    r_in, r_out = cfg["rings"][0] * 0.35, cfg["rings"][-1]
     for i, (title, frame) in enumerate([("Forecast at +30 min", fc[5]), ("Observed at +30 min", obs[6])]):
         m = fig.add_axes([0.70, 0.56 - i * 0.30, 0.26, 0.24])
-        im = m.imshow(np.where(MASK, frame, np.nan), cmap="turbo", vmin=0, vmax=60, origin="upper",
-                      extent=[EAST.min() - CELL_E / 2, EAST.max() + CELL_E / 2, NORTH.min() - CELL_N / 2, NORTH.max() + CELL_N / 2])
+        im = m.imshow(np.where(mask, frame, np.nan), cmap="turbo", vmin=0, vmax=cfg["vmax"], origin="upper",
+                      extent=[east.min() - ce / 2, east.max() + ce / 2, north.min() - cn / 2, north.max() + cn / 2])
         m.set_facecolor("#e3e3e3")
-        m.add_patch(Rectangle((-HALF_KM, -HALF_KM), 2 * HALF_KM, 2 * HALF_KM, fill=False, ec="black", lw=1.3))
-        for r in (20, 40):
+        m.add_patch(Rectangle((-cfg["half"], -cfg["half"]), 2 * cfg["half"], 2 * cfg["half"], fill=False, ec="black", lw=1.3))
+        for r in cfg["rings"]:
             m.add_patch(Circle((0, 0), r, fill=False, ec="black", lw=0.6, ls="--"))
-        for b in np.radians(np.arange(22.5, 360, 45)):
-            m.plot([7 * np.sin(b), 40 * np.sin(b)], [7 * np.cos(b), 40 * np.cos(b)], color="black", lw=0.5, ls="--")
-        m.set_xlim(EAST.min(), EAST.max()); m.set_ylim(NORTH.min(), NORTH.max())
-        m.set_title(f"{title} (mm/h, grey = no data)", fontsize=9)
-        m.set_xlabel("km east of Changi", fontsize=7); m.tick_params(labelsize=7)
+        for bb in np.radians(np.arange(22.5, 360, 45)):
+            m.plot([r_in * np.sin(bb), r_out * np.sin(bb)], [r_in * np.cos(bb), r_out * np.cos(bb)], color="black", lw=0.5, ls="--")
+        m.set_xlim(east.min(), east.max()); m.set_ylim(north.min(), north.max())
+        m.set_title(f"{title} ({u}, grey = no data)", fontsize=9)
+        m.set_xlabel(f"km east of {cfg['origin']}", fontsize=7); m.tick_params(labelsize=7)
         fig.colorbar(im, ax=m, fraction=0.03, pad=0.02).ax.tick_params(labelsize=7)
     fig.savefig(OUT / f"fig_controller_view_{tag}.png", dpi=120)
     plt.close(fig)
-    print(tag, when, "|", head, "|", second)
+    print(tag, "|", head, "|", second)
+    return head, second
+
+
+def controller(k, tag, why):
+    issue = k - 6  # issued 30 minutes before the observed onset
+    fc, unk, speed, came_from = forecast(issue)
+    rows = {int(r["lead_min"]): r for r in csv.DictReader(open(OUT / "results" / "changi_skill.csv"))
+            if r["part"].startswith("box state") and r["method"] == FIG_METHOD}
+    d = dt.date.fromisoformat(DAYS[issue // 288].stem)
+    when = f"{issue % 288 // 12:02d}:{issue % 288 % 12 * 5:02d}, {d.day} {d.strftime('%b %Y')}"
+    head, second = draw(tag, f"Issued {when} (data clock, assumed Singapore time)", why, get(issue, issue + N_OUT + 1), fc, unk, speed, came_from,
+                        areas(NUS_CFG, NUS_SECTORS), lambda L, key: round(100 * float(rows[L][key])), NUS_CFG)
     return [tag, str(d), when, int(k), head, second, why]
 
 
@@ -437,7 +454,7 @@ def figure():
     ev = [e for e in csv.DictReader(open(OUT / "results" / "changi_events.csv")) if e["year"] == "2024"]
 
     def warned(e):
-        return any(state(f, BOX, 1.0) == "Heavy" for f in forecast(int(e["k"]) - 6)[0])
+        return any(state(f, BOX, 1.0, NUS_CFG) == "Heavy" for f in forecast(int(e["k"]) - 6)[0])
 
     picks = []
     for tag, cls, want in (("land_arrival", "land", True), ("sea_arrival", "sea", False)):
@@ -451,6 +468,47 @@ def figure():
         csv.writer(f).writerows([["figure", "date", "issued", "onset_frame", "headline", "second_line", "how_chosen"], *picks])
 
 
+def figure_us():
+    """The same figure for one US storm from the SEVIR test set, forecast by the trained SimVP.
+    SEVIR patches are not tied to an airport: the centre of the 384 km patch stands in for one."""
+    from baselines import samples, simvp_forecaster
+
+    north, east = np.meshgrid((47.5 - np.arange(96)) * 4.0, (np.arange(96) - 47.5) * 4.0, indexing="ij")
+    cfg = dict(unit="VIL px", heavy=133.0, rain=16.0, mask=np.ones((96, 96), bool), east=east, north=north, half=8.0, rings=(60, 120), vmax=200,
+               box=(np.abs(east) <= 8) & (np.abs(north) <= 8), site="Site (16 km box)", place="site", origin="patch centre",
+               cells="4 km cells", tested="all 1,578 SEVIR test windows (Jul to Sep 2019)", tested_short="testing on 2019 US storms",
+               method="SimVP, trained on 2017 US storms")
+    box, model = cfg["box"], simvp_forecaster("sevir")
+    heavy = lambda f: np.percentile(f[:, box], PCT, axis=1) >= cfg["heavy"]
+    index = [r for r in csv.DictReader(open(ROOT / "proc/sevir/index.csv")) if r["split"] == "test"]
+    tab, onsets = np.zeros((N_OUT, 3), int), []
+    for n, (x, _) in enumerate(samples("sevir")):
+        f, o = heavy(model(x[:N_IN])), heavy(x[N_IN:])
+        tab += np.stack([f & o, ~f & o, f & ~o], 1)
+        if o.any() and not heavy(x[N_IN - 1:N_IN])[0]:  # heavy rain reaches the box during the hour after issue
+            onsets.append((bool(f.any()), float(np.percentile(x[N_IN:][:, box], PCT, axis=1).max()), n))
+    rows = [["part", "method", "lead_min", "n", "hits", "misses", "false_alarms", "POD", "FAR"]]
+    for L, (h, mi, fa) in enumerate(tab.tolist()):
+        rows.append(["box state, SEVIR test", "simvp", 5 * (L + 1), len(index), h, mi, fa, round(h / max(h + mi, 1), 4), round(fa / max(h + fa, 1), 4)])
+    rows.append(["onsets warned within 60 min", "simvp", "", len(onsets), sum(w for w, _, _ in onsets), sum(not w for w, _, _ in onsets), "", "", ""])
+    with open(OUT / "results" / "controller_us_skill.csv", "w", newline="") as f:
+        csv.writer(f).writerows(rows)
+    print(rows[-1], [(r[2], r[7], r[8]) for r in rows[1:-1] if r[2] in (15, 30, 45, 60)])
+
+    warned_n = sum(w for w, _, _ in onsets)
+    _, _, n = max(o for o in onsets if o[0])  # strongest onset the model warned of
+    x = next(x for i, (x, _) in enumerate(samples("sevir")) if i == n)
+    v = flow(x[:N_IN], cfg["mask"], False)[0]  # direction and speed for the headline only (Lucas-Kanade works on this data)
+    ve, vn = v[0][box].mean() * 4.0, -v[1][box].mean() * 4.0
+    r = index[n]
+    why = (f"SEVIR event {r['id']} ({r['event_type'] or 'no type'}), window starting at frame {r['start']}. Chosen as the strongest of the "
+           f"{warned_n} of {len(onsets)} test windows with a heavy-rain onset at the site where the forecast did warn of heavy rain.")
+    pct = lambda L, key: round(100 * rows[L // 5][7 if key == "POD" else 8])
+    draw("us_sevir", f"Issued at frame 13 of SEVIR event {r['id']} (event time {r['time_utc']} UTC)", why, x[N_IN - 1:], model(x[:N_IN]),
+         np.zeros((N_OUT, 96, 96), bool), float(np.hypot(ve, vn)) * 12, compass(-ve, -vn),
+         areas(cfg, [(d, 8, 60) for d in COMPASS]), pct, cfg)
+
+
 if __name__ == "__main__":
     # self-check: a blob moving 2 cells east per step has an upstream point to the west, and the compass agrees
     yy, xx = np.mgrid[:64, :112]
@@ -459,4 +517,4 @@ if __name__ == "__main__":
     assert v[0, 0, 0] == 2 and v[1, 0, 0] == 0, v[:, 0, 0]
     assert compass(-1, 0) == "W" and compass(0, 1) == "N" and compass(1, -1) == "SE"
     assert classify(np.zeros((64, 112)), 0, 0, 0, SIG) == "in_place" and classify(np.zeros((64, 112)), 12, 0, 12, SIG) == "sea"
-    {"events": events, "skill": skill, "figure": figure}[sys.argv[1]]()
+    {"events": events, "skill": skill, "figure": figure, "figure_us": figure_us}[sys.argv[1]]()

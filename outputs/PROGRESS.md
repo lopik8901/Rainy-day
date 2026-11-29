@@ -142,6 +142,16 @@ start of the record (none dropped in practice beyond the first two hours); any d
   "Clear" at the airfield while heavy rain arrived.
 - Sectors with under 25% observed land show "No data" (north-east, north, east, south-east,
   south). Forecast cells note when 25% or more of their inflow was unobserved.
+- `fig_controller_view_us_sevir.png`: the same layout for one US storm (SEVIR test event S852247,
+  12 Sep 2019), forecast by the trained SimVP. SEVIR patches are not tied to an airport, so the
+  centre of the 384 km patch stands in as the "site" (16 km box, 4 km cells), with eight fully
+  observed sectors from 8 to 60 km. States use VIL pixel levels (rain 16, heavy 133), not mm/h.
+  SimVP forecast heavy rain at the site in 45 minutes and it arrived in 45. Over all 1,578 test
+  windows its hit / false-alarm rates for "site is heavy" are 79% / 5% at 15 minutes, 58% / 12%
+  at 30 and 38% / 9% at 60 (`results/controller_us_skill.csv`); it warned of 192 of the 454
+  windows with a heavy-rain onset, and the figure shows the strongest of those 192. These US
+  numbers are for SimVP and are not comparable with the Singapore baseline numbers: different
+  data, units, cell size and method.
 - The hit and false-alarm row uses the 2024 box-level numbers above. Selection rules and
   headlines are in `results/controller_examples.csv`.
 

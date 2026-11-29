@@ -1,4 +1,4 @@
-# Reproduce (Phases 0 to 4)
+# Reproduce (Phases 0 to 6)
 
 Run from the repo root in PowerShell. Data goes to `%USERPROFILE%\rainy-day-data\`
 (override with the `RAINY_DATA_DIR` environment variable).
@@ -59,4 +59,28 @@ bucket into `sevir\`, then rerun `prep_sevir.py` (it rebuilds the train / valida
 - The last command writes `outputs\results\scores_sevir.csv`, `outputs\fig_scores_sevir.png`
   and `outputs\fig_examples_scores_sevir.png`.
 - If a run dies with "An Application Control policy has blocked this file", run it again.
+
+## Phase 5: Changi analysis (NUS data) and controller-style figures
+
+```
+.\.venv\Scripts\python scripts\changi.py events
+.\.venv\Scripts\python scripts\changi.py skill
+.\.venv\Scripts\python scripts\changi.py figure
+```
+
+- `events` (about 1 minute) writes `results\changi_events.csv`, `results\changi_5a_summary.csv`, `fig_5a_breakdown.png`.
+- `skill` (about 20 minutes) writes `results\changi_skill.csv`, `fig_changi_skill.png`.
+- `figure` writes `fig_controller_view_land_arrival.png`, `fig_controller_view_sea_arrival.png`,
+  `results\controller_examples.csv`. It needs the two files from the steps before.
+
+## Phase 6: timings
+
+```
+.\.venv\Scripts\python scripts\train.py bench
+.\.venv\Scripts\python scripts\train.py bench 64 112 16
+.\.venv\Scripts\python scripts\train.py bench 384 384 1
+.\.venv\Scripts\python scripts\train.py bench 384 384 2
+```
+
+The arithmetic built on these is in `results\resource_estimate.csv`.
 

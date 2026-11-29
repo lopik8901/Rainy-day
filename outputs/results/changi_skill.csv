@@ -1,0 +1,128 @@
+part,method,lead_min,group,n,hits,misses,false_alarms,POD,FAR,CSI
+event onsets,"lagrangian, hit at onset",15,all,516,2,514,,0.0039,,
+event onsets,"lagrangian, warned within 60 min",15,all,516,14,502,,0.0271,,
+event onsets,"lagrangian, unknown-source share of box at onset",15,all,516,,,,0.0898,,
+event onsets,"correlation, hit at onset",15,all,516,27,489,,0.0523,,
+event onsets,"correlation, warned within 60 min",15,all,516,68,448,,0.1318,,
+event onsets,"correlation, unknown-source share of box at onset",15,all,516,,,,0.3454,,
+event onsets,"lagrangian, hit at onset",15,land,307,1,306,,0.0033,,
+event onsets,"lagrangian, warned within 60 min",15,land,307,11,296,,0.0358,,
+event onsets,"lagrangian, unknown-source share of box at onset",15,land,307,,,,0.0722,,
+event onsets,"correlation, hit at onset",15,land,307,24,283,,0.0782,,
+event onsets,"correlation, warned within 60 min",15,land,307,55,252,,0.1792,,
+event onsets,"correlation, unknown-source share of box at onset",15,land,307,,,,0.2901,,
+event onsets,"lagrangian, hit at onset",15,sea,152,1,151,,0.0066,,
+event onsets,"lagrangian, warned within 60 min",15,sea,152,3,149,,0.0197,,
+event onsets,"lagrangian, unknown-source share of box at onset",15,sea,152,,,,0.1307,,
+event onsets,"correlation, hit at onset",15,sea,152,1,151,,0.0066,,
+event onsets,"correlation, warned within 60 min",15,sea,152,9,143,,0.0592,,
+event onsets,"correlation, unknown-source share of box at onset",15,sea,152,,,,0.4795,,
+event onsets,"lagrangian, hit at onset",15,in_place,57,0,57,,0.0,,
+event onsets,"lagrangian, warned within 60 min",15,in_place,57,0,57,,0.0,,
+event onsets,"lagrangian, unknown-source share of box at onset",15,in_place,57,,,,0.0755,,
+event onsets,"correlation, hit at onset",15,in_place,57,2,55,,0.0351,,
+event onsets,"correlation, warned within 60 min",15,in_place,57,4,53,,0.0702,,
+event onsets,"correlation, unknown-source share of box at onset",15,in_place,57,,,,0.2855,,
+event onsets,"lagrangian, hit at onset",15,"all, 2024 only",103,0,103,,0.0,,
+event onsets,"lagrangian, warned within 60 min",15,"all, 2024 only",103,5,98,,0.0485,,
+event onsets,"lagrangian, unknown-source share of box at onset",15,"all, 2024 only",103,,,,0.1104,,
+event onsets,"correlation, hit at onset",15,"all, 2024 only",103,2,101,,0.0194,,
+event onsets,"correlation, warned within 60 min",15,"all, 2024 only",103,10,93,,0.0971,,
+event onsets,"correlation, unknown-source share of box at onset",15,"all, 2024 only",103,,,,0.3416,,
+event onsets,"lagrangian, hit at onset",30,all,516,1,515,,0.0019,,
+event onsets,"lagrangian, warned within 60 min",30,all,516,2,514,,0.0039,,
+event onsets,"lagrangian, unknown-source share of box at onset",30,all,516,,,,0.1502,,
+event onsets,"correlation, hit at onset",30,all,516,7,509,,0.0136,,
+event onsets,"correlation, warned within 60 min",30,all,516,39,477,,0.0756,,
+event onsets,"correlation, unknown-source share of box at onset",30,all,516,,,,0.455,,
+event onsets,"lagrangian, hit at onset",30,land,139,0,139,,0.0,,
+event onsets,"lagrangian, warned within 60 min",30,land,139,1,138,,0.0072,,
+event onsets,"lagrangian, unknown-source share of box at onset",30,land,139,,,,0.1139,,
+event onsets,"correlation, hit at onset",30,land,139,6,133,,0.0432,,
+event onsets,"correlation, warned within 60 min",30,land,139,24,115,,0.1727,,
+event onsets,"correlation, unknown-source share of box at onset",30,land,139,,,,0.3486,,
+event onsets,"lagrangian, hit at onset",30,sea,271,1,270,,0.0037,,
+event onsets,"lagrangian, warned within 60 min",30,sea,271,1,270,,0.0037,,
+event onsets,"lagrangian, unknown-source share of box at onset",30,sea,271,,,,0.1813,,
+event onsets,"correlation, hit at onset",30,sea,271,1,270,,0.0037,,
+event onsets,"correlation, warned within 60 min",30,sea,271,9,262,,0.0332,,
+event onsets,"correlation, unknown-source share of box at onset",30,sea,271,,,,0.5581,,
+event onsets,"lagrangian, hit at onset",30,in_place,106,0,106,,0.0,,
+event onsets,"lagrangian, warned within 60 min",30,in_place,106,0,106,,0.0,,
+event onsets,"lagrangian, unknown-source share of box at onset",30,in_place,106,,,,0.118,,
+event onsets,"correlation, hit at onset",30,in_place,106,0,106,,0.0,,
+event onsets,"correlation, warned within 60 min",30,in_place,106,6,100,,0.0566,,
+event onsets,"correlation, unknown-source share of box at onset",30,in_place,106,,,,0.3309,,
+event onsets,"lagrangian, hit at onset",30,"all, 2024 only",103,0,103,,0.0,,
+event onsets,"lagrangian, warned within 60 min",30,"all, 2024 only",103,0,103,,0.0,,
+event onsets,"lagrangian, unknown-source share of box at onset",30,"all, 2024 only",103,,,,0.2017,,
+event onsets,"correlation, hit at onset",30,"all, 2024 only",103,1,102,,0.0097,,
+event onsets,"correlation, warned within 60 min",30,"all, 2024 only",103,4,99,,0.0388,,
+event onsets,"correlation, unknown-source share of box at onset",30,"all, 2024 only",103,,,,0.4603,,
+event onsets,"lagrangian, hit at onset",60,all,516,0,516,,0.0,,
+event onsets,"lagrangian, warned within 60 min",60,all,516,0,516,,0.0,,
+event onsets,"lagrangian, unknown-source share of box at onset",60,all,516,,,,0.2457,,
+event onsets,"correlation, hit at onset",60,all,516,5,511,,0.0097,,
+event onsets,"correlation, warned within 60 min",60,all,516,9,507,,0.0174,,
+event onsets,"correlation, unknown-source share of box at onset",60,all,516,,,,0.5701,,
+event onsets,"lagrangian, hit at onset",60,land,42,0,42,,0.0,,
+event onsets,"lagrangian, warned within 60 min",60,land,42,0,42,,0.0,,
+event onsets,"lagrangian, unknown-source share of box at onset",60,land,42,,,,0.1822,,
+event onsets,"correlation, hit at onset",60,land,42,1,41,,0.0238,,
+event onsets,"correlation, warned within 60 min",60,land,42,3,39,,0.0714,,
+event onsets,"correlation, unknown-source share of box at onset",60,land,42,,,,0.47,,
+event onsets,"lagrangian, hit at onset",60,sea,349,0,349,,0.0,,
+event onsets,"lagrangian, warned within 60 min",60,sea,349,0,349,,0.0,,
+event onsets,"lagrangian, unknown-source share of box at onset",60,sea,349,,,,0.2842,,
+event onsets,"correlation, hit at onset",60,sea,349,2,347,,0.0057,,
+event onsets,"correlation, warned within 60 min",60,sea,349,3,346,,0.0086,,
+event onsets,"correlation, unknown-source share of box at onset",60,sea,349,,,,0.6217,,
+event onsets,"lagrangian, hit at onset",60,in_place,125,0,125,,0.0,,
+event onsets,"lagrangian, warned within 60 min",60,in_place,125,0,125,,0.0,,
+event onsets,"lagrangian, unknown-source share of box at onset",60,in_place,125,,,,0.1595,,
+event onsets,"correlation, hit at onset",60,in_place,125,2,123,,0.016,,
+event onsets,"correlation, warned within 60 min",60,in_place,125,3,122,,0.024,,
+event onsets,"correlation, unknown-source share of box at onset",60,in_place,125,,,,0.4595,,
+event onsets,"lagrangian, hit at onset",60,"all, 2024 only",103,0,103,,0.0,,
+event onsets,"lagrangian, warned within 60 min",60,"all, 2024 only",103,0,103,,0.0,,
+event onsets,"lagrangian, unknown-source share of box at onset",60,"all, 2024 only",103,,,,0.3172,,
+event onsets,"correlation, hit at onset",60,"all, 2024 only",103,0,103,,0.0,,
+event onsets,"correlation, warned within 60 min",60,"all, 2024 only",103,0,103,,0.0,,
+event onsets,"correlation, unknown-source share of box at onset",60,"all, 2024 only",103,,,,0.6985,,
+event onsets,"persistence, hit at onset",any,all,516,0,516,,0.0,,
+"box state, 2024, all issue times",persistence,5,all,105396,332,146,146,0.6946,0.3054,0.5321
+"box state, 2024, all issue times",persistence,10,all,105396,271,207,207,0.5669,0.4331,0.3956
+"box state, 2024, all issue times",persistence,15,all,105396,224,254,254,0.4686,0.5314,0.306
+"box state, 2024, all issue times",persistence,20,all,105396,176,302,302,0.3682,0.6318,0.2256
+"box state, 2024, all issue times",persistence,25,all,105396,136,342,342,0.2845,0.7155,0.1659
+"box state, 2024, all issue times",persistence,30,all,105396,103,375,375,0.2155,0.7845,0.1208
+"box state, 2024, all issue times",persistence,35,all,105396,76,402,402,0.159,0.841,0.0864
+"box state, 2024, all issue times",persistence,40,all,105396,54,424,424,0.113,0.887,0.0599
+"box state, 2024, all issue times",persistence,45,all,105396,43,435,435,0.09,0.91,0.0471
+"box state, 2024, all issue times",persistence,50,all,105396,36,442,442,0.0753,0.9247,0.0391
+"box state, 2024, all issue times",persistence,55,all,105396,32,446,446,0.0669,0.9331,0.0346
+"box state, 2024, all issue times",persistence,60,all,105396,27,451,451,0.0565,0.9435,0.0291
+"box state, 2024, all issue times",lagrangian,5,all,105396,329,149,137,0.6883,0.294,0.535
+"box state, 2024, all issue times",lagrangian,10,all,105396,263,215,185,0.5502,0.4129,0.3967
+"box state, 2024, all issue times",lagrangian,15,all,105396,215,263,232,0.4498,0.519,0.3028
+"box state, 2024, all issue times",lagrangian,20,all,105396,169,309,273,0.3536,0.6176,0.225
+"box state, 2024, all issue times",lagrangian,25,all,105396,127,351,315,0.2657,0.7127,0.1602
+"box state, 2024, all issue times",lagrangian,30,all,105396,94,384,338,0.1967,0.7824,0.1152
+"box state, 2024, all issue times",lagrangian,35,all,105396,70,408,350,0.1464,0.8333,0.0845
+"box state, 2024, all issue times",lagrangian,40,all,105396,49,429,364,0.1025,0.8814,0.0582
+"box state, 2024, all issue times",lagrangian,45,all,105396,34,444,378,0.0711,0.9175,0.0397
+"box state, 2024, all issue times",lagrangian,50,all,105396,25,453,384,0.0523,0.9389,0.029
+"box state, 2024, all issue times",lagrangian,55,all,105396,21,457,378,0.0439,0.9474,0.0245
+"box state, 2024, all issue times",lagrangian,60,all,105396,21,457,370,0.0439,0.9463,0.0248
+"box state, 2024, all issue times",correlation,5,all,105396,307,171,108,0.6423,0.2602,0.5239
+"box state, 2024, all issue times",correlation,10,all,105396,250,228,144,0.523,0.3655,0.4019
+"box state, 2024, all issue times",correlation,15,all,105396,189,289,168,0.3954,0.4706,0.2926
+"box state, 2024, all issue times",correlation,20,all,105396,134,344,184,0.2803,0.5786,0.2024
+"box state, 2024, all issue times",correlation,25,all,105396,101,377,181,0.2113,0.6418,0.1533
+"box state, 2024, all issue times",correlation,30,all,105396,74,404,183,0.1548,0.7121,0.112
+"box state, 2024, all issue times",correlation,35,all,105396,54,424,184,0.113,0.7731,0.0816
+"box state, 2024, all issue times",correlation,40,all,105396,46,432,178,0.0962,0.7946,0.0701
+"box state, 2024, all issue times",correlation,45,all,105396,35,443,175,0.0732,0.8333,0.0536
+"box state, 2024, all issue times",correlation,50,all,105396,26,452,186,0.0544,0.8774,0.0392
+"box state, 2024, all issue times",correlation,55,all,105396,24,454,185,0.0502,0.8852,0.0362
+"box state, 2024, all issue times",correlation,60,all,105396,19,459,179,0.0397,0.904,0.0289

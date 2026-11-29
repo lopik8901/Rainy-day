@@ -1,7 +1,7 @@
 """Minimal SimVP training loop for the SEVIR snippet (CPU).
 
   python scripts/train.py overfit            prove the code learns: memorise 8 sequences
-  python scripts/train.py bench              time a few training steps, no saving
+  python scripts/train.py bench [H W BATCH]  time a few training steps, no saving (other sizes use random frames)
   python scripts/train.py train EPOCHS       train; resumes from the last finished epoch if interrupted
 
 Inputs are 13 frames, targets the next 12, both scaled to 0-1 (VIL pixel / 255). SimVP returns as many
@@ -85,20 +85,21 @@ def overfit():
     assert loss.item() < 0.2 * first and loss.item() < persist, "model failed to memorise 8 sequences"
 
 
-def bench():
-    model, data = setup(), load("train")
+def bench(h=None, w=None, bs=BATCH):
+    model = setup()
+    # speed does not depend on pixel values, so other grid sizes are timed on random frames
+    data = np.random.randint(0, 255, (8 * bs, N_IN + N_OUT, h, w), np.uint8) if h else load("train")
     opt = torch.optim.Adam(model.parameters(), lr=LR)
     times = []
     for i in range(8):
         t = time.perf_counter()
-        loss = loss_fn(model, *batch(data, np.arange(i * BATCH, (i + 1) * BATCH)))
+        loss = loss_fn(model, *batch(data, np.arange(i * bs, (i + 1) * bs)))
         opt.zero_grad()
         loss.backward()
         opt.step()
         times.append(time.perf_counter() - t)
-    steps = len(data) // BATCH
     s = float(np.median(times[2:]))
-    print(f"batch {BATCH}: {s:.2f} s/step (median of 6), {steps} steps/epoch -> {s * steps / 60:.1f} min/epoch, peak RAM {peak_mb():.0f} MB")
+    print(f"{data.shape[2]}x{data.shape[3]}, batch {bs}: {s:.2f} s/step (median of 6), {s / bs:.3f} s/sample, peak RAM {peak_mb():.0f} MB")
 
 
 def train(epochs):
@@ -146,4 +147,4 @@ def train(epochs):
 
 
 if __name__ == "__main__":
-    {"overfit": overfit, "bench": bench, "train": lambda: train(int(sys.argv[2]))}[sys.argv[1]]()
+    {"overfit": overfit, "bench": lambda: bench(*map(int, sys.argv[2:])), "train": lambda: train(int(sys.argv[2]))}[sys.argv[1]]()

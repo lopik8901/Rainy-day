@@ -1,0 +1,66 @@
+group,value,lead_min,n_events,share_land,share_sea,share_in_place
+overall,,15,516,0.595,0.2946,0.1105
+"overall, significant rain = 1 mm/h",,15,516,0.6822,0.2946,0.0233
+test year 2024,,15,103,0.5825,0.3301,0.0874
+overall,,30,516,0.2694,0.5252,0.2054
+"overall, significant rain = 1 mm/h",,30,516,0.3857,0.5252,0.0891
+test year 2024,,30,103,0.2816,0.5243,0.1942
+overall,,60,516,0.0814,0.6764,0.2422
+"overall, significant rain = 1 mm/h",,60,516,0.1783,0.6764,0.1453
+test year 2024,,60,103,0.1068,0.6699,0.2233
+month,1,30,33,0.1515,0.7879,0.0606
+month,2,30,31,0.1613,0.6129,0.2258
+month,3,30,30,0.2333,0.5333,0.2333
+month,4,30,47,0.4468,0.383,0.1702
+month,5,30,50,0.34,0.44,0.22
+month,6,30,49,0.2041,0.551,0.2449
+month,7,30,41,0.3171,0.4634,0.2195
+month,8,30,52,0.1538,0.7308,0.1154
+month,9,30,39,0.359,0.4872,0.1538
+month,10,30,33,0.3333,0.3636,0.303
+month,11,30,60,0.2667,0.4667,0.2667
+month,12,30,51,0.2353,0.5294,0.2353
+hour,00-03,30,17,0.2941,0.5294,0.1765
+hour,03-06,30,44,0.2955,0.4545,0.25
+hour,06-09,30,60,0.2167,0.55,0.2333
+hour,09-12,30,81,0.2716,0.5309,0.1975
+hour,12-15,30,133,0.2105,0.5789,0.2105
+hour,15-18,30,121,0.3306,0.4793,0.1901
+hour,18-21,30,36,0.1944,0.5833,0.2222
+hour,21-24,30,24,0.4583,0.4167,0.125
+significant rain on land within 20 km (outside box),,15,421,0.8159,,
+"nearest such rain, direction from Changi",N,15,58,,,
+"nearest such rain, direction from Changi",NE,15,30,,,
+"nearest such rain, direction from Changi",E,15,1,,,
+"nearest such rain, direction from Changi",SE,15,0,,,
+"nearest such rain, direction from Changi",S,15,74,,,
+"nearest such rain, direction from Changi",SW,15,42,,,
+"nearest such rain, direction from Changi",W,15,182,,,
+"nearest such rain, direction from Changi",NW,15,34,,,
+significant rain on land within 20 km (outside box),,30,373,0.7229,,
+"nearest such rain, direction from Changi",N,30,57,,,
+"nearest such rain, direction from Changi",NE,30,40,,,
+"nearest such rain, direction from Changi",E,30,7,,,
+"nearest such rain, direction from Changi",SE,30,0,,,
+"nearest such rain, direction from Changi",S,30,32,,,
+"nearest such rain, direction from Changi",SW,30,58,,,
+"nearest such rain, direction from Changi",W,30,131,,,
+"nearest such rain, direction from Changi",NW,30,48,,,
+significant rain on land within 20 km (outside box),,60,252,0.4884,,
+"nearest such rain, direction from Changi",N,60,19,,,
+"nearest such rain, direction from Changi",NE,60,28,,,
+"nearest such rain, direction from Changi",E,60,2,,,
+"nearest such rain, direction from Changi",SE,60,0,,,
+"nearest such rain, direction from Changi",S,60,22,,,
+"nearest such rain, direction from Changi",SW,60,41,,,
+"nearest such rain, direction from Changi",W,60,109,,,
+"nearest such rain, direction from Changi",NW,60,31,,,
+storm came from,N,,58,,,
+storm came from,NE,,51,,,
+storm came from,E,,30,,,
+storm came from,SE,,40,,,
+storm came from,S,,57,,,
+storm came from,SW,,58,,,
+storm came from,W,,65,,,
+storm came from,NW,,77,,,
+storm came from,slow,,80,,,

@@ -1,0 +1,22 @@
+item,value,unit,kind,how
+"SimVP 4.81 M params, 96x96, batch 16",0.251,s/sample,measured,"train.py bench, 6 CPU threads"
+"SimVP 4.81 M params, 64x112 (NUS 500 m), batch 16",0.192,s/sample,measured,train.py bench 64 112 16
+"SimVP 4.81 M params, 384x384 (SEVIR 1 km), batch 1",4.244,s/sample,measured,train.py bench 384 384 1
+"SimVP 4.81 M params, 384x384, batch 2",4.04,s/sample,measured,train.py bench 384 384 2
+peak RAM 96x96 batch 16,5.9,GB,measured,
+peak RAM 64x112 batch 16,4.3,GB,measured,
+peak RAM 384x384 batch 1,5.3,GB,measured,
+peak RAM 384x384 batch 2,10.1,GB,measured,
+peak RAM 384x384 batch 16,77.0,GB,estimate,5.3 + 15 x (10.1 - 5.3)
+full SEVIR VIL training samples,36546,samples,computed,"12,182 catalogue events before 2019 x 3 windows"
+"full SEVIR, 1 km, laptop, one epoch",41.0,hours,estimate,"36,546 x 4.04 s"
+"full SEVIR, 1 km, laptop, 20 epochs",34.0,days,estimate,
+"full SEVIR, 4 km, laptop, one epoch",2.55,hours,estimate,"36,546 x 0.251 s"
+"full SEVIR, 4 km, laptop, 20 epochs",51.0,hours,estimate,
+"NUS 500 m, 5,996 training samples, laptop, one epoch",19.0,minutes,estimate,"5,996 x 0.192 s"
+"NUS 500 m, laptop, 20 epochs",6.4,hours,estimate,
+"NUS 100 m (311x532), laptop, one epoch",7.4,hours,estimate,"cost scaled by pixel count, 23.1x"
+GPU speed-up over this CPU,20 to 50,x,"ASSUMED, not measured",typical for convolutional nets on one 24 GB lab GPU
+"full SEVIR, 1 km, lab GPU, one epoch",0.8 to 2.1,hours,estimate,41.0 h / 50 to 41.0 h / 20
+"full SEVIR, 1 km, lab GPU, 20 epochs",16 to 41,hours,estimate,
+"full SEVIR, 1 km, lab GPU, 100 epochs",3.4 to 8.5,days,estimate,

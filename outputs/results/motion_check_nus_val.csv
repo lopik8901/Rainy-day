@@ -1,0 +1,4 @@
+method,median_speed_kmh,csi1_15,csi1_30,csi1_60,csi10_15,csi10_30,csi10_60,csi30_15,csi30_30,csi30_60
+persistence,0.0,0.51,0.382,0.253,0.327,0.157,0.08,0.169,0.046,0.029
+Lucas-Kanade (pysteps default),2.8,0.515,0.377,0.235,0.341,0.166,0.076,0.18,0.052,0.026
+whole-domain correlation shift (search 10 cells),11.7,0.438,0.322,0.164,0.333,0.162,0.034,0.189,0.054,0.0

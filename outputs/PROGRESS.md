@@ -1,10 +1,10 @@
 # Progress
 
-Last updated: 2026-11-29 16:45 SGT
+Last updated: 2026-11-29 20:45 SGT
 
-**Scope so far:** Phases 0 to 4 are done (environment, US data snippet, common format,
-baselines, SimVP on the US snippet). The Singapore analysis (Phase 5) and the resource
-verdict (Phase 6) are not started.
+**Scope so far:** Phases 0 to 6 are done except 5c (SimVP on Singapore data), which was dropped
+for time. Phase 7 (improvement loop) was skipped. `monday_report.md` is NOT written: it was
+taken out of scope on request.
 
 ## Status
 
@@ -15,7 +15,167 @@ verdict (Phase 6) are not started.
 | 2 Common format | Done for both datasets |
 | 3 Baselines | Done: scored on both test splits |
 | 4 SimVP | Done on SEVIR: trained 12 epochs on CPU, scored on the same test set as the baselines |
-| 5 to 7 | Not started |
+| 5a Visibility at Changi | Done: 516 heavy-rain events classified |
+| 5b Baseline skill at Changi | Done: by class (all years) and for every issue time in 2024 |
+| 5c SimVP on NUS | Not done (dropped) |
+| 6 Resource verdict | Done: three measured timings, GPU figures are estimates |
+| Controller-style figures | Done: one land-arrival and one sea-arrival example from 2024 |
+| 7 Improvement loop, report | Not done |
+
+## Phase 5 result: is land-only data enough around Changi?
+
+**Short answer: no, not for 30 to 60 minute warnings of heavy rain at Changi, and seeing the
+sea would be necessary but is not shown to be sufficient.**
+
+Definitions (placeholders, chosen from the data):
+- **Changi box:** land cells within 5 km east-west and north-south of 1.36 N, 103.99 E.
+  266 land cells of 500 m (of 400 in the square; the rest is sea).
+- **Box rain:** the rain rate exceeded by the wettest 10% of the box's cells (90th percentile).
+- **Heavy-rain event:** box rain reaches 30 mm/h after at least 60 minutes below it. So "heavy"
+  means at least 10% of the box (about 6.7 km2) at 30 mm/h or more.
+- **Why 30 mm/h on the 90th percentile:** among 5-minute frames with rain at the box (box rain
+  >= 1 mm/h, 7.5% of all frames) 30 mm/h is about the 95th percentile (50th 3.7, 75th 9.0,
+  90th 21.0, 95th 31.9, 99th 54.5 mm/h). It gives 516 events in five years (103 a year,
+  on 442 days), 38 hours a year of heavy rain, 22 minutes per event on average. Using the box
+  maximum instead would fire on 914 of 1,827 days, driven by single cells.
+
+**5a, how the 516 events arrived** (`fig_5a_breakdown.png`, `results/changi_5a_summary.csv`,
+`results/changi_events.csv`):
+
+| Minutes before onset | Visible upstream over land | Upstream is masked sea | Formed in place |
+|---|---|---|---|
+| 15 | 59.5% | 29.5% | 11.0% |
+| 30 | 26.9% | 52.5% | 20.5% |
+| 60 | 8.1% | 67.6% | 24.2% |
+
+- The 2024 test year alone (103 events) gives the same picture: 58 / 33 / 9% at 15 minutes,
+  28 / 52 / 19% at 30, 11 / 67 / 22% at 60.
+- By month (30 minutes before): the sea share is highest in January (79%, 33 events) and
+  August (73%, 52 events) and lowest in October (36%) and April (38%). By time of day it is
+  between 42% and 58% in every 3-hour block; most events start between 12:00 and 18:00
+  (254 of 516). Counts per month are 30 to 60, so month-to-month differences are indicative only.
+- Direction the storms came from (motion at onset): NW 77, W 65, N 58, SW 58, S 57, NE 51,
+  SE 40, E 30, and 80 slower than 5 km/h. No single dominant direction.
+- A simpler check that needs no motion estimate: significant rain (4 or more cells at
+  10 mm/h) was somewhere on land within 20 km of Changi, outside the box, before 82% of events
+  at 15 minutes, 72% at 30 and 49% at 60. Rain is often visible somewhere on the island; it is
+  much less often visible where the Changi storm is coming from.
+
+How the classes are decided: one motion vector is estimated at onset, followed backwards for
+15, 30 or 60 minutes to an upstream point, and the 5 km disc around that point is inspected.
+"Sea" = under half of the disc is observed land. "Land" = observed and it already held 4 or
+more cells at 10 mm/h. "In place" = observed and it did not.
+
+**These shares depend strongly on the motion estimate.** With pysteps Lucas-Kanade (median
+speed 1.8 km/h at these onsets) the first pass gave 32% land, 2% sea, 66% in place at 30
+minutes. A direct correlation search between frames 15 minutes apart gives a median of
+16.5 km/h (10th to 90th percentile 3.4 to 34.2), which is physically plausible, and it raises
+the correlation between the two frames from 0.45 (no shift) to 0.69 (median over 80 events).
+The table above uses the correlation motion. About 7% of events sit at or near its 38 km/h search
+limit. Lowering "significant rain" to 1 mm/h moves the 30-minute split to 39 / 53 / 9%: the sea
+share does not change, the land and in-place shares trade places.
+
+**5b, skill at the Changi box** (`fig_changi_skill.png`, `results/changi_skill.csv`):
+
+Share of event onsets that the forecast warned of (heavy rain forecast at the box at any time
+in the forecast's 60 minutes), extrapolation with the correlation motion, 2020 to 2024:
+
+| Forecast issued | Visible over land | From masked sea | Formed in place |
+|---|---|---|---|
+| 15 min before onset | 17.9% (55 of 307) | 5.9% (9 of 152) | 7.0% (4 of 57) |
+| 30 min before onset | 17.3% (24 of 139) | 3.3% (9 of 271) | 5.7% (6 of 106) |
+| 60 min before onset | 7.1% (3 of 42) | 0.9% (3 of 349) | 2.4% (3 of 125) |
+
+- **The key number:** events arriving from the sea side are warned about 3 to 5 times less
+  often than events visible over land (3.3% against 17.3% at 30 minutes).
+- **The bigger finding: even the visible events are mostly missed.** 83% of land-arrival
+  events get no heavy-rain warning 30 minutes ahead. Extrapolation moves rain without
+  strengthening it, and these events are by definition ones where the box was not yet heavy.
+- Lucas-Kanade extrapolation warned of 2.7% of all onsets at 15 minutes, 0.4% at 30 and none
+  at 60. Persistence can never forecast an onset (0%, by construction).
+- At onset, 46% of the box's inflow (30-minute forecast, correlation motion) came from cells
+  nobody observed; 56% for sea-side events, 35% for land arrivals.
+
+Is the box heavy? Every 5-minute issue time in 2024 (105,396 issue times, 478 heavy frames):
+
+| Lead | Persistence hit / false alarm | Lucas-Kanade | Correlation motion |
+|---|---|---|---|
+| 5 min | 69% / 31% | 69% / 29% | 64% / 26% |
+| 15 min | 47% / 53% | 45% / 52% | 40% / 47% |
+| 30 min | 22% / 78% | 20% / 78% | 15% / 71% |
+| 60 min | 6% / 94% | 4% / 95% | 4% / 90% |
+
+Hit = share of heavy frames that were forecast; false alarm = share of heavy forecasts that
+were wrong. No baseline is useful for heavy rain at the box beyond about 15 minutes, and none
+beats persistence. These frames are strongly correlated in time, so the effective sample is
+closer to the 103 events of 2024 than to 478.
+
+**Motion check that explains the Phase 3 negative result in part**
+(`results/motion_check_nus_val.csv`, 253 validation samples from 2023, run inline, script not kept):
+Lucas-Kanade badly underestimates motion on this data (median 2.8 km/h over the samples), which
+is why it scored like persistence in Phase 3. But the faster correlation motion (11.7 km/h) does
+not score better: CSI at 10 mm/h is 0.33 / 0.16 / 0.03 at 15 / 30 / 60 minutes against
+0.34 / 0.17 / 0.08 for Lucas-Kanade and 0.33 / 0.16 / 0.08 for persistence. Moving the rain at
+a realistic speed carries it off the observed land and pulls in unobserved sea, which is scored
+as dry. Why Lucas-Kanade reads so slow here was not investigated (the static coastline mask is
+the suspected cause).
+
+**Conclusion.**
+- Land-only data is enough to *see* an approaching storm for about 60% of heavy-rain events
+  15 minutes ahead, 27% at 30 minutes and 8% at 60 minutes.
+- For about half the events at 30 minutes and two thirds at 60 minutes the upstream area is
+  masked sea. A radar product covering the sea is needed before any method can warn of those.
+- Seeing them is not enough with these baselines: extrapolation warned of only 17% of the
+  events it could see. A method that predicts growth is needed as well. Whether SimVP does
+  that on Singapore data is untested (5c not done).
+
+Not checked in Phase 5: SimVP on NUS; cell-by-cell scores inside the box; events crossing the
+start of the record (none dropped in practice beyond the first two hours); any definition of
+"adverse weather" from an operational source; sensitivity to the box size and to the 5 km disc.
+
+**Controller-style example figures** (illustrations from 2024 data, not a live product):
+- `fig_controller_view_land_arrival.png`: issued 23:10 on 20 Sep 2024, onset 23:40. The
+  strongest of the only 3 (of 29) land-arrival events in 2024 where the forecast warned at all.
+  The forecast says heavy at the airfield in about 60 minutes; it actually arrived in 30.
+- `fig_controller_view_sea_arrival.png`: issued 16:00 on 28 Nov 2024, onset 16:30. The
+  strongest of the 54 sea-side events of 2024; the forecast warned of none of the 54. It shows
+  "Clear" at the airfield while heavy rain arrived.
+- Sectors with under 25% observed land show "No data" (north-east, north, east, south-east,
+  south). Forecast cells note when 25% or more of their inflow was unobserved.
+- The hit and false-alarm row uses the 2024 box-level numbers above. Selection rules and
+  headlines are in `results/controller_examples.csv`.
+
+## Phase 6 result: laptop or lab GPU?
+
+Measured on this laptop (6 CPU threads, SimVP with 4.81 M parameters, `train.py bench`):
+
+| Grid | Batch | Seconds per sample | Peak RAM |
+|---|---|---|---|
+| 96x96 (SEVIR at 4 km) | 16 | 0.251 | 5.9 GB |
+| 64x112 (NUS at 500 m) | 16 | 0.192 | 4.3 GB |
+| 384x384 (SEVIR at 1 km) | 1 | 4.24 | 5.3 GB |
+| 384x384 | 2 | 4.04 | 10.1 GB |
+
+Full resolution costs 16 to 17 times more per sample, in line with 16 times more pixels.
+
+Arithmetic (`results/resource_estimate.csv`); everything below is an estimate:
+- **Full SEVIR at 1 km on the laptop:** the catalogue has 12,182 training-period VIL events,
+  x 3 windows = 36,546 samples. 36,546 x 4.04 s = 41 hours per epoch; 20 epochs = 34 days.
+  Memory: about 4.8 GB per extra sample in the batch, so batch 16 would need about 77 GB
+  against 23 GB installed. Not feasible.
+- **Full SEVIR at 4 km on the laptop:** 36,546 x 0.251 s = 2.5 hours per epoch, 51 hours for
+  20 epochs. Feasible over a weekend, needs 137 GB more download.
+- **NUS at 500 m on the laptop:** 5,996 x 0.192 s = 19 minutes per epoch, 6.4 hours for
+  20 epochs. Feasible overnight.
+- **NUS at 100 m on the laptop:** 23 times more pixels, about 7.4 hours per epoch. Not practical.
+- **Lab GPU:** NOT measured. Assuming one 24 GB GPU is 20 to 50 times faster than this CPU for
+  a convolutional model (an assumption; it should be replaced by a 10-minute benchmark on the
+  actual machine), full SEVIR at 1 km is 0.8 to 2.1 hours per epoch, 16 to 41 hours for
+  20 epochs, 3.4 to 8.5 days for 100.
+
+**Recommendation:** keep the laptop for data preparation, baselines, the Changi analysis and
+SimVP on NUS at 500 m. Use a lab GPU for anything at full SEVIR resolution, for NUS at 100 m,
+and for comparing several model sizes or seeds, which the laptop cannot do in useful time.
 
 ## Phase 4 result: SimVP on SEVIR (small model, 4 km cells, CPU-only, one run, one seed)
 
@@ -64,7 +224,7 @@ Files: `outputs/results/scores_sevir.csv` (all methods, all leads, CSI/POD/FAR/F
 Not checked in Phase 4: other model sizes or seeds, longer training, a loss that weights heavy
 rain, full 1 km resolution, SimVP on NUS data (not trained there at all).
 
-Disk used by this job: 10.8 GB of the 20 GB budget (9.6 GB SEVIR raw, 1.1 GB converted, 0.07 GB checkpoints).
+Disk used by this job: 10.8 GB of the 20 GB budget (9.6 GB SEVIR raw, 1.1 GB converted, 0.07 GB checkpoints). Unchanged by Phases 5 and 6.
 
 ## Baseline results, Phases 1 to 3 (small-scale, downsampled, CPU-only; they rank methods, they are not final skill)
 
@@ -123,7 +283,12 @@ SEVIR numbers were unchanged by the fix. The numbers above are from the correcte
 
 - **NUS units are mm per 5 minutes.** If they were mm/h already, every NUS threshold here is
   12 times too high in effect and the heavy-rain rows would describe much rarer events.
-- **NUS time is UTC+8.** Not used in Phases 0 to 3; it matters for the time-of-day analysis in Phase 5.
+- **NUS units, checked 29 Nov:** with mm per 5 minutes the yearly land-average total is 2,723 to
+  3,076 mm for 2020 to 2024. With mm/h it would be 12 times less, which is impossible for
+  Singapore, so the assumption stands. No official gauge total was fetched to compare against.
+- **NUS time is UTC+8.** Used for the time-of-day chart in Phase 5a. If the files are in UTC the
+  afternoon peak (12:00 to 18:00) would really be 20:00 to 02:00, which is not plausible for
+  Singapore convection, so the assumption looks right.
 - **Block averaging** lowers peak values, so thresholds are specific to these grids.
 
 ## Verified / not checked
@@ -183,5 +348,6 @@ SEVIR numbers were unchanged by the fix. The numbers above are from the correcte
 
 ## Next step
 
-Phase 5 (Singapore analysis: is land-only NUS data enough around Changi) and Phase 6 (laptop
-or lab GPU). Both wait for a go-ahead.
+Write `outputs/monday_report.md` from this file (not started, out of scope for this pass).
+Later: 5c (SimVP on NUS at 500 m, about 6 hours of laptop training), and find out why
+Lucas-Kanade reads motion so low on the NUS fields.

@@ -58,8 +58,8 @@ def samples(ds, split="test"):
             yield x, np.ones(x.shape[1:], bool)
 
 
-def lagrangian(x, mask, db):
-    """x[13, H, W] -> (forecast[12, H, W] with unknown cells as 0, unknown[12, H, W] bool, ok flag)."""
+def flow(x, mask, db):
+    """Lucas-Kanade motion from the last 4 frames of x -> (v[2, H, W] in cells per step: x east, y south; ok flag)."""
     obs = np.where(mask, x[-4:], np.nan)  # masked cells are 'no observation', not 'no rain'
     field = utils.get_method("dB")(obs, threshold=0.1, zerovalue=-15.0)[0] if db else obs
     try:
@@ -67,8 +67,14 @@ def lagrangian(x, mask, db):
         ok = bool(np.isfinite(v).all())
     except Exception:
         ok = False
-    if not ok:  # no trackable features: fall back to no motion, which equals persistence
-        v = np.zeros((2, *mask.shape))
+    # no trackable features: fall back to no motion, which equals persistence
+    return (v if ok else np.zeros((2, *mask.shape))), ok
+
+
+def lagrangian(x, mask, db, v=None):
+    """x[13, H, W] -> (forecast[12, H, W] with unknown cells as 0, unknown[12, H, W] bool, ok flag).
+    Motion is Lucas-Kanade unless a motion field v is given."""
+    v, ok = flow(x, mask, db) if v is None else (v, True)
     # Advect the rain (masked cells as 0) and the validity mask separately, then divide. Advecting a field
     # with NaNs instead turns every cell next to the coast into NaN through interpolation, even with no motion.
     advect = lambda a: np.nan_to_num(nowcasts.get_method("extrapolation")(a, v, N_OUT), nan=0.0)

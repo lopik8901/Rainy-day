@@ -1,4 +1,4 @@
-# Reproduce (Phases 0 to 3)
+# Reproduce (Phases 0 to 4)
 
 Run from the repo root in PowerShell. Data goes to `%USERPROFILE%\rainy-day-data\`
 (override with the `RAINY_DATA_DIR` environment variable).
@@ -39,3 +39,24 @@ curl.exe --fail -C - -o "$d\SEVIR_VIL_STORMEVENTS_2017_0101_0630.h5" "$b/data/vi
 
 `prep_nus.py` is resumable (it skips days already converted). Outputs:
 `outputs\results\baselines_<dataset>.csv` and `outputs\fig_baselines_<dataset>.png`.
+
+## Phase 4: SimVP on SEVIR
+
+Also download `data/vil/2017/SEVIR_VIL_STORMEVENTS_2017_0701_1231.h5` (4.95 GB) from the same
+bucket into `sevir\`, then rerun `prep_sevir.py` (it rebuilds the train / validation / test index).
+
+```
+.\.venv\Scripts\python scripts\prep_sevir.py
+.\.venv\Scripts\python scripts\train.py overfit
+.\.venv\Scripts\python scripts\train.py bench
+.\.venv\Scripts\python scripts\train.py train 12
+.\.venv\Scripts\python scripts\baselines.py sevir --simvp
+```
+
+- `overfit` takes a few minutes and must end with a loss below persistence.
+- `train 12` took 2 h 9 min on 6 CPU threads. If interrupted, the same command resumes from the
+  last finished epoch (checkpoints in `ckpt\simvp_sevir\` under the data folder).
+- The last command writes `outputs\results\scores_sevir.csv`, `outputs\fig_scores_sevir.png`
+  and `outputs\fig_examples_scores_sevir.png`.
+- If a run dies with "An Application Control policy has blocked this file", run it again.
+

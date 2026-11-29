@@ -1,0 +1,149 @@
+"""Minimal SimVP training loop for the SEVIR snippet (CPU).
+
+  python scripts/train.py overfit            prove the code learns: memorise 8 sequences
+  python scripts/train.py bench              time a few training steps, no saving
+  python scripts/train.py train EPOCHS       train; resumes from the last finished epoch if interrupted
+
+Inputs are 13 frames, targets the next 12, both scaled to 0-1 (VIL pixel / 255). SimVP returns as many
+frames as it is given, so the first 12 outputs are used. Loss is mean squared error.
+Checkpoints: <data root>/ckpt/simvp_sevir/{last,best}.pt   Log: outputs/results/train_log_simvp_sevir.csv
+"""
+import csv
+import ctypes
+import ctypes.wintypes
+import sys
+import time
+
+import numpy as np
+import torch
+
+from common import N_IN, N_OUT, REPO, ROOT
+from simvp import SimVP_Model
+
+SEED = 0
+THREADS = 6  # of 8 physical cores: leaves room for the desktop and the NEA collector
+BATCH, LR = 16, 1e-3
+# Smallest configuration that keeps SimVP's structure: 4 encoder/decoder layers (96 -> 24 latent grid),
+# 4 translator blocks. OpenSTL's default is hid_S=16, hid_T=256, N_S=4, N_T=4.
+MODEL = dict(in_shape=(N_IN, 1, 96, 96), hid_S=32, hid_T=128, N_S=4, N_T=4)
+CKPT = ROOT / "ckpt" / "simvp_sevir"
+LOG = REPO / "outputs" / "results" / "train_log_simvp_sevir.csv"
+
+
+def load(split):
+    """uint8 [n, 25, 96, 96] for one split of the SEVIR index."""
+    rows = [r for r in csv.DictReader(open(ROOT / "proc/sevir/index.csv")) if r["split"] == split]
+    files = {f: np.load(ROOT / f"proc/sevir/{f}.npy", mmap_mode="r") for f in {r["file"] for r in rows}}
+    return np.stack([files[r["file"]][int(r["event"]), int(r["start"]):int(r["start"]) + N_IN + N_OUT] for r in rows])
+
+
+def batch(data, idx):
+    x = torch.from_numpy(data[idx].astype(np.float32) / 255.0).unsqueeze(2)  # [B, 25, 1, H, W]
+    return x[:, :N_IN].contiguous(), x[:, N_IN:]  # the model reshapes with .view, which needs contiguous input
+
+
+def loss_fn(model, x, y):
+    return torch.nn.functional.mse_loss(model(x)[:, :N_OUT], y)
+
+
+def peak_mb():
+    class C(ctypes.Structure):
+        _fields_ = [("cb", ctypes.wintypes.DWORD), ("faults", ctypes.wintypes.DWORD)] + \
+                   [(n, ctypes.c_size_t) for n in ("peak_wss", "wss", "a", "b", "c", "d", "e", "f")]
+    c = C()
+    c.cb = ctypes.sizeof(c)
+    k = ctypes.windll.kernel32
+    k.GetCurrentProcess.restype = ctypes.wintypes.HANDLE
+    ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.wintypes.HANDLE(k.GetCurrentProcess()), ctypes.byref(c), c.cb)
+    return c.peak_wss / 1e6
+
+
+def setup():
+    torch.manual_seed(SEED)
+    np.random.seed(SEED)
+    torch.set_num_threads(THREADS)
+    model = SimVP_Model(**MODEL)
+    print(f"SimVP {MODEL}: {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M parameters, {THREADS} threads")
+    return model
+
+
+def overfit():
+    model, data = setup(), load("train")[:8]
+    opt = torch.optim.Adam(model.parameters(), lr=LR)
+    x, y = batch(data, np.arange(8))
+    persist = torch.nn.functional.mse_loss(x[:, -1:].expand(-1, N_OUT, -1, -1, -1), y).item()
+    first = None
+    for step in range(300):
+        loss = loss_fn(model, x, y)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        first = first or loss.item()
+        if step % 50 == 0 or step == 299:
+            print(f"step {step:3d} loss {loss.item():.5f}", flush=True)
+    print(f"overfit: loss {first:.5f} -> {loss.item():.5f}; persistence on the same 8 sequences {persist:.5f}")
+    assert loss.item() < 0.2 * first and loss.item() < persist, "model failed to memorise 8 sequences"
+
+
+def bench():
+    model, data = setup(), load("train")
+    opt = torch.optim.Adam(model.parameters(), lr=LR)
+    times = []
+    for i in range(8):
+        t = time.perf_counter()
+        loss = loss_fn(model, *batch(data, np.arange(i * BATCH, (i + 1) * BATCH)))
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        times.append(time.perf_counter() - t)
+    steps = len(data) // BATCH
+    s = float(np.median(times[2:]))
+    print(f"batch {BATCH}: {s:.2f} s/step (median of 6), {steps} steps/epoch -> {s * steps / 60:.1f} min/epoch, peak RAM {peak_mb():.0f} MB")
+
+
+def train(epochs):
+    model, tr, va = setup(), load("train"), load("val")
+    steps = len(tr) // BATCH
+    opt = torch.optim.Adam(model.parameters(), lr=LR)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=LR, total_steps=epochs * steps)
+    start, best = 0, float("inf")
+    CKPT.mkdir(parents=True, exist_ok=True)
+    if (CKPT / "last.pt").exists():
+        ck = torch.load(CKPT / "last.pt", weights_only=False)
+        assert ck["epochs"] == epochs and ck["model_cfg"] == MODEL, "checkpoint is from a different run; move it away first"
+        model.load_state_dict(ck["model"]); opt.load_state_dict(ck["opt"]); sched.load_state_dict(ck["sched"])
+        start, best = ck["epoch"] + 1, ck["best"]
+        print(f"resuming at epoch {start}")
+    else:
+        LOG.parent.mkdir(parents=True, exist_ok=True)
+        csv.writer(open(LOG, "w", newline="")).writerow(["epoch", "train_mse", "val_mse", "sec_per_step", "epoch_min", "peak_ram_mb"])
+    print(f"train {len(tr)} samples, val {len(va)}, {steps} steps/epoch, {epochs} epochs", flush=True)
+    for epoch in range(start, epochs):
+        t0, total = time.perf_counter(), 0.0
+        order = np.random.default_rng(SEED + epoch).permutation(len(tr))  # depends only on the epoch, so resume is exact
+        model.train()
+        for i in range(steps):
+            loss = loss_fn(model, *batch(tr, np.sort(order[i * BATCH:(i + 1) * BATCH])))
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            sched.step()
+            total += loss.item()
+        sec = (time.perf_counter() - t0) / steps
+        model.eval()
+        with torch.no_grad():
+            val = float(np.mean([loss_fn(model, *batch(va, np.arange(i, min(i + 32, len(va))))).item() for i in range(0, len(va), 32)]))
+        best = min(best, val)
+        state = dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), epoch=epoch,
+                     epochs=epochs, best=best, model_cfg=MODEL)
+        torch.save(state, CKPT / "tmp.pt")
+        (CKPT / "tmp.pt").replace(CKPT / "last.pt")
+        if val == best:
+            torch.save(dict(model=model.state_dict(), model_cfg=MODEL, epoch=epoch, val_mse=val), CKPT / "best.pt")
+        row = [epoch, round(total / steps, 6), round(val, 6), round(sec, 3), round((time.perf_counter() - t0) / 60, 2), round(peak_mb())]
+        csv.writer(open(LOG, "a", newline="")).writerow(row)
+        print(time.strftime("%H:%M:%S"), dict(zip(["epoch", "train", "val", "s/step", "min", "ram_mb"], row)), flush=True)
+
+
+if __name__ == "__main__":
+    {"overfit": overfit, "bench": bench, "train": lambda: train(int(sys.argv[2]))}[sys.argv[1]]()

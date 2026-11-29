@@ -1,10 +1,14 @@
 """Score the two no-training baselines on the test split of one dataset.
 
-  python scripts/baselines.py nus|sevir [max_samples]
+  python scripts/baselines.py nus|sevir [max_samples] [--simvp]
+
+With --simvp the trained SimVP checkpoint (ckpt/simvp_<dataset>/best.pt) is scored on the same samples,
+and outputs are named scores_<dataset> instead of baselines_<dataset>.
 
 Baselines (pysteps): Eulerian persistence (last frame held), and Lagrangian persistence
 (Lucas-Kanade motion from the last 4 input frames + semi-Lagrangian extrapolation).
-Writes outputs/results/baselines_<dataset>.csv and outputs/fig_baselines_<dataset>.png.
+Writes outputs/results/baselines_<dataset>.csv, outputs/fig_baselines_<dataset>.png and
+outputs/fig_examples_baselines_<dataset>.png (three samples at fixed positions in the test list, not hand-picked).
 
 Scoring rules:
 - Only valid cells count (NUS: land; SEVIR: all). Masked cells are excluded, never scored as dry.
@@ -79,9 +83,31 @@ def counts(fc, ob, mask, thr):
     return np.stack([(f & o).sum(1), (~f & o).sum(1), (f & ~o).sum(1)], 1)
 
 
-def main(ds, limit=None):
+def simvp_forecaster(ds):
+    import torch
+    from simvp import SimVP_Model
+
+    torch.set_num_threads(THREADS)
+    ck = torch.load(ROOT / "ckpt" / f"simvp_{ds}" / "best.pt", weights_only=False)
+    model = SimVP_Model(**ck["model_cfg"])
+    model.load_state_dict(ck["model"])
+    model.eval()
+    print(f"SimVP checkpoint from epoch {ck['epoch']}, validation MSE {ck['val_mse']:.5f}")
+
+    def forecast(x_in):  # same 0-1 scaling as training (pixel / 255)
+        with torch.no_grad():
+            out = model(torch.from_numpy(x_in / 255.0)[None, :, None].float())[0, :N_OUT, 0]
+        return out.clamp(0, 1).numpy() * 255.0
+    return forecast
+
+
+def main(ds, limit=None, simvp=False):
     c = CFG[ds]
-    methods = ["persistence", "lagrangian"]
+    methods = ["persistence", "lagrangian"] + (["simvp"] if simvp else [])
+    model = simvp_forecaster(ds) if simvp else None
+    total = sum(r["split"] == "test" for r in csv.DictReader(open(ROOT / "proc" / ds / "index.csv")))
+    total = min(total, limit or total)
+    examples = {total // 4: None, total // 2: None, 3 * total // 4: None}
     tab = {(m, t): np.zeros((N_OUT, 3)) for m in methods for t in c["thr"]}
     fss = {(m, t, s, L): verification.spatialscores.fss_init(t, s)
            for m in methods for t in c["thr"] for s in c["scales"] for L in range(N_OUT)}
@@ -92,6 +118,10 @@ def main(ds, limit=None):
         x_in, y = x[:N_IN], x[N_IN:]
         lag, unk, ok = lagrangian(x_in, mask, c["db"])
         fcs = {"persistence": np.repeat(x_in[-1:], N_OUT, 0), "lagrangian": lag}
+        if simvp:
+            fcs["simvp"] = model(x_in)
+        if n in examples:
+            examples[n] = (x_in[-1], y, fcs, mask)
         unknown += unk[:, mask].mean(1)
         lk_failed += not ok
         valid_cells += mask.sum() * N_OUT
@@ -121,26 +151,54 @@ def main(ds, limit=None):
     rows += [[ds, "lagrangian", 5 * (L + 1), "unknown_source_share", "", "", round(float(unknown[L] / n), 4)] for L in range(N_OUT)]
     rows += [[ds, "observed", "", "base_rate", t, "", round(obs_cells[t] / valid_cells, 5)] for t in c["thr"]]
     rows += [[ds, "", "", "n_samples", "", "", n], [ds, "lagrangian", "", "lk_fallbacks", "", "", lk_failed]]
-    with open(out / f"baselines_{ds}.csv", "w", newline="") as f:
+    tag = "scores" if simvp else "baselines"
+    with open(out / f"{tag}_{ds}.csv", "w", newline="") as f:
         csv.writer(f).writerows([["dataset", "method", "lead_min", "metric", "threshold", "fss_scale_cells", "value"], *rows])
     print(f"{ds}: {n} samples, LK fell back {lk_failed} time(s)")
-    plot(ds, rows, n)
+    plot(ds, rows, n, methods, tag)
+    plot_examples(ds, examples, methods, tag)
 
 
-def plot(ds, rows, n):
+def plot_examples(ds, examples, methods, tag):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    c, leads = CFG[ds], (5, 11)  # +30 and +60 minutes
+    cols = ["last input (t0)", "observed"] + methods
+    fig, axes = plt.subplots(2 * len(examples), len(cols), figsize=(2.6 * len(cols), 2.6 * 2 * len(examples)), squeeze=False)
+    vmax = c["thr"][-1] * 1.5
+    for i, (idx, (last, y, fcs, mask)) in enumerate(sorted(examples.items())):
+        for k, L in enumerate(leads):
+            fields = [last, y[L]] + [fcs[m][L] for m in methods]
+            for j, f in enumerate(fields):
+                ax = axes[2 * i + k, j]
+                ax.imshow(np.where(mask, f, np.nan), vmin=0, vmax=vmax, cmap="turbo")
+                ax.set_xticks([]); ax.set_yticks([])
+                if j == 0:
+                    ax.set_ylabel(f"sample {idx}, +{5 * (L + 1)} min")
+                if i == 0 and k == 0:
+                    ax.set_title(cols[j])
+    fig.suptitle(f"{ds.upper()} test examples ({c['unit']}, colour scale 0 to {vmax:g}); samples at fixed list positions")
+    fig.tight_layout()
+    fig.savefig(REPO / "outputs" / f"fig_examples_{tag}_{ds}.png", dpi=110)
+
+
+def plot(ds, rows, n, methods, tag):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     c = CFG[ds]
+    styles = {"persistence": "o--", "lagrangian": "s-", "simvp": "^-"}
     get = lambda m, metric, t, s="": [r[6] for r in rows if r[1] == m and r[3] == metric and r[4] == t and r[5] == s]
     leads = [5 * (L + 1) for L in range(N_OUT)]
     mid = c["scales"][2]
     fig, axes = plt.subplots(2, len(c["thr"]), figsize=(4.6 * len(c["thr"]), 7), sharex=True, sharey="row")
     for j, t in enumerate(c["thr"]):
-        for m, style in (("persistence", "o--"), ("lagrangian", "s-")):
-            axes[0, j].plot(leads, get(m, "CSI", t), style, ms=4, label=m)
-            axes[1, j].plot(leads, get(m, "FSS", t, mid), style, ms=4, label=m)
+        for m in methods:
+            axes[0, j].plot(leads, get(m, "CSI", t), styles[m], ms=4, label=m)
+            axes[1, j].plot(leads, get(m, "FSS", t, mid), styles[m], ms=4, label=m)
         axes[0, j].set_title(f">= {t:g} {c['unit']}")
         axes[1, j].set_xlabel("lead time (min)")
     axes[0, 0].set_ylabel("CSI (cell by cell)")
@@ -149,9 +207,9 @@ def plot(ds, rows, n):
     for a in axes.flat:
         a.set_ylim(0, 1)
         a.grid(alpha=0.3)
-    fig.suptitle(f"{ds.upper()} test split, {n} samples, {c['km']:g} km cells: baselines (higher is better)")
+    fig.suptitle(f"{ds.upper()} test split, {n} samples, {c['km']:g} km cells (higher is better)")
     fig.tight_layout()
-    fig.savefig(REPO / "outputs" / f"fig_baselines_{ds}.png", dpi=130)
+    fig.savefig(REPO / "outputs" / f"fig_{tag}_{ds}.png", dpi=130)
 
 
 if __name__ == "__main__":
@@ -159,4 +217,5 @@ if __name__ == "__main__":
     ob = np.zeros((1, 4, 4)); ob[0, 0, :2] = 5; fc = ob.copy(); fc[0, 3, 3] = 9
     mk = np.ones((4, 4), bool); mk[3, 3] = False
     assert counts(fc, ob, mk, 1.0).tolist() == [[2, 0, 0]] and counts(fc, ob, ~mk, 1.0).tolist() == [[0, 0, 1]]
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None)
+    args = [a for a in sys.argv[1:] if a != "--simvp"]
+    main(args[0], int(args[1]) if len(args) > 1 else None, simvp="--simvp" in sys.argv)

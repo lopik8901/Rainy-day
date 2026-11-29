@@ -1,24 +1,72 @@
 # Progress
 
-Last updated: 2026-11-29 13:50 SGT
+Last updated: 2026-11-29 16:45 SGT
 
-**Scope of this pass:** Phases 0 to 3 only (environment, US data snippet, common format,
-baselines), as asked on 29 Nov. All four are done. SimVP (Phase 4), the Singapore analysis
-(Phase 5) and the resource verdict (Phase 6) are not started.
+**Scope so far:** Phases 0 to 4 are done (environment, US data snippet, common format,
+baselines, SimVP on the US snippet). The Singapore analysis (Phase 5) and the resource
+verdict (Phase 6) are not started.
 
 ## Status
 
 | Phase | State |
 |---|---|
 | 0 Environment | Done |
-| 1 US data (SEVIR) | Done: 5.3 GB, 719 usable events, 2,157 samples |
+| 1 US data (SEVIR) | Done: 10.3 GB, 1,400 usable events, 4,200 samples |
 | 2 Common format | Done for both datasets |
 | 3 Baselines | Done: scored on both test splits |
-| 4 to 7 | Not started (out of scope for this pass) |
+| 4 SimVP | Done on SEVIR: trained 12 epochs on CPU, scored on the same test set as the baselines |
+| 5 to 7 | Not started |
 
-Disk used by this job: 5.8 GB of the 20 GB budget (5.0 GB SEVIR raw, 0.8 GB converted).
+## Phase 4 result: SimVP on SEVIR (small model, 4 km cells, CPU-only, one run, one seed)
 
-## Headline results (small-scale, downsampled, CPU-only; they rank methods, they are not final skill)
+CSI, cell by cell, 1,578 test samples (Jul to Sep 2019). P = persistence, L = Lucas-Kanade
+extrapolation, S = SimVP.
+
+| Threshold | 15 min P / L / S | 30 min P / L / S | 60 min P / L / S |
+|---|---|---|---|
+| VIL >= 16 | 0.72 / 0.79 / 0.81 | 0.59 / 0.68 / 0.75 | 0.45 / 0.55 / 0.65 |
+| VIL >= 74 | 0.60 / 0.72 / 0.74 | 0.46 / 0.58 / 0.65 | 0.31 / 0.44 / 0.53 |
+| VIL >= 133 | 0.34 / 0.49 / 0.51 | 0.19 / 0.32 / 0.37 | 0.11 / 0.17 / 0.22 |
+
+- **SimVP beats optical-flow extrapolation on CSI at every threshold at 15, 30 and 60 minutes.**
+  The margin is small at 15 minutes (0.01 to 0.02) and grows to 0.05 to 0.10 at 60 minutes.
+  FSS at a 4-cell window agrees (for VIL >= 74 at 60 min: 0.59 / 0.74 / 0.80).
+- **Caveat, heavy cells:** at VIL >= 133 SimVP detects slightly fewer heavy cells than
+  extrapolation (POD at 30 min 0.43 against 0.45, at 60 min 0.26 against 0.27). Its CSI lead
+  there comes from far fewer false alarms (FAR at 60 min 0.42 against 0.67).
+- **Caveat, blur:** the example figure shows SimVP forecasts are smooth: small intense cores are
+  smeared and peak values drop, more so at 60 minutes. This is expected from a mean-squared-error
+  loss. It did not predict the new cells that appeared in the examples either.
+- No uncertainty estimate: one training run, one seed, no confidence intervals on the scores.
+
+**Training measurements (this laptop, 6 CPU threads, batch 16, 96x96, 4.81 M parameters):**
+- 3.84 to 4.55 s per step (median 4.16), 9.9 to 11.7 min per epoch, 12 epochs in 2 h 9 min.
+- Peak RAM 6.0 GB. Checkpoints 74 MB.
+- Validation MSE (pixel/255): 0.0144 after epoch 0, best 0.00662 at epoch 8, 0.00672 at the end.
+  Training MSE kept falling (0.0043), so the model was starting to overfit; the epoch-8
+  checkpoint is the one scored.
+
+**What was done:**
+- SimVP gSTA ported from OpenSTL into `scripts/simvp.py` (Apache-2.0 notice kept, licence in
+  `scripts/LICENSE-OpenSTL`). No OpenSTL or timm install.
+- Overfit test passed: 8 sequences, 300 steps, MSE 0.1166 to 0.0020, below persistence (0.0209)
+  on the same sequences.
+- A third SEVIR file (4.95 GB, July to December 2017) was added. Splits by time:
+  train 2,403 samples (13 Jun to 30 Sep 2017), validation 219 (1 Oct to 23 Dec 2017),
+  test 1,578 (1 Jul to 27 Sep 2019, unchanged).
+- Configuration: hid_S 32, hid_T 128, 4 + 4 layers, Adam, one-cycle learning rate up to 1e-3,
+  MSE loss, seed 0. Chosen once as "small"; nothing was tuned.
+
+Files: `outputs/results/scores_sevir.csv` (all methods, all leads, CSI/POD/FAR/FSS),
+`outputs/results/train_log_simvp_sevir.csv`, `outputs/fig_scores_sevir.png`,
+`outputs/fig_examples_scores_sevir.png`.
+
+Not checked in Phase 4: other model sizes or seeds, longer training, a loss that weights heavy
+rain, full 1 km resolution, SimVP on NUS data (not trained there at all).
+
+Disk used by this job: 10.8 GB of the 20 GB budget (9.6 GB SEVIR raw, 1.1 GB converted, 0.07 GB checkpoints).
+
+## Baseline results, Phases 1 to 3 (small-scale, downsampled, CPU-only; they rank methods, they are not final skill)
 
 CSI, cell by cell, test splits. P = persistence, L = Lucas-Kanade extrapolation.
 
@@ -84,7 +132,7 @@ SEVIR numbers were unchanged by the fix. The numbers above are from the correcte
   overlap, scoring self-check (perfect forecast gives hits only, masked cells ignored),
   Lucas-Kanade recovers a known shift.
 - Not checked: Lucas-Kanade parameters (defaults used), sensitivity to the rainy-sample rule,
-  statistical uncertainty of the scores, example forecast images, SEVIR at full resolution.
+  statistical uncertainty of the scores, example forecast images for NUS, SEVIR at full resolution.
 
 ## Phase 0: environment (verified)
 
@@ -127,13 +175,13 @@ SEVIR numbers were unchanged by the fix. The numbers above are from the correcte
 ## Problems
 
 - **Smart App Control is unpredictable.** It blocks unsigned DLLs by cloud reputation and its
-  verdicts changed between 26 and 29 Nov. Any compiled package (numpy, torch, OpenCV, the
+  verdicts changed between 26 and 29 Nov. On 29 Nov 16:25 it blocked a pysteps file for one run,
+  then allowed the same file a minute later; the run was simply repeated. Any compiled package (numpy, torch, OpenCV, the
   locally built pysteps) could be blocked later. Nothing in this project changes that setting.
 - The virtual environment lives in the OneDrive-synced repo and is now about 1.5 GB larger
   (PyTorch, SciPy, OpenCV).
 
 ## Next step
 
-Phase 4: port SimVP, overfit a few sequences, train the smallest useful configuration on SEVIR.
-It needs a validation file (about 6 GB, 2018) and probably the second 2017 file (4.95 GB) for
-enough training data; both fit the disk budget.
+Phase 5 (Singapore analysis: is land-only NUS data enough around Changi) and Phase 6 (laptop
+or lab GPU). Both wait for a go-ahead.

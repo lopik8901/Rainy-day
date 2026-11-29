@@ -10,7 +10,8 @@ Conversions and assumptions:
 - 1 km -> 4 km by averaging 4 x 4 blocks of pixel values, rounded to the nearest integer (error <= 0.5).
   Averaging lowers peaks, so high VIL levels are rarer here than in the full-resolution benchmark.
 - Events with missing data are dropped: catalog pct_missing > 0, or any pixel equal to 255.
-- Split is by file, hence by time: 2017 files are train, 2019-07..12 is test. No event is in both.
+- Split is by time: 2017 events before 1 October are train, 2017 events from 1 October are validation,
+  2019-07..12 is test. No event is in more than one split.
 """
 import csv
 import os
@@ -21,14 +22,18 @@ import numpy as np
 from common import ROOT, SEQ
 
 SRC, OUT = ROOT / "sevir", ROOT / "proc" / "sevir"
-SPLIT = {"SEVIR_VIL_STORMEVENTS_2017_0101_0630": "train", "SEVIR_VIL_STORMEVENTS_2019_0701_1231": "test"}
+SPLIT = {  # file -> split as a function of the event time, so splits never share an event or a date range
+    "SEVIR_VIL_STORMEVENTS_2017_0101_0630": lambda t: "train",
+    "SEVIR_VIL_STORMEVENTS_2017_0701_1231": lambda t: "train" if t < "2017-10-01" else "val",
+    "SEVIR_VIL_STORMEVENTS_2019_0701_1231": lambda t: "test",
+}
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     cat = {r["id"]: r for r in csv.DictReader(open(SRC / "CATALOG.csv", encoding="utf-8", errors="replace"))
            if r["img_type"] == "vil"}
     rows = []
-    for name, split in SPLIT.items():
+    for name, split_of in SPLIT.items():
         with h5py.File(SRC / f"{name}.h5", "r") as f:
             ids, vil = [i.decode() for i in f["id"][:]], f["vil"]
             assert vil.shape[1:] == (384, 384, 49) and vil.dtype == np.uint8, (vil.shape, vil.dtype)
@@ -40,12 +45,13 @@ if __name__ == "__main__":
                     continue
                 x = np.moveaxis(x, 2, 0).reshape(49, 96, 4, 96, 4).mean(axis=(2, 4))
                 keep.append(np.rint(x).astype(np.uint8))
-                rows += [[split, name, len(keep) - 1, s, ev, cat[ev]["time_utc"], cat[ev]["event_type"]]
+                rows += [[split_of(cat[ev]["time_utc"]), name, len(keep) - 1, s, ev, cat[ev]["time_utc"], cat[ev]["event_type"]]
                          for s in range(0, 49 - SEQ + 1, 12)]
         np.save(OUT / "tmp.npy", np.stack(keep))
         os.replace(OUT / "tmp.npy", OUT / f"{name}.npy")
-        times = [r[5] for r in rows if r[1] == name]
-        print(f"{name}: {len(ids)} events, {dropped} dropped for missing data, {len(keep)} kept, "
-              f"{3 * len(keep)} samples, {min(times)} to {max(times)} UTC, split={split}")
+        print(f"{name}: {len(ids)} events, {dropped} dropped for missing data, {len(keep)} kept")
+    for sp in ("train", "val", "test"):
+        times = [r[5] for r in rows if r[0] == sp]
+        print(f"{sp}: {len(times)} samples, {min(times)} to {max(times)} UTC")
     with open(OUT / "index.csv", "w", newline="") as f:
         csv.writer(f).writerows([["split", "file", "event", "start", "id", "time_utc", "event_type"], *rows])

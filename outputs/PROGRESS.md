@@ -3,8 +3,7 @@
 Last updated: 2026-11-29 20:45 SGT
 
 **Scope so far:** Phases 0 to 6 are done except 5c (SimVP on Singapore data), which was dropped
-for time. Phase 7 (improvement loop) was skipped. `monday_report.md` is NOT written: it was
-taken out of scope on request.
+for time. Phase 7 (improvement loop) was skipped. `monday_report.md` was written on 29 Nov, late evening.
 
 ## Status
 
@@ -20,7 +19,8 @@ taken out of scope on request.
 | 5c SimVP on NUS | Not done (dropped) |
 | 6 Resource verdict | Done: three measured timings, GPU figures are estimates |
 | Controller-style figures | Done: one land-arrival and one sea-arrival example from 2024 |
-| 7 Improvement loop, report | Not done |
+| Monday report | Done: `outputs/monday_report.md` |
+| 7 Improvement loop | Not done |
 
 ## Phase 5 result: is land-only data enough around Changi?
 
@@ -358,6 +358,5 @@ SEVIR numbers were unchanged by the fix. The numbers above are from the correcte
 
 ## Next step
 
-Write `outputs/monday_report.md` from this file (not started, out of scope for this pass).
-Later: 5c (SimVP on NUS at 500 m, about 6 hours of laptop training), and find out why
+The report is written. Later: 5c (SimVP on NUS at 500 m, about 6 hours of laptop training), and find out why
 Lucas-Kanade reads motion so low on the NUS fields.

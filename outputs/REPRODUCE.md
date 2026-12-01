@@ -86,3 +86,16 @@ bucket into `sevir\`, then rerun `prep_sevir.py` (it rebuilds the train / valida
 
 The arithmetic built on these is in `results\resource_estimate.csv`.
 
+## NEA radar experiment (needs the collector's archive in `rainy-day-data\nea\radar`)
+
+```
+.\.venv\Scripts\python scripts\prep_nea.py
+.\.venv\Scripts\python scripts\train.py train 10 nea sevir
+.\.venv\Scripts\python scripts\baselines.py nea --simvp=sevir,nea
+```
+
+- `prep_nea.py` takes about 20 minutes. Its sample counts grow as the collector adds frames, so
+  a rerun will not reproduce the 1 Dec numbers exactly.
+- The training line fine-tunes from `ckpt\simvp_sevir\best.pt` (82 minutes on 1 Dec).
+- The last line writes `results\scores_nea.csv`, `fig_scores_nea.png`, `fig_examples_scores_nea.png`.
+

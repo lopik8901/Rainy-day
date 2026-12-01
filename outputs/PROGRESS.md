@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-29 20:45 SGT
+Last updated: 2026-12-01 13:10 SGT
 
 **Scope so far:** Phases 0 to 6 are done except 5c (SimVP on Singapore data), which was dropped
 for time. Phase 7 (improvement loop) was skipped. `monday_report.md` was written on 29 Nov, late evening.
@@ -20,7 +20,61 @@ for time. Phase 7 (improvement loop) was skipped. `monday_report.md` was written
 | 6 Resource verdict | Done: three measured timings, GPU figures are estimates |
 | Controller-style figures | Done: one land-arrival and one sea-arrival example from 2024 |
 | Monday report | Done: `outputs/monday_report.md` |
+| NEA radar (sea-covering) experiment, 1 Dec | Done: converted, SimVP fine-tuned and scored. Fine-tuning did NOT help |
 | 7 Improvement loop | Not done |
+
+## NEA radar experiment (1 Dec): first test on data that sees the sea
+
+Small test: 202 test samples from two weeks (16 Nov to 1 Dec 2026), one training run. It ranks
+methods on this fortnight; it does not establish skill for other seasons.
+
+**Data** (`scripts/prep_nea.py`): the collector's 70 km radar archive, 39,472 frames from
+16 Jul to 1 Dec 2026, 409 of 39,881 five-minute slots missing. Every visible pixel is one of the
+33 colours in NEA's legend (checked on all frames), so each pixel converts exactly to a level
+1 to 33. No pixel shows an echo in more than half the frames, so no clutter mask was needed.
+Reduced from 480x480 (about 290 m) to 96x96 cells (about 1.46 km), 140 km across, centred
+2 km from Changi. Stored as level x 255/33. Samples: train 1,291 (16 Jul to 31 Oct, a start
+every 30 min), validation 202 (1 to 15 Nov), test 202 (16 Nov to 1 Dec), hourly starts.
+NEA gives class names, not mm/h: Light from level 1, Moderate from 17, Heavy from 26.
+
+**CSI on the test set** (`results/scores_nea.csv`, `fig_scores_nea.png`,
+`fig_examples_scores_nea.png`). P = persistence, L = Lucas-Kanade, U = SimVP trained on US
+storms and used unchanged, F = the same model fine-tuned on NEA data.
+
+| Level (share of test cells) | 15 min P / L / U / F | 30 min P / L / U / F | 60 min P / L / U / F |
+|---|---|---|---|
+| Any echo (15.2%) | 0.58 / 0.60 / 0.64 / 0.63 | 0.46 / 0.47 / 0.54 / 0.52 | 0.34 / 0.33 / 0.42 / 0.41 |
+| Moderate or more (1.2%) | 0.30 / 0.35 / 0.38 / 0.38 | 0.14 / 0.18 / 0.20 / 0.15 | 0.06 / 0.06 / 0.05 / 0.00 |
+| Heavy (0.17%) | 0.15 / 0.18 / 0.14 / 0.13 | 0.04 / 0.05 / 0.03 / 0.01 | 0.00 / 0.01 / 0.00 / 0.00 |
+
+- **Fine-tuning did not help. The fine-tuned model is equal to or worse than the unchanged US
+  model at every level and lead time**, and at 60 minutes it forecasts almost no moderate rain
+  at all (hit rate 0.1% against 6% unchanged and 11% for the baselines). Negative result.
+- **The US-trained model transfers without any Singapore training** for rain / no rain: best of
+  the four at every lead (0.54 against 0.47 at 30 minutes), and best at the moderate level at
+  15 and 30 minutes.
+- **For heavy cells nothing beats optical flow**, and nothing is useful beyond 15 minutes. Both
+  SimVP versions find fewer heavy cells than the baselines (hit rate at 15 minutes 14 to 15%
+  against 26 to 27%).
+- **Optical flow now beats persistence at the moderate level** (0.35 against 0.30 at 15 minutes,
+  0.18 against 0.14 at 30), which it did not on the land-only NUS data. Only 5% of the forecast
+  cells at 30 minutes and 8% at 60 depend on areas outside the view, against 16% and 25% on NUS.
+  This is consistent with the Phase 5 conclusion that seeing the sea helps, on a different
+  dataset, season and scale, so it is supporting evidence and not a controlled comparison.
+
+**Fine-tuning run** (`results/train_log_simvp_nea.csv`): started from the best US checkpoint,
+learning rate 3e-4 (a third of the original, not tuned), 10 epochs of 80 steps, 4.5 to 6.7 s
+per step, 82 minutes in total, 5.7 GB peak RAM. Validation MSE was best after epoch 1 (0.00522)
+and rose afterwards while training MSE kept falling (0.0056 to 0.0034): overfitting from the
+second epoch on. The epoch-1 checkpoint is the one scored.
+
+Why fine-tuning hurt is NOT established. Candidates, untested: too little data (1,291
+overlapping samples from 3.5 months); the mean-squared-error loss, which rewards forecasting
+nothing when moderate and heavy cells are 1.2% and 0.17% of the data; the learning rate.
+
+Not checked: the 240 km range; a from-scratch model on NEA data; a loss weighted towards heavy
+rain; a Changi-box analysis on this data (21 heavy events at the centre, too few); whether the
+33 legend steps are evenly spaced in intensity; score uncertainty.
 
 ## Phase 5 result: is land-only data enough around Changi?
 

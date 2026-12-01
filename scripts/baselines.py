@@ -1,9 +1,10 @@
 """Score the two no-training baselines on the test split of one dataset.
 
-  python scripts/baselines.py nus|sevir [max_samples] [--simvp]
+  python scripts/baselines.py nus|sevir|nea [max_samples] [--simvp[=CKPT,CKPT...]]
 
 With --simvp the trained SimVP checkpoint (ckpt/simvp_<dataset>/best.pt) is scored on the same samples,
-and outputs are named scores_<dataset> instead of baselines_<dataset>.
+and outputs are named scores_<dataset> instead of baselines_<dataset>. --simvp=sevir,nea scores several
+checkpoints; one trained on another dataset is labelled zero-shot (it never saw this dataset).
 
 Baselines (pysteps): Eulerian persistence (last frame held), and Lagrangian persistence
 (Lucas-Kanade motion from the last 4 input frames + semi-Lagrangian extrapolation).
@@ -36,6 +37,8 @@ CFG = {
     "nus": dict(thr=[1.0, 10.0, 30.0], scales=[1, 4, 8, 16], km=0.5, unit="mm/h", db=True),
     # thresholds on the 0-255 VIL pixel scale (SEVIR's standard levels); cells are 4 km
     "sevir": dict(thr=[16.0, 74.0, 133.0], scales=[1, 2, 4, 8], km=4.0, unit="VIL px", db=False),
+    # NEA legend level x 255/33 (see prep_nea.py): any echo, Moderate class, Heavy class; cells are about 1.46 km
+    "nea": dict(thr=[8.0, 131.0, 201.0], scales=[1, 2, 4, 8], km=1.46, unit="NEA level x 255/33", db=False),
 }
 
 
@@ -49,6 +52,10 @@ def samples(ds, split="test"):
                 last = (r["date"], np.load(ROOT / f"proc/nus/days/{r['date']}.npz")["rain"])
             s = int(r["start"])
             yield last[1][s:s + SEQ], mask
+    elif ds == "nea":
+        frames = np.load(ROOT / "proc/nea/frames.npy", mmap_mode="r")
+        for r in rows:
+            yield frames[int(r["start"]):int(r["start"]) + SEQ].astype(np.float32), np.ones((96, 96), bool)
     else:
         files = {}
         for r in rows:
@@ -107,10 +114,10 @@ def simvp_forecaster(ds):
     return forecast
 
 
-def main(ds, limit=None, simvp=False):
+def main(ds, limit=None, simvp=()):
     c = CFG[ds]
-    methods = ["persistence", "lagrangian"] + (["simvp"] if simvp else [])
-    model = simvp_forecaster(ds) if simvp else None
+    models = {("simvp" if name == ds else f"simvp_{name}_zero_shot"): simvp_forecaster(name) for name in simvp}
+    methods = ["persistence", "lagrangian", *models]
     total = sum(r["split"] == "test" for r in csv.DictReader(open(ROOT / "proc" / ds / "index.csv")))
     total = min(total, limit or total)
     examples = {total // 4: None, total // 2: None, 3 * total // 4: None}
@@ -124,8 +131,8 @@ def main(ds, limit=None, simvp=False):
         x_in, y = x[:N_IN], x[N_IN:]
         lag, unk, ok = lagrangian(x_in, mask, c["db"])
         fcs = {"persistence": np.repeat(x_in[-1:], N_OUT, 0), "lagrangian": lag}
-        if simvp:
-            fcs["simvp"] = model(x_in)
+        for m, model in models.items():
+            fcs[m] = model(x_in)
         if n in examples:
             examples[n] = (x_in[-1], y, fcs, mask)
         unknown += unk[:, mask].mean(1)
@@ -197,6 +204,7 @@ def plot(ds, rows, n, methods, tag):
 
     c = CFG[ds]
     styles = {"persistence": "o--", "lagrangian": "s-", "simvp": "^-"}
+    styles.update({m: "d-." for m in methods if m not in styles})
     get = lambda m, metric, t, s="": [r[6] for r in rows if r[1] == m and r[3] == metric and r[4] == t and r[5] == s]
     leads = [5 * (L + 1) for L in range(N_OUT)]
     mid = c["scales"][2]
@@ -223,5 +231,6 @@ if __name__ == "__main__":
     ob = np.zeros((1, 4, 4)); ob[0, 0, :2] = 5; fc = ob.copy(); fc[0, 3, 3] = 9
     mk = np.ones((4, 4), bool); mk[3, 3] = False
     assert counts(fc, ob, mk, 1.0).tolist() == [[2, 0, 0]] and counts(fc, ob, ~mk, 1.0).tolist() == [[0, 0, 1]]
-    args = [a for a in sys.argv[1:] if a != "--simvp"]
-    main(args[0], int(args[1]) if len(args) > 1 else None, simvp="--simvp" in sys.argv)
+    args = [a for a in sys.argv[1:] if not a.startswith("--simvp")]
+    flag = next((a for a in sys.argv[1:] if a.startswith("--simvp")), None)
+    main(args[0], int(args[1]) if len(args) > 1 else None, simvp=() if flag is None else flag.partition("=")[2].split(",") if "=" in flag else [args[0]])

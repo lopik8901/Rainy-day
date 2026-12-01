@@ -2,11 +2,14 @@
 
   python scripts/train.py overfit            prove the code learns: memorise 8 sequences
   python scripts/train.py bench [H W BATCH]  time a few training steps, no saving (other sizes use random frames)
-  python scripts/train.py train EPOCHS       train; resumes from the last finished epoch if interrupted
+  python scripts/train.py train EPOCHS [DATASET [INIT]]
+                                             train; resumes from the last finished epoch if interrupted.
+                                             DATASET is sevir (default) or nea. INIT names a dataset whose best
+                                             checkpoint is the starting point (fine-tuning, at a lower learning rate).
 
 Inputs are 13 frames, targets the next 12, both scaled to 0-1 (VIL pixel / 255). SimVP returns as many
 frames as it is given, so the first 12 outputs are used. Loss is mean squared error.
-Checkpoints: <data root>/ckpt/simvp_sevir/{last,best}.pt   Log: outputs/results/train_log_simvp_sevir.csv
+Checkpoints: <data root>/ckpt/simvp_<dataset>/{last,best}.pt   Log: outputs/results/train_log_simvp_<dataset>.csv
 """
 import csv
 import ctypes
@@ -23,16 +26,18 @@ from simvp import SimVP_Model
 SEED = 0
 THREADS = 6  # of 8 physical cores: leaves room for the desktop and the NEA collector
 BATCH, LR = 16, 1e-3
+LR_FINETUNE = 3e-4  # not tuned: a third of the from-scratch rate so the pretrained weights are not washed out
 # Smallest configuration that keeps SimVP's structure: 4 encoder/decoder layers (96 -> 24 latent grid),
 # 4 translator blocks. OpenSTL's default is hid_S=16, hid_T=256, N_S=4, N_T=4.
 MODEL = dict(in_shape=(N_IN, 1, 96, 96), hid_S=32, hid_T=128, N_S=4, N_T=4)
-CKPT = ROOT / "ckpt" / "simvp_sevir"
-LOG = REPO / "outputs" / "results" / "train_log_simvp_sevir.csv"
 
 
-def load(split):
-    """uint8 [n, 25, 96, 96] for one split of the SEVIR index."""
-    rows = [r for r in csv.DictReader(open(ROOT / "proc/sevir/index.csv")) if r["split"] == split]
+def load(split, ds="sevir"):
+    """uint8 [n, 25, 96, 96] for one split of a dataset's index."""
+    rows = [r for r in csv.DictReader(open(ROOT / f"proc/{ds}/index.csv")) if r["split"] == split]
+    if ds == "nea":
+        frames = np.load(ROOT / "proc/nea/frames.npy", mmap_mode="r")
+        return np.stack([frames[int(r["start"]):int(r["start"]) + N_IN + N_OUT] for r in rows])
     files = {f: np.load(ROOT / f"proc/sevir/{f}.npy", mmap_mode="r") for f in {r["file"] for r in rows}}
     return np.stack([files[r["file"]][int(r["event"]), int(r["start"]):int(r["start"]) + N_IN + N_OUT] for r in rows])
 
@@ -102,11 +107,12 @@ def bench(h=None, w=None, bs=BATCH):
     print(f"{data.shape[2]}x{data.shape[3]}, batch {bs}: {s:.2f} s/step (median of 6), {s / bs:.3f} s/sample, peak RAM {peak_mb():.0f} MB")
 
 
-def train(epochs):
-    model, tr, va = setup(), load("train"), load("val")
-    steps = len(tr) // BATCH
-    opt = torch.optim.Adam(model.parameters(), lr=LR)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=LR, total_steps=epochs * steps)
+def train(epochs, ds="sevir", init=None):
+    CKPT, LOG = ROOT / "ckpt" / f"simvp_{ds}", REPO / "outputs" / "results" / f"train_log_simvp_{ds}.csv"
+    model, tr, va = setup(), load("train", ds), load("val", ds)
+    steps, lr = len(tr) // BATCH, LR_FINETUNE if init else LR
+    opt = torch.optim.Adam(model.parameters(), lr=lr)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=epochs * steps)
     start, best = 0, float("inf")
     CKPT.mkdir(parents=True, exist_ok=True)
     if (CKPT / "last.pt").exists():
@@ -116,6 +122,9 @@ def train(epochs):
         start, best = ck["epoch"] + 1, ck["best"]
         print(f"resuming at epoch {start}")
     else:
+        if init:
+            model.load_state_dict(torch.load(ROOT / "ckpt" / f"simvp_{init}" / "best.pt", weights_only=False)["model"])
+            print(f"starting from the best simvp_{init} checkpoint, learning rate {lr}")
         LOG.parent.mkdir(parents=True, exist_ok=True)
         csv.writer(open(LOG, "w", newline="")).writerow(["epoch", "train_mse", "val_mse", "sec_per_step", "epoch_min", "peak_ram_mb"])
     print(f"train {len(tr)} samples, val {len(va)}, {steps} steps/epoch, {epochs} epochs", flush=True)
@@ -147,4 +156,4 @@ def train(epochs):
 
 
 if __name__ == "__main__":
-    {"overfit": overfit, "bench": lambda: bench(*map(int, sys.argv[2:])), "train": lambda: train(int(sys.argv[2]))}[sys.argv[1]]()
+    {"overfit": overfit, "bench": lambda: bench(*map(int, sys.argv[2:])), "train": lambda: train(int(sys.argv[2]), *sys.argv[3:5])}[sys.argv[1]]()

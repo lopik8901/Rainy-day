@@ -350,6 +350,15 @@ SEVIR numbers were unchanged by the fix. The numbers above are from the correcte
 - **NUS units, checked 29 Nov:** with mm per 5 minutes the yearly land-average total is 2,723 to
   3,076 mm for 2020 to 2024. With mm/h it would be 12 times less, which is impossible for
   Singapore, so the assumption stands. No official gauge total was fetched to compare against.
+- **Checked against airport weather reports, 2 Dec** (`scripts/check_metar.py`, using Changi METAR
+  reports 2020 to 2024 from the Iowa Environmental Mesonet archive, supplied by the user, not in the repo):
+  around the 797 reports of heavy rain at the airport, the NUS Changi-box rain within 30 minutes was at
+  least 1 mm/h for 100%, at least 10 mm/h for 93% and at least 30 mm/h for 65% (median 37.8 mm/h).
+  If the NUS clock were UTC those figures fall to 24%, 9% and 4%, the same as a 3-day-shifted control.
+  So the NUS clock is Singapore time: this is now verified, not assumed.
+  The same check on the heavy-rain rule: 71% of the 406 airport heavy-rain episodes have one of the 516
+  NUS events nearby, 57% of NUS events have a heavy-rain report nearby, and 84% have a heavy-rain or
+  thunderstorm report. The two definitions overlap well but are not the same thing.
 - **NUS time is UTC+8.** Used for the time-of-day chart in Phase 5a. If the files are in UTC the
   afternoon peak (12:00 to 18:00) would really be 20:00 to 02:00, which is not plausible for
   Singapore convection, so the assumption looks right.

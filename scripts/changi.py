@@ -134,7 +134,7 @@ def events():
         d = dt.date.fromisoformat(DAYS[k // 288].stem)
         row = dict(k=int(k), date=str(d), time=f"{k % 288 // 12:02d}:{k % 288 % 12 * 5:02d}", year=d.year, month=d.month,
                    hour=k % 288 // 12, peak_box_mmh=round(float(box[k:end].max()), 1), heavy_min=int(heavy[k:end].sum() * 5),
-                   speed_kmh=round(speed, 1),
+                   speed_kmh=round(speed, 1), ve_kmh=round(float(ve) * 12, 2), vn_kmh=round(float(vn) * 12, 2),
                    lk_speed_kmh=round(float(np.hypot(lk[0][BOX].mean() * CELL_E, lk[1][BOX].mean() * CELL_N)) * 12, 1), from_dir=compass(-ve, -vn) if speed >= 5 else "slow")
         for L in LEADS:
             n = L // 5

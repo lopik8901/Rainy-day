@@ -99,3 +99,13 @@ The arithmetic built on these is in `results\resource_estimate.csv`.
 - The training line fine-tunes from `ckpt\simvp_sevir\best.pt` (82 minutes on 1 Dec).
 - The last line writes `results\scores_nea.csv`, `fig_scores_nea.png`, `fig_examples_scores_nea.png`.
 
+## Satellite check (needs `results\changi_events.csv` from Phase 5)
+
+```
+.\.venv\Scripts\python scripts\himawari.py fetch
+.\.venv\Scripts\python scripts\himawari.py check
+```
+
+`fetch` downloads about 460 scans of 2.3 MB from NOAA's public bucket and keeps only a 1 MB file of
+crops. `check` writes `results\himawari_visibility.csv`.
+

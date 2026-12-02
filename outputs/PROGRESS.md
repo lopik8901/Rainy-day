@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-01 13:10 SGT
+Last updated: 2026-12-02 19:15 SGT
 
 **Scope so far:** Phases 0 to 6 are done except 5c (SimVP on Singapore data), which was dropped
 for time. Phase 7 (improvement loop) was skipped. `monday_report.md` was written on 29 Nov, late evening.
@@ -22,6 +22,47 @@ for time. Phase 7 (improvement loop) was skipped. `monday_report.md` was written
 | Monday report | Done: `outputs/monday_report.md` |
 | NEA radar (sea-covering) experiment, 1 Dec | Done: converted, SimVP fine-tuned and scored. Fine-tuning did NOT help |
 | 7 Improvement loop | Not done |
+
+## Satellite check (2 Dec): can public satellite data fill the sea blind spot?
+
+Small test: 112 Changi heavy-rain events from January 2020 to March 2021 only.
+
+**What was tested** (`scripts/himawari.py`, `results/himawari_visibility.csv`): NOAA's public
+Himawari-8 rainfall-rate product (an estimate in mm/h from infrared cloud-top temperatures, 2 km,
+every 10 minutes). For each NUS heavy-rain event at Changi, the scans at onset, 30 and 60 minutes
+before, and a control scan 3 days earlier. "Seen" = at least 2 pixels at or above a threshold
+within 15 km of a point. The upstream point is Changi moved back along the storm motion from 5a.
+
+| Where and when | Threshold | Events | Control (3 days earlier) |
+|---|---|---|---|
+| Around Changi at onset (NUS says the box is heavy) | 1 mm/h | 62.5% | 19.6% |
+| | 5 mm/h | 18.8% | 5.4% |
+| | 10 mm/h | 10.7% | 0% |
+| Upstream, 30 min before, sea-side events (61) | 1 mm/h | 49.2% | 21.3% |
+| Upstream, 30 min before, land-visible events (28) | 1 mm/h | 57.1% | 14.3% |
+| Upstream, 60 min before, sea-side events (76) | 1 mm/h | 42.1% | 19.7% |
+
+- **The product carries some signal but is weak.** It shows rain upstream of about half the
+  sea-side events 30 minutes ahead, against one in five by chance.
+- **It misses a third of storms even when they are over Changi**, and almost never reports
+  them as heavy: when NUS has at least 10% of the box at 30 mm/h, the satellite product shows
+  10 mm/h anywhere within 15 km in only 11% of cases.
+- So this ready-made product cannot stand in for radar. It might still help as an extra input.
+- This tested NOAA's derived rain estimate, NOT the raw infrared images. A model trained on raw
+  cloud-top temperatures could do better or worse; untested.
+
+Limits of this check:
+- **Placement is not verified.** Pixel positions come from the standard Himawari projection
+  formula (the files carry no coordinates). The extra rain at event times is spread over the
+  whole region (rain frequency +0.08 within 40 km of Changi, +0.06 beyond 80 km) with no clear
+  peak at Changi, so this data cannot confirm the placement to better than tens of km.
+- Parallax (about 10 km for a high cloud top at Singapore) is not corrected; the 15 km disc is
+  meant to absorb it.
+- Only 464 of 1,196 requested scans exist in the small format. From April 2021 the product's
+  files are renamed and 68 MB each (about 50 GB for the rest of the sample), so 2021-04 to
+  2022-12 was not fetched. The product does not exist for 2023 and 2024 (Himawari-9 bucket).
+- Raw infrared images do exist for all of 2020 to 2024 (about 6 MB per scan for the two strips
+  over Singapore).
 
 ## NEA radar experiment (1 Dec): first test on data that sees the sea
 

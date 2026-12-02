@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-02 19:15 SGT
+Last updated: 2026-12-02 20:15 SGT
 
 **Scope so far:** Phases 0 to 6 are done except 5c (SimVP on Singapore data), which was dropped
 for time. Phase 7 (improvement loop) was skipped. `monday_report.md` was written on 29 Nov, late evening.
@@ -52,10 +52,10 @@ within 15 km of a point. The upstream point is Changi moved back along the storm
   cloud-top temperatures could do better or worse; untested.
 
 Limits of this check:
-- **Placement is not verified.** Pixel positions come from the standard Himawari projection
-  formula (the files carry no coordinates). The extra rain at event times is spread over the
-  whole region (rain frequency +0.08 within 40 km of Changi, +0.06 beyond 80 km) with no clear
-  peak at Changi, so this data cannot confirm the placement to better than tens of km.
+- **Placement, verified afterwards (see the raw infrared test below):** pixel positions come
+  from the standard Himawari projection formula. The same formula applied to raw infrared files
+  reproduces an independent decode to the exact pixel, so the weak result here is the product,
+  not a positioning error.
 - Parallax (about 10 km for a high cloud top at Singapore) is not corrected; the 15 km disc is
   meant to absorb it.
 - Only 464 of 1,196 requested scans exist in the small format. From April 2021 the product's
@@ -63,6 +63,37 @@ Limits of this check:
   2022-12 was not fetched. The product does not exist for 2023 and 2024 (Himawari-9 bucket).
 - Raw infrared images do exist for all of 2020 to 2024 (about 6 MB per scan for the two strips
   over Singapore).
+
+**Raw infrared test (2 Dec, evening)** (`python scripts/himawari.py fetch ir`, `check ir`,
+`results/himawari_visibility_ir.csv`): band 13 brightness temperature, 497 of the 516 Changi
+events from 2020 to 2024 (2,039 of 2,064 scans exist). "Seen" = at least 2 pixels at or below
+a temperature within 15 km.
+
+Decoder check: my reader for the raw format agrees with the decoded examples in the
+user-supplied zip to 0.01 K (correlation 0.9999 and 0.9998 on two scans), and the agreement is
+best at zero pixel shift. Decoding and placement are verified against an independent decode.
+
+| Where and when | 235 K or colder: events / control | 220 K or colder: events / control |
+|---|---|---|
+| Around Changi at onset (NUS says the box is heavy) | 69.4% / 28.6% | 45.5% / 15.7% |
+| Upstream, 30 min before, sea-side events (262) | 58.4% / 30.5% | 38.9% / 15.3% |
+| Upstream, 30 min before, land-visible events (134) | 65.7% / 26.1% | 47.8% / 12.7% |
+| Upstream, 30 min before, formed in place (101) | 44.6% / 30.7% | 21.8% / 17.8% |
+| Upstream, 60 min before, sea-side events (336) | 48.2% / 28.3% | 33.0% / 14.0% |
+
+- **Raw infrared is no better than NOAA's rainfall product as a detector.** Both sit about 25
+  to 30 percentage points above chance. Sea-side storms show deep cold cloud upstream 30
+  minutes ahead in 58% of cases, but so do 31% of ordinary times.
+- **Three in ten heavy-rain onsets at Changi have no deep cold cloud within 15 km at all**, so a
+  cloud-top view cannot see them however it is processed with a fixed temperature threshold.
+- "Formed in place" events show almost no upstream signal (45% against 31%), as expected.
+- **Conclusion for option 1:** satellite images contain real but modest information about storms
+  approaching over the sea. They are not a substitute for radar. A model could still extract
+  more than a fixed threshold does (cooling rates, texture, several bands); that is untested,
+  and the result here does not make a strong case for building the full dataset first.
+
+Not checked: other infrared bands or band differences; cooling rate between scans; a parallax
+correction; a different search radius; events as defined by the airport reports.
 
 ## NEA radar experiment (1 Dec): first test on data that sees the sea
 

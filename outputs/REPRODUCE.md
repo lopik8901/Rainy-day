@@ -99,6 +99,14 @@ The arithmetic built on these is in `results\resource_estimate.csv`.
 - The training line fine-tunes from `ckpt\simvp_sevir\best.pt` (82 minutes on 1 Dec).
 - The last line writes `results\scores_nea.csv`, `fig_scores_nea.png`, `fig_examples_scores_nea.png`.
 
+Data-stretching test (extra 240 km patches, flips, weighted loss; about 2 h 45 min of training):
+
+```powershell
+.\.venv\Scripts\python scripts\prep_nea.py crops
+.\.venv\Scripts\python scripts\train.py train 6 nea_aug sevir
+.\.venv\Scripts\python scripts\baselines.py nea --simvp=sevir,nea,nea_aug
+```
+
 ## Satellite check (needs `results\changi_events.csv` from Phase 5)
 
 ```

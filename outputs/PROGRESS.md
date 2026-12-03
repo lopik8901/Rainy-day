@@ -1,33 +1,55 @@
 # Progress
 
-Last updated: 2026-12-03 11:45 SGT
+Last updated: 2026-12-04 00:30 SGT
 
-## STOPPED, 3 Dec 11:30: Windows is blocking PyTorch on this laptop
+## Data-stretching test on NEA data (3 Dec): mixed result
 
-**Reason.** Smart App Control began blocking PyTorch's own files this morning
-(`torch\_C.cp311-win_amd64.pyd`, `torch\lib	orch_global_deps.dll`). The Windows code-integrity
-log names Smart App Control as the cause. The same install trained models on 29 Nov and 1 Dec.
-Tried: retrying for five minutes (earlier blocks cleared within a minute; this one did not);
-checking the installed files against pip's recorded hashes (all 10 binaries intact, so nothing
-is corrupted); checking the network and other compiled packages (numpy, h5py, OpenCV, Pillow
-all load). No training or SimVP scoring can run on this laptop while the block lasts. Baselines,
-data preparation and the Changi and satellite analyses are unaffected.
+Four techniques applied together to the NEA fine-tune (`train.py train 6 nea_aug sevir`):
+(1) 3,000 extra 96 x 96 training patches cut from the 240 km frames (of 26,709 rainy tiles available),
+(2) random quarter-turns and mirroring, (3) loss weighted by observed intensity (1/2/5/10/30),
+(4) 2,400 of the 3,000 patches chosen because they contain Moderate or heavier echo.
+Start = the US-trained model. 4,291 training samples, 6 passes, 2 h 43 min on the laptop CPU, one
+run, one seed. Best checkpoint = pass 5 (chosen on weighted validation loss). Test set unchanged:
+202 samples of the 70 km view, 16 Nov to 1 Dec 2026.
 
-**What was about to run** (ready, not started): fine-tuning on NEA data with four additions,
-`python scripts/train.py train 6 nea_aug sevir`, about 2.5 hours. The extra training patches
-are already cut (3,000 from 26,709 available; `prep_nea.py crops`).
+CSI on the test set (higher is better). P = no change, L = optical flow, US = US model unchanged,
+FT = plain fine-tune (1 Dec), AUG = this run.
 
-**Options.**
-1. Run it on the lab GPU server instead (Linux, no Smart App Control). Needs the VPN and an SSH
-   key set up by the user. Best option, and where training belongs anyway.
-2. Wait and retry: Smart App Control verdicts on this machine have changed without warning
-   before, in both directions.
-3. Try a different official PyTorch build, which Windows may or may not accept.
-4. The user changes Smart App Control themself. Not recommended lightly: once turned off it
-   cannot be turned back on without resetting Windows. Nothing in this project touches it.
+| Level | Lead | P | L | US | FT | AUG |
+|---|---|---|---|---|---|---|
+| Any echo | 15 min | 0.58 | 0.60 | **0.64** | 0.63 | 0.55 |
+| Any echo | 30 min | 0.46 | 0.47 | **0.54** | 0.52 | 0.43 |
+| Any echo | 60 min | 0.34 | 0.33 | **0.42** | 0.41 | 0.28 |
+| Moderate or more | 15 min | 0.30 | 0.35 | 0.38 | 0.38 | **0.43** |
+| Moderate or more | 30 min | 0.14 | 0.18 | 0.20 | 0.15 | **0.29** |
+| Moderate or more | 60 min | 0.06 | 0.06 | 0.05 | 0.00 | **0.14** |
+| Heavy | 15 min | 0.15 | **0.18** | 0.14 | 0.13 | 0.14 |
+| Heavy | 30 min | 0.04 | **0.05** | 0.03 | 0.01 | 0.03 |
+| Heavy | 60 min | 0.00 | **0.01** | 0.00 | 0.00 | 0.00 |
 
-**Scope so far:** Phases 0 to 6 are done except 5c (SimVP on Singapore data), which was dropped
-for time. Phase 7 (improvement loop) was skipped. `monday_report.md` was written on 29 Nov, late evening.
+- **Moderate rain: clearly better.** It is the first model here that still has skill at Moderate
+  level 60 minutes ahead. It finds far more of it (hit rate at 30 min 0.51 against 0.17 to 0.29
+  for the others) at a false-alarm ratio of 0.60 (US model 0.46, optical flow 0.67).
+- **Any echo: clearly worse, below "no change".** The model now paints rain too widely: hit rate
+  0.90 to 0.92 but false-alarm ratio 0.42 / 0.55 / 0.72 at 15 / 30 / 60 min (US model 0.26 / 0.36 /
+  0.49). This is the expected price of the intensity weights, which punish a missed echo more
+  than a false one.
+- **Heavy rain: no improvement.** Still at or below optical flow, and nothing at 60 minutes.
+  Heavy cells are 0.35% of the patch targets; the techniques did not fix that.
+- **Not a clean win.** Which model is "best" now depends on the level that matters. For a
+  controller display, the over-forecast of light rain would have to be fixed first.
+
+Limits: the four techniques were run together, so the gain and the loss cannot be assigned to one
+of them (the over-forecasting most likely comes from the weights; that is an inference, not
+tested). Weights were taken from the HKO-7 benchmark and not tuned. Validation loss was still
+moving at the last pass, so 6 passes may be too few. Only 3,000 of 26,709 tiles were used. The
+test period is two weeks of one season.
+
+Windows note: PyTorch was blocked by Smart App Control on 3 Dec from about 11:25, worked again by
+21:17, and the run completed. At scoring time Windows blocked one pysteps extension (`_vet`,
+never used here); scoring was run with a stand-in for that one module, and it reproduced every
+earlier row of `scores_nea.csv` exactly. If `baselines.py` fails with "Application Control
+policy has blocked this file", retry later; nothing in the project is damaged.
 
 ## Status
 

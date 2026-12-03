@@ -1,6 +1,7 @@
 """Convert the archived NEA 70 km radar PNGs to the common format and index rainy samples.
 
-  python scripts/prep_nea.py
+  python scripts/prep_nea.py            the 70 km frames and the sample index (below)
+  python scripts/prep_nea.py crops      extra training patches cut from the 240 km frames (see crops())
 
 Reads the collector's archive (read-only) and writes proc/nea/frames.npy, uint8 [slots, 96, 96], one slot per
 5 minutes from the first frame; proc/nea/meta.npz (valid[slots], first timestamp); proc/nea/index.csv.
@@ -22,6 +23,7 @@ import csv
 import datetime as dt
 import json
 import re
+import sys
 
 import numpy as np
 from PIL import Image
@@ -44,6 +46,16 @@ def legend():
 def levels(path, lut):
     """One PNG -> (uint8 [480, 480] of legend levels, number of visible pixels whose colour is not in the legend)."""
     im = Image.open(path)
+    if im.mode == "P":  # palette image: map the few palette entries instead of every pixel (about 10 times faster)
+        pal, tr = im.getpalette(), im.info.get("transparency")
+        table = np.full(256, 255, np.uint8)
+        table[:len(pal) // 3] = [lut.get(tuple(pal[i:i + 3]), 255) for i in range(0, len(pal), 3)]
+        table[[tr] if isinstance(tr, int) else [i for i, a in enumerate(tr or b"") if a == 0]] = 0
+        out = table[np.asarray(im)]
+        assert out.shape == (480, 480), (path, out.shape)
+        unknown = int((out == 255).sum())
+        out[out == 255] = 0
+        return out, unknown
     rgba = np.asarray(im.convert("RGBA"))
     assert rgba.shape == (480, 480, 4), (path, rgba.shape)
     key = rgba[..., 0].astype(np.int32) << 16 | rgba[..., 1].astype(np.int32) << 8 | rgba[..., 2]
@@ -56,9 +68,76 @@ def levels(path, lut):
     return out, unknown
 
 
+def crops(n_storm=2400, n_quiet=600):
+    """More training examples from the same months: 96 x 96 patches cut from the 240 km frames (1 km per pixel).
+
+    Each 480 x 480 frame is split into a 5 x 5 grid of tiles, so storms anywhere within 240 km of Singapore
+    become examples, not only those in the 70 km view. Windows are 25 gap-free frames starting every 30 minutes,
+    training period only (before 1 Nov 2026). A tile is 'rainy' if some frame has echo on at least 5% of it and
+    'storm' if some target frame has at least 0.5% of it at Moderate or more (level 17). Storm tiles are
+    favoured: n_storm of them and n_quiet other rainy tiles are drawn at random (fixed seed).
+    Writes proc/nea/crops240.npy, uint8 [n, 25, 96, 96] on the same level x 255/33 scale, and crops240.csv.
+    """
+    lut = legend()
+    files = [p for p in sorted((SRC / "240km" / "png").rglob("*.png")) if p.name.split("_")[1][:8] < SPLITS[0][1].replace("-", "")]
+    times = [dt.datetime.strptime(p.name.split("_")[1][:15], "%Y%m%dT%H%M%S") for p in files]
+    slot = [int((t - times[0]).total_seconds() // 300) for t in times]
+    freq, unknown = np.zeros((480, 480)), [0]
+
+    def windows(count):
+        buf = {}
+        for p, k in zip(files, slot):
+            lv, u = levels(p, lut)
+            if count:
+                freq[...] += lv > 0
+                unknown[0] += u
+            buf = {j: v for j, v in buf.items() if j > k - SEQ}
+            buf[k] = lv
+            s = k - SEQ + 1
+            if s % 6 == 0 and len(buf) == SEQ:
+                yield s, np.stack([buf[j] for j in range(s, k + 1)])
+
+    tiles = lambda a: a.reshape(a.shape[0], 5, 96, 5, 96).mean(axis=(2, 4))
+    meta = []
+    for s, w in windows(True):
+        rainy, storm = tiles(w > 0).max(0) >= WET_SHARE, tiles(w[13:] >= 17).max(0) >= 0.005
+        meta += [(s, ty, tx, bool(storm[ty, tx])) for ty in range(5) for tx in range(5) if rainy[ty, tx]]
+    assert unknown[0] == 0, f"{unknown[0]} visible pixels are not legend colours"
+    keep = freq / len(files) <= CLUTTER
+    n_st = sum(m[3] for m in meta)
+    print(f"{len(files)} frames, {times[0]} to {times[-1]}; clutter pixels {int((~keep).sum())}; "
+          f"rainy tiles {len(meta)}, of which storm tiles {n_st}")
+    rng = np.random.default_rng(0)
+    st, qu = [m for m in meta if m[3]], [m for m in meta if not m[3]]
+    chosen = [st[i] for i in sorted(rng.choice(len(st), min(n_storm, len(st)), replace=False))] + \
+             [qu[i] for i in sorted(rng.choice(len(qu), min(n_quiet, len(qu)), replace=False))]
+    want = {}
+    for m in chosen:
+        want.setdefault(m[0], []).append(m)
+    out, rows = [], []
+    for s, w in windows(False):
+        for _, ty, tx, storm in want.get(s, []):
+            out.append(np.rint((w * keep)[:, ty * 96:(ty + 1) * 96, tx * 96:(tx + 1) * 96] * SCALE).astype(np.uint8))
+            rows.append([str(times[0] + dt.timedelta(minutes=5 * s)), ty, tx, int(storm)])
+    np.save(OUT / "crops240.npy", np.stack(out))
+    with open(OUT / "crops240.csv", "w", newline="") as f:
+        csv.writer(f).writerows([["time", "tile_row", "tile_col", "storm"], *rows])
+    a = np.stack(out)[:, 13:]
+    print(f"saved {len(out)} patches ({sum(r[3] for r in rows)} storm); share of target cells at or above 8 / 131 / 201:",
+          [round(float((a >= t).mean()), 4) for t in (8, 131, 201)])
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     lut = legend()
+    one = next((SRC / "70km" / "png").rglob("*.png"))  # self-check: the fast palette path and the pixel-by-pixel path agree
+    im = Image.open(one).convert("RGBA")
+    im.save(OUT / "selfcheck.png")
+    assert (levels(one, lut)[0] == levels(OUT / "selfcheck.png", lut)[0]).all(), "palette and RGBA conversions disagree"
+    (OUT / "selfcheck.png").unlink()
+    if sys.argv[1:] == ["crops"]:
+        crops()
+        raise SystemExit
     files = sorted((SRC / "70km" / "png").rglob("*.png"))
     times = [dt.datetime.strptime(p.name[5:20], "%Y%m%dT%H%M%S") for p in files]
     slot = [int((t - times[0]).total_seconds() // 300) for t in times]

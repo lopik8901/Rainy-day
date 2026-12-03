@@ -116,7 +116,8 @@ def simvp_forecaster(ds):
 
 def main(ds, limit=None, simvp=()):
     c = CFG[ds]
-    models = {("simvp" if name == ds else f"simvp_{name}_zero_shot"): simvp_forecaster(name) for name in simvp}
+    label = lambda name: "simvp" if name == ds else f"simvp_{name}" if name.startswith(ds) else f"simvp_{name}_zero_shot"
+    models = {label(name): simvp_forecaster(name) for name in simvp}
     methods = ["persistence", "lagrangian", *models]
     total = sum(r["split"] == "test" for r in csv.DictReader(open(ROOT / "proc" / ds / "index.csv")))
     total = min(total, limit or total)

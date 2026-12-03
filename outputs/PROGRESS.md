@@ -1,6 +1,30 @@
 # Progress
 
-Last updated: 2026-12-02 20:15 SGT
+Last updated: 2026-12-03 11:45 SGT
+
+## STOPPED, 3 Dec 11:30: Windows is blocking PyTorch on this laptop
+
+**Reason.** Smart App Control began blocking PyTorch's own files this morning
+(`torch\_C.cp311-win_amd64.pyd`, `torch\lib	orch_global_deps.dll`). The Windows code-integrity
+log names Smart App Control as the cause. The same install trained models on 29 Nov and 1 Dec.
+Tried: retrying for five minutes (earlier blocks cleared within a minute; this one did not);
+checking the installed files against pip's recorded hashes (all 10 binaries intact, so nothing
+is corrupted); checking the network and other compiled packages (numpy, h5py, OpenCV, Pillow
+all load). No training or SimVP scoring can run on this laptop while the block lasts. Baselines,
+data preparation and the Changi and satellite analyses are unaffected.
+
+**What was about to run** (ready, not started): fine-tuning on NEA data with four additions,
+`python scripts/train.py train 6 nea_aug sevir`, about 2.5 hours. The extra training patches
+are already cut (3,000 from 26,709 available; `prep_nea.py crops`).
+
+**Options.**
+1. Run it on the lab GPU server instead (Linux, no Smart App Control). Needs the VPN and an SSH
+   key set up by the user. Best option, and where training belongs anyway.
+2. Wait and retry: Smart App Control verdicts on this machine have changed without warning
+   before, in both directions.
+3. Try a different official PyTorch build, which Windows may or may not accept.
+4. The user changes Smart App Control themself. Not recommended lightly: once turned off it
+   cannot be turned back on without resetting Windows. Nothing in this project touches it.
 
 **Scope so far:** Phases 0 to 6 are done except 5c (SimVP on Singapore data), which was dropped
 for time. Phase 7 (improvement loop) was skipped. `monday_report.md` was written on 29 Nov, late evening.

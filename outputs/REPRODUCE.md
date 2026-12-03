@@ -107,6 +107,67 @@ Data-stretching test (extra 240 km patches, flips, weighted loss; about 2 h 45 m
 .\.venv\Scripts\python scripts\baselines.py nea --simvp=sevir,nea,nea_aug
 ```
 
+## Next experiments on a GPU machine (built 4 Dec, NOT RUN YET)
+
+Four techniques from the literature search, each a run name for `train.py` (see its header for
+what every option does). The code uses a CUDA GPU automatically when PyTorch can see one.
+
+**1. Move the data.** It is not in git. Copy these from the laptop's `%USERPROFILE%\rainy-day-data`
+(about 1.7 GB), keeping the folder layout, and point `RAINY_DATA_DIR` at the copy:
+
+```
+proc/nea/      frames.npy, index.csv, meta.npz, crops240.npy, crops240.csv
+proc/sevir/    the three .npy files and index.csv
+ckpt/simvp_sevir/best.pt, ckpt/simvp_nea/best.pt, ckpt/simvp_nea_aug/best.pt
+```
+
+**2. Install.** `requirements.txt` pins the laptop's CPU-only PyTorch, so install the rest from it
+and PyTorch separately (pick the CUDA build for the machine at pytorch.org):
+
+```
+python -m venv .venv            (Python 3.11)
+grep -v "^torch" requirements.txt > req-gpu.txt
+.venv/bin/pip install -r req-gpu.txt
+.venv/bin/pip install torch
+export RAINY_DATA_DIR=/path/to/rainy-day-data
+.venv/bin/python scripts/train.py check       must end with "all variants ran one step on cuda"
+```
+
+On Windows use `.venv\Scripts\python`, `$env:RAINY_DATA_DIR = "..."` and
+`Select-String -NotMatch "^torch" requirements.txt | % Line > req-gpu.txt`.
+
+**3. Train** (each resumes if interrupted; epochs are the ones used on the laptop, not tuned):
+
+```
+python scripts/train.py train 10 nea_freeze sevir          partial freeze, plain NEA data
+python scripts/train.py train 6 nea_aug_cap sevir          gentler loss weights, against the light-rain over-forecast
+python scripts/train.py train 10 nea_corr                  small corrector on top of optical flow
+python scripts/train.py train 20 sevir_facl                FACL loss: the US model must be retrained first...
+python scripts/train.py train 10 nea_facl sevir_facl       ...then fine-tuned on NEA with the same loss
+```
+
+Options combine, e.g. `nea_aug_cap_freeze sevir` or `nea_aug_corr`. The first `corr` run spends
+some minutes computing optical-flow forecasts on the CPU (cached in `proc/nea/lk_*.npy`).
+
+**4. Score** everything on the unchanged NEA test set (old runs included for comparison):
+
+```
+python scripts/baselines.py nea --simvp=sevir,nea,nea_aug,nea_freeze,nea_aug_cap,nea_corr,sevir_facl,nea_facl
+```
+
+Bring back `outputs/results/scores_nea.csv`, `outputs/results/train_log_simvp_*.csv`, the two
+`outputs/fig_*scores_nea.png` figures and the new `ckpt/simvp_*/best.pt` files.
+
+What is and is not verified: `train.py check` passes on the laptop CPU (one step per variant;
+frozen layers stay fixed; the untrained corrector equals optical flow; the FACL terms are 0 for
+identical fields), and the earlier scores still reproduce exactly. No variant has been trained,
+nothing has run on a GPU, and nothing has run on Linux. Choices that are guesses: the capped
+weights (1 / 1.5 / 2 / 3 / 5), which layers are frozen (first encoder layer, last decoder layer,
+readout), the corrector size (1.15 M parameters) and FACL alpha 0.1. FACL follows the paper's
+equations with a linear schedule; the paper does not give the schedule formula. The corrector is
+my own small design in the spirit of CorrectCast, without that paper's water-vapour input.
+A facl run keeps its last epoch as "best", because choosing by MSE would favour blur.
+
 ## Satellite check (needs `results\changi_events.csv` from Phase 5)
 
 ```

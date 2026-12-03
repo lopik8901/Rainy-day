@@ -101,16 +101,21 @@ def simvp_forecaster(ds):
     from simvp import SimVP_Model
 
     torch.set_num_threads(THREADS)
-    ck = torch.load(ROOT / "ckpt" / f"simvp_{ds}" / "best.pt", weights_only=False)
-    model = SimVP_Model(**ck["model_cfg"])
+    from train import DEV, opts, predict  # the run name says how its output is formed (see train.py)
+
+    base, o = opts(ds)
+    ck = torch.load(ROOT / "ckpt" / f"simvp_{ds}" / "best.pt", weights_only=False, map_location=DEV)
+    model = SimVP_Model(**ck["model_cfg"]).to(DEV)
     model.load_state_dict(ck["model"])
     model.eval()
     print(f"SimVP checkpoint from epoch {ck['epoch']}, validation MSE {ck['val_mse']:.5f}")
 
     def forecast(x_in):  # same 0-1 scaling as training (pixel / 255)
+        if "corr" in o:  # the corrector also sees the optical-flow forecast
+            x_in = np.concatenate([x_in, np.rint(np.clip(lagrangian(x_in, np.ones(x_in.shape[1:], bool), CFG[base]["db"])[0], 0, 255))])
         with torch.no_grad():
-            out = model(torch.from_numpy(x_in / 255.0)[None, :, None].float())[0, :N_OUT, 0]
-        return out.clamp(0, 1).numpy() * 255.0
+            out = predict(model, torch.from_numpy(x_in / 255.0)[None, :, None].float().to(DEV), o)[0, :, 0]
+        return out.clamp(0, 1).cpu().numpy() * 255.0
     return forecast
 
 

@@ -1,6 +1,16 @@
 # Progress
 
-Last updated: 2026-12-04 00:30 SGT
+Last updated: 2026-12-04 SGT
+
+## Built, not run (4 Dec): four techniques from the literature search
+
+A literature search (4 Dec) confirmed no open tropical radar dataset to download; the best data
+lead is a formal request to the Meteorological Service Singapore. It suggested four cheap
+techniques, now in `train.py` as run-name options: `freeze` (partial-freeze fine-tuning),
+`cap` (gentler loss weights), `facl` (Fourier amplitude and correlation loss) and `corr` (a small
+corrector on optical flow). `train.py` also runs on a CUDA GPU now. **None has been trained.**
+Commands, what to copy to the GPU machine, and what is unverified: `REPRODUCE.md`, section
+"Next experiments on a GPU machine".
 
 ## Data-stretching test on NEA data (3 Dec): mixed result
 

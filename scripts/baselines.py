@@ -18,6 +18,16 @@ Scoring rules:
 - Extrapolation cannot know what flows in from outside the valid area (domain edge, or the masked
   sea for NUS). Those forecast cells are scored as dry (0), and their share is reported as
   `unknown_source_share`: it is the direct cost of not seeing upstream.
+
+Benchmark-style rows (lead_min = "all"), added so the tables have the form used in the literature:
+- CSI_pool1: counts summed over every sample, lead time and cell, then one ratio per threshold. This is the
+  SEVIR protocol of Earthformer (Gao et al. 2022, Table 6; "mode 0" of its SEVIRSkillScore). threshold = "mean"
+  is the mean over the thresholds in `thr_all` (their CSI-M: for SEVIR the six levels 16, 74, 133, 160, 181, 219).
+- CSI_pool4, CSI_pool16: the same after max-pooling forecast and observation over 4 x 4 and 16 x 16 cells
+  (the CSI4-m / CSI16-m columns of the FACL paper, Yan et al. 2024, which does not say max or mean; max is
+  assumed here). A pooled cell is valid if any of its cells is.
+The form matches the papers; the numbers are comparable only on the same grid and split. Published SEVIR
+numbers are for 384 x 384 at 1 km and the full dataset, ours for 96 x 96 at 4 km and three files.
 """
 import csv
 import sys
@@ -36,7 +46,9 @@ CFG = {
     # thresholds in mm/h on the 500 m grid; FSS window sizes in cells (0.5 km each)
     "nus": dict(thr=[1.0, 10.0, 30.0], scales=[1, 4, 8, 16], km=0.5, unit="mm/h", db=True),
     # thresholds on the 0-255 VIL pixel scale (SEVIR's standard levels); cells are 4 km
-    "sevir": dict(thr=[16.0, 74.0, 133.0], scales=[1, 2, 4, 8], km=4.0, unit="VIL px", db=False),
+    # thr_all: the six levels of the SEVIR benchmark, used only for the benchmark-style rows
+    "sevir": dict(thr=[16.0, 74.0, 133.0], scales=[1, 2, 4, 8], km=4.0, unit="VIL px", db=False,
+                  thr_all=[16.0, 74.0, 133.0, 160.0, 181.0, 219.0]),
     # NEA legend level x 255/33 (see prep_nea.py): any echo, Moderate class, Heavy class; cells are about 1.46 km
     "nea": dict(thr=[8.0, 131.0, 201.0], scales=[1, 2, 4, 8], km=1.46, unit="NEA level x 255/33", db=False),
 }
@@ -96,6 +108,16 @@ def counts(fc, ob, mask, thr):
     return np.stack([(f & o).sum(1), (~f & o).sum(1), (f & ~o).sum(1)], 1)
 
 
+POOLS = (1, 4, 16)  # cells per side for the benchmark-style pooled CSI; 1 = no pooling
+
+
+def pooled(a, mask, k):
+    """Max over k x k blocks: a[T, H, W], mask[H, W] -> (a[T, H/k, W/k], mask[H/k, W/k]). Masked cells never win."""
+    h, w = mask.shape[0] // k * k, mask.shape[1] // k * k
+    a = np.where(mask, a, -np.inf)[:, :h, :w].reshape(a.shape[0], h // k, k, w // k, k).max((2, 4))
+    return a, mask[:h, :w].reshape(h // k, k, w // k, k).any((1, 3))
+
+
 def simvp_forecaster(ds):
     import torch
     from simvp import SimVP_Model
@@ -130,6 +152,8 @@ def main(ds, limit=None, simvp=()):
     tab = {(m, t): np.zeros((N_OUT, 3)) for m in methods for t in c["thr"]}
     fss = {(m, t, s, L): verification.spatialscores.fss_init(t, s)
            for m in methods for t in c["thr"] for s in c["scales"] for L in range(N_OUT)}
+    thr_all = c.get("thr_all", c["thr"])
+    ptab = {(m, k, t): np.zeros(3) for m in methods for k in POOLS for t in thr_all}
     unknown, n, lk_failed, obs_cells, valid_cells = np.zeros(N_OUT), 0, 0, {t: 0 for t in c["thr"]}, 0
     for x, mask in samples(ds):
         if limit and n >= limit:
@@ -144,6 +168,12 @@ def main(ds, limit=None, simvp=()):
         unknown += unk[:, mask].mean(1)
         lk_failed += not ok
         valid_cells += mask.sum() * N_OUT
+        for k in POOLS:
+            yk, mk = pooled(y, mask, k)
+            for m in methods:
+                fk = pooled(fcs[m], mask, k)[0]
+                for t in thr_all:
+                    ptab[m, k, t] += counts(fk, yk, mk, t).sum(0)
         y_nan = np.where(mask, y, np.nan)
         for t in c["thr"]:
             obs_cells[t] += (y[:, mask] >= t).sum()
@@ -167,6 +197,11 @@ def main(ds, limit=None, simvp=()):
                 rows += [[ds, m, 5 * (L + 1), name, t, "", round(float(val[L]), 4)] for L in range(N_OUT)]
     for (m, t, s, L), acc in fss.items():
         rows.append([ds, m, 5 * (L + 1), "FSS", t, s, round(float(verification.spatialscores.fss_compute(acc)), 4)])
+    for m in methods:
+        for k in POOLS:
+            csi = [ptab[m, k, t][0] / max(ptab[m, k, t].sum(), 1.0) for t in thr_all]  # 0 when the level never occurs
+            rows += [[ds, m, "all", f"CSI_pool{k}", t, "", round(float(v), 4)] for t, v in zip(thr_all, csi)]
+            rows.append([ds, m, "all", f"CSI_pool{k}", "mean", "", round(float(np.mean(csi)), 4)])
     rows += [[ds, "lagrangian", 5 * (L + 1), "unknown_source_share", "", "", round(float(unknown[L] / n), 4)] for L in range(N_OUT)]
     rows += [[ds, "observed", "", "base_rate", t, "", round(obs_cells[t] / valid_cells, 5)] for t in c["thr"]]
     rows += [[ds, "", "", "n_samples", "", "", n], [ds, "lagrangian", "", "lk_fallbacks", "", "", lk_failed]]
@@ -237,6 +272,9 @@ if __name__ == "__main__":
     ob = np.zeros((1, 4, 4)); ob[0, 0, :2] = 5; fc = ob.copy(); fc[0, 3, 3] = 9
     mk = np.ones((4, 4), bool); mk[3, 3] = False
     assert counts(fc, ob, mk, 1.0).tolist() == [[2, 0, 0]] and counts(fc, ob, ~mk, 1.0).tolist() == [[0, 0, 1]]
+    # pooling: the masked 9 never wins, a block is valid if any cell is, and k = 1 changes nothing
+    pf, pm = pooled(fc, mk, 2)
+    assert pf.tolist() == [[[5, 0], [0, 0]]] and pm.all() and np.array_equal(pooled(ob, mk, 1)[0][:, mk], ob[:, mk])
     args = [a for a in sys.argv[1:] if not a.startswith("--simvp")]
     flag = next((a for a in sys.argv[1:] if a.startswith("--simvp")), None)
     main(args[0], int(args[1]) if len(args) > 1 else None, simvp=() if flag is None else flag.partition("=")[2].split(",") if "=" in flag else [args[0]])

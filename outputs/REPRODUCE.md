@@ -155,6 +155,18 @@ some minutes computing optical-flow forecasts on the CPU (cached in `proc/nea/lk
 python scripts/baselines.py nea --simvp=sevir,nea,nea_aug,nea_freeze,nea_aug_cap,nea_corr,sevir_facl,nea_facl
 ```
 
+Added on 7 Dec, after the five runs above (FACL on the augmented data; with `facl` the intensity
+weights are not used), and the scoring that produced the committed files:
+
+```
+python scripts/train.py train 6 nea_aug_facl sevir_facl
+python scripts/baselines.py nea --simvp=sevir,nea,nea_aug,nea_freeze,nea_aug_cap,nea_corr,sevir_facl,nea_facl,nea_aug_facl
+python scripts/baselines.py sevir --simvp=sevir,sevir_facl
+```
+
+Both score files now also hold benchmark-style rows (`lead_min = all`: `CSI_pool1`, `CSI_pool4`,
+`CSI_pool16`, per threshold and their mean); see the header of `baselines.py`.
+
 Bring back `outputs/results/scores_nea.csv`, `outputs/results/train_log_simvp_*.csv`, the two
 `outputs/fig_*scores_nea.png` figures and the new `ckpt/simvp_*/best.pt` files.
 

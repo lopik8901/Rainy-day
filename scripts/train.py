@@ -162,7 +162,7 @@ def check():
     y = torch.rand(2, N_OUT, 1, 96, 96, device=DEV)
     assert facl(y, y, True).item() < 1e-9 and abs(facl(y, y, False).item()) < 1e-5, "FACL of identical fields is not 0"
     assert abs(facl(y, torch.roll(y, 5, -1), True).item()) < 1e-6, "the amplitude loss should ignore a shift"
-    for name in ("nea", "nea_aug", "nea_aug_cap", "nea_freeze", "sevir_facl", "nea_corr", "nea_aug_cap_freeze"):
+    for name in ("nea", "nea_aug", "nea_aug_cap", "nea_freeze", "sevir_facl", "nea_corr", "nea_aug_cap_freeze", "nea_aug_facl"):
         o = opts(name)[1]
         model = setup(o)
         if "freeze" in o:

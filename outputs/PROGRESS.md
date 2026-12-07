@@ -72,8 +72,113 @@ from 4 Dec and untested against alternatives. `nea_aug_cap` was still improving 
 Check on the new machine: rescoring the three laptop checkpoints reproduces 1,276 of the 1,277
 committed rows of `scores_nea.csv` exactly; one differs by 0.0001 (US model, GPU arithmetic).
 
-Not checked: more seeds; facl combined with `aug` or `cap`; longer `nea_aug_cap` training; other
-FACL alpha values; why `train.py bench` once failed to exit on this machine (see `REPRODUCE.md`).
+Not checked: more seeds; longer `nea_aug_cap` training; other FACL alpha values; a larger cut of
+the 240 km tiles; why `train.py bench` failed to exit on this machine (see `REPRODUCE.md`).
+
+### FACL with the extra patches (`nea_aug_facl`, 7 Dec): no gain
+
+`train.py train 6 nea_aug_facl sevir_facl`: the 4,291 samples of `nea_aug` (3,000 extra 240 km
+patches, flips and quarter-turns) with the FACL loss. With `facl` the intensity weights are not
+used, so this is "more Singapore data, sharper loss, no weights". 6 passes, 6.8 min, last pass
+scored, one run, one seed.
+
+CSI on the same test set. L = optical flow, FACL = `nea_facl`, A+F = `nea_aug_facl`.
+
+| Level | 5 min L / FACL / A+F | 10 min | 15 min | 30 min | 60 min |
+|---|---|---|---|---|---|
+| Any echo | **0.752** / 0.743 / 0.748 | 0.666 / 0.689 / **0.695** | 0.599 / 0.642 / **0.650** | 0.465 / 0.541 / **0.547** | 0.331 / 0.424 / **0.425** |
+| Moderate or more | **0.637** / 0.562 / 0.598 | 0.467 / 0.502 / **0.521** | 0.353 / 0.431 / **0.438** | 0.183 / **0.244** / 0.224 | **0.061** / 0.054 / 0.009 |
+| Heavy | **0.459** / 0.424 / 0.448 | 0.278 / **0.335** / **0.335** | 0.181 / **0.226** / 0.205 | **0.053** / 0.044 / 0.018 | **0.009** / 0.000 / 0.000 |
+
+- **The extra patches made the model more cautious, not more skilful.** Heavy rain at 10 minutes:
+  false-alarm ratio 0.46 against 0.53, hit rate 47% against 54%, CSI identical.
+- Gains under 15 minutes for any echo and moderate rain are 0.005 to 0.02, within what another
+  seed could produce (not measured). Beyond 15 minutes it is worse at the moderate and heavy
+  levels, and at 60 minutes it forecasts almost no moderate rain (hit rate 0.9%).
+- Worse with position tolerance (pooled scores below): 0.333 against 0.356 at 4 cells.
+- The patches come from the same 3.5 months as the plain samples: more views of the same storms.
+  **`nea_facl` stays the best model overall.**
+
+### Under 15 minutes (7 Dec; rows were already in `scores_nea.csv`)
+
+CSI at 5 / 10 / 15 minutes. P = persistence, L = optical flow, US = US model (MSE) unchanged,
+US-F = `sevir_facl` unchanged, FACL = `nea_facl`.
+
+| Level | P | L | US | US-F | FACL |
+|---|---|---|---|---|---|
+| Any echo | 0.745 / 0.649 / 0.582 | **0.752** / 0.666 / 0.599 | 0.734 / 0.683 / 0.637 | 0.746 / 0.688 / 0.635 | 0.743 / **0.689** / **0.642** |
+| Moderate or more | 0.594 / 0.407 / 0.297 | **0.637** / 0.467 / 0.353 | 0.552 / 0.461 / 0.383 | 0.590 / 0.490 / 0.404 | 0.562 / **0.502** / **0.431** |
+| Heavy | 0.425 / 0.233 / 0.146 | **0.459** / 0.278 / 0.181 | 0.321 / 0.217 / 0.136 | 0.413 / 0.270 / 0.194 | 0.424 / **0.335** / **0.226** |
+
+- **At 5 minutes optical flow is best at every level; from 10 minutes `nea_facl` is.** A blend
+  (optical flow first, the model from 10 minutes) is the obvious design. Not built or tested.
+- Heavy rain, `nea_facl`: hit rate 75% / 54% / 32% at 5 / 10 / 15 minutes, false-alarm ratio
+  0.51 / 0.53 / 0.57. About half of its heavy forecasts are wrong, cell by cell.
+- This is cell-by-cell skill, not skill at the airfield or a sector. That has not been scored on
+  NEA data (21 heavy events at the centre on 1 Dec, too few).
+
+### Benchmark-style scores (7 Dec): the form used in the literature
+
+`baselines.py` now also writes rows with `lead_min = all` (see its header): `CSI_pool1` is the
+SEVIR protocol of Earthformer (Gao et al. 2022: counts summed over all samples, lead times and
+cells; "mean" over thresholds is their CSI-M, for SEVIR over 16, 74, 133, 160, 181, 219), and
+`CSI_pool4` / `CSI_pool16` are the same after max-pooling over 4 x 4 and 16 x 16 cells (the
+CSI4-m / CSI16-m of the FACL paper, Yan et al. 2024; it does not say max or mean, max is assumed).
+All earlier rows of both score files are unchanged (one SEVIR row differs by 0.0001 on the GPU).
+
+Mean CSI over thresholds, all leads pooled:
+
+| SEVIR, 1,578 test samples | No pooling | 4 cells (16 km) | 16 cells (64 km) |
+|---|---|---|---|
+| Persistence | 0.265 | 0.382 | 0.642 |
+| Optical flow | 0.360 | 0.464 | **0.663** |
+| SimVP, MSE | 0.389 | 0.404 | 0.466 |
+| SimVP, FACL (`sevir_facl`) | **0.420** | **0.479** | 0.611 |
+
+| NEA, 202 test samples | No pooling | 4 cells (6 km) | 16 cells (23 km) |
+|---|---|---|---|
+| Persistence | 0.242 | 0.333 | **0.552** |
+| Optical flow | 0.258 | 0.345 | 0.533 |
+| US model, MSE | 0.280 | 0.317 | 0.382 |
+| Plain fine-tune | 0.262 | 0.294 | 0.338 |
+| `nea_freeze` | 0.260 | 0.287 | 0.324 |
+| `nea_corr` | 0.264 | 0.303 | 0.365 |
+| `nea_aug` | 0.257 | 0.330 | 0.408 |
+| `nea_aug_cap` | 0.286 | 0.331 | 0.373 |
+| `sevir_facl`, unchanged | 0.296 | **0.365** | 0.492 |
+| `nea_facl` | **0.313** | 0.356 | 0.401 |
+| `nea_aug_facl` | 0.306 | 0.333 | 0.360 |
+
+- **MSE-trained models lose to optical flow once position errors are tolerated**, on both
+  datasets (4 cells: 0.404 against 0.464 on SEVIR). Only the FACL models beat it there.
+- **At 16 cells nothing beats the no-training baselines.** They keep real intensities, which this
+  score rewards. It is a very coarse window on these grids.
+- **The gain from Singapore fine-tuning is not robust:** `nea_facl` leads without pooling, the
+  US-only `sevir_facl` leads at both pooled scales.
+- The pattern matches the FACL paper (their SimVP on SEVIR: CSI-M 0.399 with MSE, 0.410 with FACL;
+  CSI16-m 0.396 and 0.518): pooling barely helps the MSE model and helps the FACL model a lot.
+
+**These numbers are not comparable with published ones.** Published SEVIR results are for
+384 x 384 frames at 1 km and the full dataset (Earthformer reports CSI-M 0.261 for persistence and
+0.442 for its own model); ours are for 96 x 96 at 4 km from three of fourteen files, and block
+averaging lowers peak values. Our no-pooling figures landing near the published ones is not
+evidence of a match. A like-for-like result needs the full-resolution run (137 GB more download,
+training time not measured). Nothing published uses the NEA data.
+
+### Verdict on the data-scarcity question (7 Dec)
+
+Which technique best overcomes the lack of Singapore data? On this evidence: **lean on the US
+data, trained with the FACL loss.** The US model transfers unchanged; FACL is the largest single
+gain and needs no Singapore data; fine-tuning on Singapore data adds little on top and not
+robustly; extra patches, weights, partial freezing and the optical-flow corrector gave no clean
+win. The clear cases are unlikely to flip with more seeds; the close ones (whether Singapore
+fine-tuning helps at all on top of FACL) could. The 3.5 months of Singapore data is too little
+to teach the model anything the US storms did not, and no data trick here changed that.
+
+Hong Kong data (HKO-7) was looked at as a closer climate: not an open download. It is released to
+universities and research institutes on a signed undertaking (project-only use, confidentiality,
+Observatory officers as co-authors on any paper, a free licence to the method and source code;
+form dated 2018, terms as read on 7 Dec, size not stated). Not pursued.
 
 ## Data-stretching test on NEA data (3 Dec): mixed result
 
@@ -140,7 +245,8 @@ policy has blocked this file", retry later; nothing in the project is damaged.
 | Controller-style figures | Done: one land-arrival and one sea-arrival example from 2024 |
 | Monday report | Done: `outputs/monday_report.md` |
 | NEA radar (sea-covering) experiment, 1 Dec | Done: converted, SimVP fine-tuned and scored. Fine-tuning did NOT help |
-| Four literature techniques on a GPU, 7 Dec | Done: five runs trained and scored. FACL loss helped; freeze, cap and corrector did not |
+| Four literature techniques on a GPU, 7 Dec | Done: six runs trained and scored. FACL loss helped; freeze, cap, corrector and extra patches did not |
+| Benchmark-style scores (CSI-M, pooled CSI), 7 Dec | Done for SEVIR and NEA. Form matches the literature; numbers not comparable until a full-resolution SEVIR run |
 | 7 Improvement loop | Not done |
 
 ## Satellite check (2 Dec): can public satellite data fill the sea blind spot?

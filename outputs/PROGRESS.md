@@ -1,16 +1,79 @@
 # Progress
 
-Last updated: 2026-12-04 SGT
+Last updated: 2026-12-07 SGT
 
-## Built, not run (4 Dec): four techniques from the literature search
+## Four techniques from the literature search (built 4 Dec, trained and scored 7 Dec on a GPU)
 
 A literature search (4 Dec) confirmed no open tropical radar dataset to download; the best data
 lead is a formal request to the Meteorological Service Singapore. It suggested four cheap
-techniques, now in `train.py` as run-name options: `freeze` (partial-freeze fine-tuning),
+techniques, in `train.py` as run-name options: `freeze` (partial-freeze fine-tuning),
 `cap` (gentler loss weights), `facl` (Fourier amplitude and correlation loss) and `corr` (a small
-corrector on optical flow). `train.py` also runs on a CUDA GPU now. **None has been trained.**
-Commands, what to copy to the GPU machine, and what is unverified: `REPRODUCE.md`, section
-"Next experiments on a GPU machine".
+corrector on optical flow). All five planned runs were trained on 7 Dec on a desktop with an AMD
+Radeon RX 9070 XT (setup in `REPRODUCE.md`, section "Next experiments on a GPU machine") and
+scored on the unchanged NEA test set: 202 samples of the 70 km view, 16 Nov to 1 Dec 2026.
+One run each, one seed, epochs and settings as written on 4 Dec, nothing tuned.
+
+**Short answer: the FACL loss helped; the other three gave no clean win.**
+
+CSI on the test set (`results/scores_nea.csv`, `fig_scores_nea.png`, `fig_examples_scores_nea.png`).
+L = optical flow, US = US model unchanged, FT = plain fine-tune (1 Dec), AUG = `nea_aug` (3 Dec),
+FRZ = `nea_freeze`, CAP = `nea_aug_cap`, COR = `nea_corr`, US-F = `sevir_facl` (US data only, used
+unchanged), FACL = `nea_facl`.
+
+| Level | Lead | L | US | FT | AUG | FRZ | CAP | COR | US-F | FACL |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Any echo | 15 min | 0.599 | 0.637 | 0.627 | 0.548 | 0.635 | 0.598 | 0.625 | 0.635 | **0.642** |
+| Any echo | 30 min | 0.465 | 0.537 | 0.525 | 0.429 | 0.533 | 0.489 | 0.508 | 0.524 | **0.541** |
+| Any echo | 60 min | 0.331 | 0.421 | 0.406 | 0.278 | 0.418 | 0.366 | 0.391 | 0.398 | **0.424** |
+| Moderate or more | 15 min | 0.353 | 0.383 | 0.381 | 0.427 | 0.355 | **0.433** | 0.367 | 0.404 | 0.431 |
+| Moderate or more | 30 min | 0.183 | 0.201 | 0.154 | **0.291** | 0.138 | 0.264 | 0.149 | 0.238 | 0.244 |
+| Moderate or more | 60 min | 0.061 | 0.054 | 0.001 | **0.139** | 0.002 | 0.052 | 0.024 | 0.090 | 0.054 |
+| Heavy | 15 min | 0.181 | 0.136 | 0.128 | 0.140 | 0.127 | 0.174 | 0.130 | 0.194 | **0.226** |
+| Heavy | 30 min | 0.053 | 0.031 | 0.013 | 0.031 | 0.010 | 0.029 | 0.017 | **0.065** | 0.044 |
+| Heavy | 60 min | **0.009** | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.006 | 0.006 | 0.000 |
+
+- **`nea_facl`: the best all-rounder.** Best at any echo at every lead, though only 0.003 to
+  0.005 above the unchanged US model. It is the first model here to beat optical flow for heavy
+  rain at 15 minutes (0.226 against 0.181). The gain comes from finding more heavy cells (hit
+  rate 0.32 against 0.14 for the plain fine-tune) at a higher false-alarm ratio (0.57 against
+  0.44). At 30 minutes it is below optical flow again (0.044 against 0.053).
+- **`sevir_facl`: the loss helps even without Singapore data.** Used unchanged, it beats the
+  original US model at the moderate and heavy levels at every lead, and is the best of all at
+  heavy rain at 30 minutes. It is slightly below the original at any echo at every lead
+  (0.635 / 0.524 / 0.398 against 0.637 / 0.537 / 0.421).
+- **`nea_aug_cap`: only a partial fix for the light-rain over-forecast.** Any echo recovered to
+  about optical-flow level (false-alarm ratio at 15 / 30 / 60 min 0.36 / 0.47 / 0.61, against
+  0.42 / 0.55 / 0.72 for `nea_aug` and 0.26 / 0.36 / 0.49 for the US model) but stays below the
+  US model, and the 60-minute moderate skill of `nea_aug` is gone (0.052 against 0.139).
+- **`nea_corr`: no gain.** About the same as the plain fine-tune, below optical flow for heavy rain.
+- **`nea_freeze`: no gain.** Nearly identical to the plain fine-tune, validation curve included
+  (best validation MSE 0.005217 at epoch 1 against 0.005223; overfits from the second pass on).
+- **Nothing is useful for heavy rain at 60 minutes.**
+
+Training (`results/train_log_simvp_<name>.csv`), 0.16 to 0.53 s per step against 4.5 to 6.7 s on
+the laptop CPU, 2.7 to 4.8 GB peak GPU memory:
+
+| Run | Start | Epochs | Time | Checkpoint scored |
+|---|---|---|---|---|
+| `nea_freeze` | US model | 10 | 3.2 min | epoch 1 (validation MSE 0.00522) |
+| `nea_aug_cap` | US model | 6 | 7.0 min | epoch 5 (weighted validation loss 0.01046, still falling) |
+| `nea_corr` | new small model | 10 | 10.4 min, optical-flow step included | epoch 6 (0.00560) |
+| `sevir_facl` | from scratch | 20 | 16.0 min | epoch 19, the last by design (0.00743) |
+| `nea_facl` | `sevir_facl` | 10 | 3.6 min | epoch 9, the last by design (0.00568) |
+
+Some runs overlapped on the one GPU, so the times are upper bounds.
+
+Limits: one run and one seed each, no confidence intervals. The test period is two weeks of one
+season, and heavy cells are 0.17% of the test cells, so the heavy-rain differences rest on few
+cells. The facl runs keep their last epoch, not a validation-selected one. The guessed settings
+(capped weights, frozen layers, corrector size, FACL alpha 0.1, the FACL schedule) are unchanged
+from 4 Dec and untested against alternatives. `nea_aug_cap` was still improving at its last pass.
+
+Check on the new machine: rescoring the three laptop checkpoints reproduces 1,276 of the 1,277
+committed rows of `scores_nea.csv` exactly; one differs by 0.0001 (US model, GPU arithmetic).
+
+Not checked: more seeds; facl combined with `aug` or `cap`; longer `nea_aug_cap` training; other
+FACL alpha values; why `train.py bench` once failed to exit on this machine (see `REPRODUCE.md`).
 
 ## Data-stretching test on NEA data (3 Dec): mixed result
 
@@ -77,6 +140,7 @@ policy has blocked this file", retry later; nothing in the project is damaged.
 | Controller-style figures | Done: one land-arrival and one sea-arrival example from 2024 |
 | Monday report | Done: `outputs/monday_report.md` |
 | NEA radar (sea-covering) experiment, 1 Dec | Done: converted, SimVP fine-tuned and scored. Fine-tuning did NOT help |
+| Four literature techniques on a GPU, 7 Dec | Done: five runs trained and scored. FACL loss helped; freeze, cap and corrector did not |
 | 7 Improvement loop | Not done |
 
 ## Satellite check (2 Dec): can public satellite data fill the sea blind spot?

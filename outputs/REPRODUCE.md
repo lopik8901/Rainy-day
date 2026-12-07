@@ -107,7 +107,7 @@ Data-stretching test (extra 240 km patches, flips, weighted loss; about 2 h 45 m
 .\.venv\Scripts\python scripts\baselines.py nea --simvp=sevir,nea,nea_aug
 ```
 
-## Next experiments on a GPU machine (built 4 Dec, NOT RUN YET)
+## Next experiments on a GPU machine (built 4 Dec, run 7 Dec on an AMD GPU)
 
 Four techniques from the literature search, each a run name for `train.py` (see its header for
 what every option does). The code uses a CUDA GPU automatically when PyTorch can see one.
@@ -158,10 +158,42 @@ python scripts/baselines.py nea --simvp=sevir,nea,nea_aug,nea_freeze,nea_aug_cap
 Bring back `outputs/results/scores_nea.csv`, `outputs/results/train_log_simvp_*.csv`, the two
 `outputs/fig_*scores_nea.png` figures and the new `ckpt/simvp_*/best.pt` files.
 
-What is and is not verified: `train.py check` passes on the laptop CPU (one step per variant;
-frozen layers stay fixed; the untrained corrector equals optical flow; the FACL terms are 0 for
-identical fields), and the earlier scores still reproduce exactly. No variant has been trained,
-nothing has run on a GPU, and nothing has run on Linux. Choices that are guesses: the capped
+**As run on 7 Dec: Windows 11 with an AMD Radeon RX 9070 XT.** An AMD card has no CUDA, but AMD's
+ROCm build of PyTorch presents it as a CUDA device, so the code runs unchanged. Python 3.12 is
+required by that build (3.11 will not work). The Radeon driver must be 26.2.2 or newer (26.11.2
+was installed). From the repo root, with the data in `rainy-day-gpu-data\`:
+
+```powershell
+py -3.12 -m venv .venv
+$b = "https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1"
+.\.venv\Scripts\python -m pip install --no-cache-dir "$b/rocm_sdk_core-7.2.1-py3-none-win_amd64.whl" "$b/rocm_sdk_devel-7.2.1-py3-none-win_amd64.whl" "$b/rocm_sdk_libraries_custom-7.2.1-py3-none-win_amd64.whl" "$b/rocm-7.2.1.tar.gz"
+.\.venv\Scripts\python -m pip install --no-cache-dir "$b/torch-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl"
+Get-Content requirements.txt | Where-Object { $_ -notmatch '^(torch|pysteps)' } | Set-Content req-gpu.txt
+.\.venv\Scripts\python -m pip install -r req-gpu.txt
+$env:RAINY_DATA_DIR = "$PWD\rainy-day-gpu-data"
+.\.venv\Scripts\python scripts\train.py check
+```
+
+- Source of the install lines: AMD's "PyTorch via PIP installation" page for Windows (ROCm 7.2.1).
+- pysteps without a compiler: that machine had no C++ Build Tools, so pysteps 1.21.5 was taken
+  prebuilt from conda-forge (`win-64/pysteps-1.21.5-py312h196c9fc_0.conda`, sha256
+  `c0fee54dfcf194ef3c567baa94cc3ef53d98b524233cf230f34f75ae39342807`, checked against the conda-forge index). A `.conda` file is a zip holding `pkg-*.tar.zst`; its
+  `Lib\site-packages\pysteps` and `pysteps-1.21.5.dist-info` folders were copied into
+  `.venv\Lib\site-packages`. Both compiled modules load and Lucas-Kanade recovered a known
+  3-cell shift (3.06). With Build Tools installed, the laptop's compile route works as well.
+- `train.py bench` printed its result (0.23 s per step at batch 16, 4.5 GB peak GPU memory) and
+  then did not exit; it was killed after about 80 minutes. It happened twice with `bench` and
+  never with `check`, `overfit`, `train` or `baselines.py`. Cause not found. If a run has printed
+  its last line and still holds the terminal, it is safe to stop.
+- Measured times: `nea_freeze` 3.2 min, `nea_aug_cap` 7.0, `nea_corr` 10.4 (optical-flow step
+  included), `sevir_facl` 16.0, `nea_facl` 3.6, scoring all eight checkpoints 1.7.
+
+What is and is not verified: `train.py check` passes on the laptop CPU and on the AMD GPU (one
+step per variant; frozen layers stay fixed; the untrained corrector equals optical flow; the FACL
+terms are 0 for identical fields). On the GPU machine the three laptop checkpoints rescore to the
+committed `scores_nea.csv` in 1,276 of 1,277 rows, the other differing by 0.0001. All five runs
+have been trained once, one seed each; results are in `PROGRESS.md`. Nothing has run on an NVIDIA
+GPU or on Linux. Choices that are guesses: the capped
 weights (1 / 1.5 / 2 / 3 / 5), which layers are frozen (first encoder layer, last decoder layer,
 readout), the corrector size (1.15 M parameters) and FACL alpha 0.1. FACL follows the paper's
 equations with a linear schedule; the paper does not give the schedule formula. The corrector is

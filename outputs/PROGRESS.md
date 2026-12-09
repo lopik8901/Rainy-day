@@ -2,27 +2,26 @@
 
 Last updated: 2026-12-09 SGT
 
-## Scope change (9 Dec): 0 to 15 minutes, and repeat runs on the laptop (RUNNING, no results yet)
+## Scope change (9 Dec): 0 to 15 minutes, and repeat runs (BUILT, NOT RUN YET)
 
 **Decision (the intern's, 9 Dec, to be confirmed with the supervisor):** focus on nowcasts 0 to 15
 minutes ahead. Reason: that is where the results below show real skill; nothing here is useful for
 heavy rain at 30 to 60 minutes. Whether 15 minutes of warning is operationally useful is not
 something this project has checked.
 
-Started 9 Dec on the laptop CPU (the desktop GPU and its six checkpoints are not reachable):
+To be run on the desktop GPU (a laptop CPU run was started on 9 Dec and stopped in its first epoch;
+nothing from it was kept):
 
 | Run | What it answers |
 |---|---|
-| `sevir_facl_s1` (20 epochs), then `nea_facl_s1`, `_s2`, `_s3` from it (10 epochs each) | Does the `nea_facl` lead over optical flow at 10 to 15 minutes survive a repeat? Every score so far is one run. |
-| `blend` method in `baselines.py` | Optical flow for the 5-minute frame, `nea_facl_s1` for 10 minutes onward |
-| `sevir_facl_short_s1`, then `nea_facl_short_s1` | Does training on the first 15 minutes only beat training on all 60? |
+| `sevir_facl_s1`, `_s2`, `_s3` (20 epochs each), then `nea_facl_sN` from `sevir_facl_sN` (10 epochs each) | Does the `nea_facl` lead over optical flow at 10 to 15 minutes survive three fully independent repeats? Every score so far is one run. |
+| `blend` method in `baselines.py` | Optical flow for the 5-minute frame, `nea_facl` for 10 minutes onward |
+| `sevir_facl_short`, then `nea_facl_short` | Does training on the first 15 minutes only beat training on all 60? |
 
 New in the code: run-name options `sN` (seed) and `short` (loss on the first 3 frames), scorer flags
-`--blend=` and `--tag=`, and pooled CSI over the first 15 minutes (`lead_min = 0-15`).
-Limits to carry into any result: the three seeds share one pretrained model, so they vary only the
-fine-tuning (sample order and the FACL term chosen per step); the pretrained model itself is one
-new run, on a CPU, so it will not equal the desktop's `sevir_facl` exactly.
-Results will be in `results/seeds_nea.csv` and `results/short_nea.csv`.
+`--blend=` and `--tag=`, and pooled CSI over the first 15 minutes (`lead_min = 0-15`). Verified on
+the laptop: `train.py check` passes, and a six-sample scoring test of the blend gave optical flow's
+score at 5 minutes and the model's from 10. Not verified: anything on a GPU, and any full run.
 
 A draft data request to the Meteorological Service Singapore is in `mss_data_request_draft.md`
 (not sent; the right contact channel is not verified).

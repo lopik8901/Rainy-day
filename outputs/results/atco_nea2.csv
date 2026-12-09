@@ -671,6 +671,454 @@ nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,any,opt
 nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,any,optical flow,0,0,0,730,,,
 nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,any,optical flow,0,0,0,730,,,
 nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,any,optical flow,0,5,0,9476,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,5,S-PROG,5,1,1,723,0.833,0.167,0.714
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,S-PROG,4,4,0,722,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,S-PROG,5,0,0,725,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Moderate,5,S-PROG,6,3,0,721,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Moderate,5,S-PROG,5,2,0,723,0.714,0.0,0.714
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Moderate,5,S-PROG,7,2,0,721,0.778,0.0,0.778
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Moderate,5,S-PROG,5,1,0,724,0.833,0.0,0.833
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Moderate,5,S-PROG,0,1,1,728,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Moderate,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Moderate,5,S-PROG,6,0,0,724,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Moderate,5,S-PROG,4,1,1,724,0.8,0.2,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Moderate,5,S-PROG,6,1,0,723,0.857,0.0,0.857
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Moderate,5,S-PROG,9,3,2,716,0.75,0.182,0.643
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Moderate,5,S-PROG,62,19,5,9404,0.765,0.075,0.721
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,10,S-PROG,6,2,0,722,0.75,0.0,0.75
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,10,S-PROG,4,3,0,723,0.571,0.0,0.571
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,10,S-PROG,5,0,0,725,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Moderate,10,S-PROG,6,2,2,720,0.75,0.25,0.6
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Moderate,10,S-PROG,3,3,0,724,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Moderate,10,S-PROG,7,5,0,718,0.583,0.0,0.583
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Moderate,10,S-PROG,5,3,0,722,0.625,0.0,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Moderate,10,S-PROG,0,2,1,727,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Moderate,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Moderate,10,S-PROG,5,2,1,722,0.714,0.167,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Moderate,10,S-PROG,5,0,0,725,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Moderate,10,S-PROG,5,6,0,719,0.455,0.0,0.455
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Moderate,10,S-PROG,7,5,1,717,0.583,0.125,0.538
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Moderate,10,S-PROG,58,33,5,9394,0.637,0.079,0.604
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,15,S-PROG,4,2,0,724,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,15,S-PROG,3,1,1,725,0.75,0.25,0.6
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,15,S-PROG,4,1,1,724,0.8,0.2,0.667
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Moderate,15,S-PROG,4,5,3,718,0.444,0.429,0.333
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Moderate,15,S-PROG,3,5,0,722,0.375,0.0,0.375
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Moderate,15,S-PROG,7,2,1,720,0.778,0.125,0.7
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Moderate,15,S-PROG,4,3,1,722,0.571,0.2,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Moderate,15,S-PROG,0,3,1,726,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Moderate,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Moderate,15,S-PROG,5,2,1,722,0.714,0.167,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Moderate,15,S-PROG,4,0,1,725,1.0,0.2,0.8
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Moderate,15,S-PROG,3,6,2,719,0.333,0.4,0.273
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Moderate,15,S-PROG,6,4,3,717,0.6,0.333,0.462
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Moderate,15,S-PROG,47,34,15,9394,0.58,0.242,0.49
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,any,S-PROG,6,3,0,721,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,any,S-PROG,5,4,0,721,0.556,0.0,0.556
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,any,S-PROG,5,1,0,724,0.833,0.0,0.833
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Moderate,any,S-PROG,8,4,1,717,0.667,0.111,0.615
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Moderate,any,S-PROG,5,3,0,722,0.625,0.0,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Moderate,any,S-PROG,8,4,0,718,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Moderate,any,S-PROG,5,3,0,722,0.625,0.0,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Moderate,any,S-PROG,0,3,1,726,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Moderate,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Moderate,any,S-PROG,6,2,0,722,0.75,0.0,0.75
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Moderate,any,S-PROG,5,1,1,723,0.833,0.167,0.714
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Moderate,any,S-PROG,6,7,0,717,0.462,0.0,0.462
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Moderate,any,S-PROG,9,5,2,714,0.643,0.182,0.562
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Moderate,any,S-PROG,68,40,5,9377,0.63,0.068,0.602
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Moderate,5,S-PROG,2,0,1,721,1.0,0.333,0.667
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,S-PROG,2,3,0,721,0.4,0.0,0.4
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,S-PROG,0,0,0,725,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Moderate,5,S-PROG,1,2,0,719,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Moderate,5,S-PROG,0,1,0,722,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Moderate,5,S-PROG,0,2,0,719,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Moderate,5,S-PROG,1,1,0,722,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Moderate,5,S-PROG,0,0,0,728,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Moderate,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Moderate,5,S-PROG,0,0,0,723,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Moderate,5,S-PROG,0,0,1,724,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Moderate,5,S-PROG,0,1,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Moderate,5,S-PROG,1,3,1,715,0.25,0.5,0.2
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Moderate,5,S-PROG,7,13,3,9390,0.35,0.3,0.304
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Moderate,10,S-PROG,3,2,0,719,0.6,0.0,0.6
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,10,S-PROG,1,3,0,722,0.25,0.0,0.25
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,10,S-PROG,0,0,0,725,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Moderate,10,S-PROG,1,2,0,719,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Moderate,10,S-PROG,0,1,0,722,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Moderate,10,S-PROG,0,3,0,718,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Moderate,10,S-PROG,1,3,0,720,0.25,0.0,0.25
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Moderate,10,S-PROG,0,1,0,727,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Moderate,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Moderate,10,S-PROG,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Moderate,10,S-PROG,1,0,0,724,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Moderate,10,S-PROG,0,5,0,717,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Moderate,10,S-PROG,1,4,0,715,0.2,0.0,0.2
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Moderate,10,S-PROG,8,26,0,9379,0.235,0.0,0.235
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Moderate,15,S-PROG,1,2,0,721,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,15,S-PROG,1,1,0,724,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,15,S-PROG,0,1,0,724,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Moderate,15,S-PROG,2,3,0,717,0.4,0.0,0.4
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Moderate,15,S-PROG,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Moderate,15,S-PROG,1,1,0,719,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Moderate,15,S-PROG,1,3,0,720,0.25,0.0,0.25
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Moderate,15,S-PROG,0,2,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Moderate,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Moderate,15,S-PROG,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Moderate,15,S-PROG,1,0,1,723,1.0,0.5,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Moderate,15,S-PROG,0,5,0,717,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Moderate,15,S-PROG,1,3,0,716,0.25,0.0,0.25
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Moderate,15,S-PROG,8,25,1,9379,0.242,0.111,0.235
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Moderate,any,S-PROG,3,2,0,719,0.6,0.0,0.6
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,any,S-PROG,2,4,0,720,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,any,S-PROG,0,1,0,724,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Moderate,any,S-PROG,2,4,0,716,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Moderate,any,S-PROG,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Moderate,any,S-PROG,1,2,0,718,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Moderate,any,S-PROG,1,3,0,720,0.25,0.0,0.25
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Moderate,any,S-PROG,0,2,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Moderate,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Moderate,any,S-PROG,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Moderate,any,S-PROG,1,0,1,723,1.0,0.5,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Moderate,any,S-PROG,0,7,0,715,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Moderate,any,S-PROG,1,5,1,713,0.167,0.5,0.143
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Moderate,any,S-PROG,11,34,2,9366,0.244,0.154,0.234
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Heavy,5,S-PROG,2,0,0,728,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Heavy,5,S-PROG,2,1,0,727,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Heavy,5,S-PROG,2,0,1,727,1.0,0.333,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Heavy,5,S-PROG,6,1,1,9482,0.857,0.143,0.75
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Heavy,10,S-PROG,0,2,0,728,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,10,S-PROG,0,1,0,729,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Heavy,10,S-PROG,1,1,1,727,0.5,0.5,0.333
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Heavy,10,S-PROG,2,1,1,726,0.667,0.333,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Heavy,10,S-PROG,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Heavy,10,S-PROG,3,5,3,9479,0.375,0.5,0.273
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Heavy,15,S-PROG,0,2,0,728,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,15,S-PROG,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Heavy,15,S-PROG,0,1,0,729,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Heavy,15,S-PROG,1,2,0,727,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Heavy,15,S-PROG,2,1,1,726,0.667,0.333,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Heavy,15,S-PROG,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Heavy,15,S-PROG,3,6,3,9478,0.333,0.5,0.25
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Heavy,any,S-PROG,2,1,0,727,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,any,S-PROG,0,1,1,728,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Heavy,any,S-PROG,0,1,0,729,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Heavy,any,S-PROG,2,2,0,726,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Heavy,any,S-PROG,2,1,1,726,0.667,0.333,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Heavy,any,S-PROG,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Heavy,any,S-PROG,6,6,3,9475,0.5,0.333,0.4
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Heavy,5,S-PROG,0,0,0,728,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Heavy,5,S-PROG,0,0,0,729,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Heavy,5,S-PROG,0,0,0,727,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Heavy,5,S-PROG,0,0,0,727,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,5,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,5,S-PROG,0,0,0,9481,,,
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Heavy,10,S-PROG,0,0,0,728,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,10,S-PROG,0,1,0,729,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Heavy,10,S-PROG,0,0,0,729,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Heavy,10,S-PROG,0,0,0,727,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Heavy,10,S-PROG,0,1,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,10,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,10,S-PROG,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,10,S-PROG,0,2,1,9478,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Heavy,15,S-PROG,0,1,0,727,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,15,S-PROG,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Heavy,15,S-PROG,0,1,0,728,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Heavy,15,S-PROG,0,1,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Heavy,15,S-PROG,0,1,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,15,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,15,S-PROG,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,15,S-PROG,0,4,2,9475,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Heavy,any,S-PROG,0,1,0,727,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,any,S-PROG,0,1,1,728,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Heavy,any,S-PROG,0,1,0,728,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Heavy,any,S-PROG,0,1,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Heavy,any,S-PROG,0,1,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,any,S-PROG,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,any,S-PROG,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,any,S-PROG,0,5,2,9474,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,5,LINDA,4,2,1,723,0.667,0.2,0.571
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,LINDA,3,5,0,722,0.375,0.0,0.375
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,LINDA,5,0,0,725,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Moderate,5,LINDA,7,2,2,719,0.778,0.222,0.636
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Moderate,5,LINDA,5,2,0,723,0.714,0.0,0.714
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Moderate,5,LINDA,7,2,1,720,0.778,0.125,0.7
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Moderate,5,LINDA,5,1,0,724,0.833,0.0,0.833
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Moderate,5,LINDA,0,1,1,728,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Moderate,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Moderate,5,LINDA,6,0,0,724,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Moderate,5,LINDA,4,1,2,723,0.8,0.333,0.571
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Moderate,5,LINDA,6,1,0,723,0.857,0.0,0.857
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Moderate,5,LINDA,9,3,0,718,0.75,0.0,0.75
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Moderate,5,LINDA,61,20,7,9402,0.753,0.103,0.693
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,10,LINDA,6,2,0,722,0.75,0.0,0.75
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,10,LINDA,4,3,1,722,0.571,0.2,0.5
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,10,LINDA,5,0,0,725,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Moderate,10,LINDA,6,2,2,720,0.75,0.25,0.6
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Moderate,10,LINDA,4,2,0,724,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Moderate,10,LINDA,9,3,1,717,0.75,0.1,0.692
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Moderate,10,LINDA,6,2,0,722,0.75,0.0,0.75
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Moderate,10,LINDA,0,2,1,727,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Moderate,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Moderate,10,LINDA,5,2,1,722,0.714,0.167,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Moderate,10,LINDA,4,1,1,724,0.8,0.2,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Moderate,10,LINDA,5,6,0,719,0.455,0.0,0.455
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Moderate,10,LINDA,8,4,1,717,0.667,0.111,0.615
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Moderate,10,LINDA,62,29,8,9391,0.681,0.114,0.626
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,15,LINDA,3,3,1,723,0.5,0.25,0.429
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,15,LINDA,3,1,3,723,0.75,0.5,0.429
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,15,LINDA,5,0,1,724,1.0,0.167,0.833
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Moderate,15,LINDA,6,3,2,719,0.667,0.25,0.545
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Moderate,15,LINDA,4,4,0,722,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Moderate,15,LINDA,9,0,2,719,1.0,0.182,0.818
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Moderate,15,LINDA,5,2,1,722,0.714,0.167,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Moderate,15,LINDA,1,2,2,725,0.333,0.667,0.2
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Moderate,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Moderate,15,LINDA,5,2,1,722,0.714,0.167,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Moderate,15,LINDA,4,0,2,724,1.0,0.333,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Moderate,15,LINDA,3,6,3,718,0.333,0.5,0.25
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Moderate,15,LINDA,7,3,2,718,0.7,0.222,0.583
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Moderate,15,LINDA,55,26,20,9389,0.679,0.267,0.545
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,any,LINDA,6,3,0,721,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,any,LINDA,6,3,0,721,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,any,LINDA,6,0,0,724,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Moderate,any,LINDA,8,4,2,716,0.667,0.2,0.571
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Moderate,any,LINDA,5,3,0,722,0.625,0.0,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Moderate,any,LINDA,10,2,1,717,0.833,0.091,0.769
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Moderate,any,LINDA,6,2,0,722,0.75,0.0,0.75
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Moderate,any,LINDA,1,2,2,725,0.333,0.667,0.2
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Moderate,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Moderate,any,LINDA,6,2,0,722,0.75,0.0,0.75
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Moderate,any,LINDA,5,1,2,722,0.833,0.286,0.625
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Moderate,any,LINDA,8,5,0,717,0.615,0.0,0.615
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Moderate,any,LINDA,9,5,0,716,0.643,0.0,0.643
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Moderate,any,LINDA,76,32,7,9375,0.704,0.084,0.661
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Moderate,5,LINDA,1,1,1,721,0.5,0.5,0.333
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,LINDA,1,4,0,721,0.2,0.0,0.2
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,LINDA,0,0,0,725,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Moderate,5,LINDA,1,2,0,719,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Moderate,5,LINDA,0,1,0,722,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Moderate,5,LINDA,0,2,1,718,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Moderate,5,LINDA,1,1,0,722,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Moderate,5,LINDA,0,0,0,728,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Moderate,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Moderate,5,LINDA,0,0,0,723,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Moderate,5,LINDA,0,0,2,723,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Moderate,5,LINDA,0,1,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Moderate,5,LINDA,1,3,0,716,0.25,0.0,0.25
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Moderate,5,LINDA,5,15,4,9389,0.25,0.444,0.208
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Moderate,10,LINDA,3,2,0,719,0.6,0.0,0.6
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,10,LINDA,2,2,1,721,0.5,0.333,0.4
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,10,LINDA,0,0,0,725,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Moderate,10,LINDA,1,2,1,718,0.333,0.5,0.25
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Moderate,10,LINDA,0,1,0,722,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Moderate,10,LINDA,1,2,1,717,0.333,0.5,0.25
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Moderate,10,LINDA,2,2,0,720,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Moderate,10,LINDA,0,1,0,727,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Moderate,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Moderate,10,LINDA,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Moderate,10,LINDA,1,0,1,723,1.0,0.5,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Moderate,10,LINDA,0,5,0,717,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Moderate,10,LINDA,1,4,0,715,0.2,0.0,0.2
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Moderate,10,LINDA,11,23,4,9375,0.324,0.267,0.289
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Moderate,15,LINDA,1,2,1,720,0.333,0.5,0.25
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,15,LINDA,1,1,2,722,0.5,0.667,0.25
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,15,LINDA,1,0,0,724,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Moderate,15,LINDA,2,3,0,717,0.4,0.0,0.4
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Moderate,15,LINDA,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Moderate,15,LINDA,2,0,1,718,1.0,0.333,0.667
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Moderate,15,LINDA,2,2,0,720,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Moderate,15,LINDA,1,1,1,725,0.5,0.5,0.333
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Moderate,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Moderate,15,LINDA,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Moderate,15,LINDA,1,0,2,722,1.0,0.667,0.333
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Moderate,15,LINDA,1,4,1,716,0.2,0.5,0.167
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Moderate,15,LINDA,1,3,0,716,0.25,0.0,0.25
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Moderate,15,LINDA,13,20,8,9372,0.394,0.381,0.317
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Moderate,any,LINDA,3,2,0,719,0.6,0.0,0.6
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,any,LINDA,3,3,0,720,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,any,LINDA,1,0,0,724,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Moderate,any,LINDA,2,4,0,716,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Moderate,any,LINDA,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Moderate,any,LINDA,2,1,1,717,0.667,0.333,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Moderate,any,LINDA,2,2,0,720,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Moderate,any,LINDA,1,1,1,725,0.5,0.5,0.333
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Moderate,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Moderate,any,LINDA,0,2,0,721,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Moderate,any,LINDA,1,0,2,722,1.0,0.667,0.333
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Moderate,any,LINDA,2,5,0,715,0.286,0.0,0.286
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Moderate,any,LINDA,1,5,0,714,0.167,0.0,0.167
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Moderate,any,LINDA,18,27,4,9364,0.4,0.182,0.367
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Heavy,5,LINDA,1,1,0,728,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Heavy,5,LINDA,2,1,0,727,0.667,0.0,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Heavy,5,LINDA,2,0,1,727,1.0,0.333,0.667
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Heavy,5,LINDA,5,2,1,9482,0.714,0.167,0.625
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Heavy,10,LINDA,1,1,0,728,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,10,LINDA,0,1,1,728,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Heavy,10,LINDA,1,1,0,728,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Heavy,10,LINDA,2,1,1,726,0.667,0.333,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Heavy,10,LINDA,4,4,2,9480,0.5,0.333,0.4
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Heavy,15,LINDA,2,0,0,728,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,15,LINDA,0,0,3,727,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Heavy,15,LINDA,0,1,0,729,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Heavy,15,LINDA,1,2,0,727,0.333,0.0,0.333
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Heavy,15,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Heavy,15,LINDA,3,0,1,726,1.0,0.25,0.75
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Heavy,15,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Heavy,15,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Heavy,15,LINDA,6,3,7,9474,0.667,0.538,0.375
+nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Heavy,any,LINDA,3,0,0,727,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,any,LINDA,0,1,3,726,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"RWY 20 short final, 6-20 km NNE",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"RWY 02 short final, 6-20 km SSW",Heavy,any,LINDA,0,1,0,729,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector N, 6-30 km",Heavy,any,LINDA,2,2,0,726,0.5,0.0,0.5
+nea2,nea_facl_short,all issue times,730,all,"Sector NE, 6-30 km",Heavy,any,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector E, 6-30 km",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector SE, 6-30 km",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector S, 6-30 km",Heavy,any,LINDA,3,0,1,726,1.0,0.25,0.75
+nea2,nea_facl_short,all issue times,730,all,"Sector SW, 6-30 km",Heavy,any,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,"Sector W, 6-30 km",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,all,"Sector NW, 6-30 km",Heavy,any,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,all,ALL AREAS,Heavy,any,LINDA,8,4,7,9471,0.667,0.467,0.421
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Heavy,5,LINDA,0,0,0,728,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Heavy,5,LINDA,0,0,0,729,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Heavy,5,LINDA,0,0,0,727,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Heavy,5,LINDA,0,0,0,727,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,5,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,5,LINDA,0,0,0,9481,,,
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Heavy,10,LINDA,0,0,0,728,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,10,LINDA,0,1,1,728,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Heavy,10,LINDA,0,0,0,729,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Heavy,10,LINDA,0,0,0,727,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Heavy,10,LINDA,0,1,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,10,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,10,LINDA,0,2,1,9478,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Heavy,15,LINDA,1,0,0,727,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,15,LINDA,0,0,3,727,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Heavy,15,LINDA,0,1,0,728,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Heavy,15,LINDA,0,1,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Heavy,15,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Heavy,15,LINDA,1,0,0,726,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,15,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,15,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,15,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,15,LINDA,2,2,6,9471,0.5,0.75,0.2
+nea2,nea_facl_short,all issue times,730,onset,Airport (6 km circle),Heavy,any,LINDA,1,0,0,727,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,any,LINDA,0,1,3,726,0.0,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"RWY 20 short final, 6-20 km NNE",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"RWY 02 short final, 6-20 km SSW",Heavy,any,LINDA,0,1,0,728,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector N, 6-30 km",Heavy,any,LINDA,0,1,0,726,0.0,,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector NE, 6-30 km",Heavy,any,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector E, 6-30 km",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector SE, 6-30 km",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector S, 6-30 km",Heavy,any,LINDA,1,0,0,726,1.0,0.0,1.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector SW, 6-30 km",Heavy,any,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,"Sector W, 6-30 km",Heavy,any,LINDA,0,0,0,730,,,
+nea2,nea_facl_short,all issue times,730,onset,"Sector NW, 6-30 km",Heavy,any,LINDA,0,0,1,729,,1.0,0.0
+nea2,nea_facl_short,all issue times,730,onset,ALL AREAS,Heavy,any,LINDA,2,3,6,9470,0.4,0.75,0.182
 nea2,nea_facl_short,all issue times,730,all,Airport (6 km circle),Moderate,5,persistence,4,2,2,722,0.667,0.333,0.5
 nea2,nea_facl_short,all issue times,730,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,persistence,3,5,1,721,0.375,0.25,0.333
 nea2,nea_facl_short,all issue times,730,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,persistence,5,0,0,725,1.0,0.0,1.0
@@ -1567,6 +2015,454 @@ nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,any,optical flow
 nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,any,optical flow,0,0,0,58,,,
 nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,any,optical flow,0,0,0,58,,,
 nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,any,optical flow,0,4,0,749,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,5,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,S-PROG,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Moderate,5,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Moderate,5,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Moderate,5,S-PROG,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Moderate,5,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Moderate,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Moderate,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Moderate,5,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Moderate,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Moderate,5,S-PROG,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Moderate,5,S-PROG,3,2,0,53,0.6,0.0,0.6
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Moderate,5,S-PROG,14,3,0,737,0.824,0.0,0.824
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,10,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,10,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,10,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Moderate,10,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Moderate,10,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Moderate,10,S-PROG,2,1,0,55,0.667,0.0,0.667
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Moderate,10,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Moderate,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Moderate,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Moderate,10,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Moderate,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Moderate,10,S-PROG,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Moderate,10,S-PROG,1,3,1,53,0.25,0.5,0.2
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Moderate,10,S-PROG,11,5,1,737,0.688,0.083,0.647
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,15,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,15,S-PROG,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,15,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Moderate,15,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Moderate,15,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Moderate,15,S-PROG,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Moderate,15,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Moderate,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Moderate,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Moderate,15,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Moderate,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Moderate,15,S-PROG,0,0,2,56,,1.0,0.0
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Moderate,15,S-PROG,1,2,1,54,0.333,0.5,0.25
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Moderate,15,S-PROG,7,4,4,739,0.636,0.364,0.467
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,any,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,any,S-PROG,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,any,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Moderate,any,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Moderate,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Moderate,any,S-PROG,2,1,0,55,0.667,0.0,0.667
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Moderate,any,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Moderate,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Moderate,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Moderate,any,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Moderate,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Moderate,any,S-PROG,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Moderate,any,S-PROG,3,2,0,53,0.6,0.0,0.6
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Moderate,any,S-PROG,14,4,0,736,0.778,0.0,0.778
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Moderate,5,S-PROG,1,0,0,55,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,S-PROG,1,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Moderate,5,S-PROG,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Moderate,5,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Moderate,5,S-PROG,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Moderate,5,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Moderate,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Moderate,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Moderate,5,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Moderate,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Moderate,5,S-PROG,0,0,0,55,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Moderate,5,S-PROG,0,2,0,53,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Moderate,5,S-PROG,3,2,0,733,0.6,0.0,0.6
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Moderate,10,S-PROG,1,0,0,55,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,10,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,10,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Moderate,10,S-PROG,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Moderate,10,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Moderate,10,S-PROG,0,1,0,55,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Moderate,10,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Moderate,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Moderate,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Moderate,10,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Moderate,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Moderate,10,S-PROG,0,0,0,55,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Moderate,10,S-PROG,0,2,0,53,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Moderate,10,S-PROG,2,3,0,733,0.4,0.0,0.4
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Moderate,15,S-PROG,1,0,0,55,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,15,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,15,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Moderate,15,S-PROG,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Moderate,15,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Moderate,15,S-PROG,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Moderate,15,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Moderate,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Moderate,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Moderate,15,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Moderate,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Moderate,15,S-PROG,0,0,0,55,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Moderate,15,S-PROG,0,1,0,54,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Moderate,15,S-PROG,2,1,0,735,0.667,0.0,0.667
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Moderate,any,S-PROG,1,0,0,55,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,any,S-PROG,1,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,any,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Moderate,any,S-PROG,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Moderate,any,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Moderate,any,S-PROG,0,1,0,55,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Moderate,any,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Moderate,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Moderate,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Moderate,any,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Moderate,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Moderate,any,S-PROG,0,0,0,55,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Moderate,any,S-PROG,0,2,0,53,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Moderate,any,S-PROG,3,3,0,732,0.5,0.0,0.5
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Heavy,5,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Heavy,5,S-PROG,1,0,0,753,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,10,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Heavy,10,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Heavy,10,S-PROG,1,1,0,752,0.5,0.0,0.5
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Heavy,15,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Heavy,15,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Heavy,15,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Heavy,15,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Heavy,15,S-PROG,1,3,0,750,0.25,0.0,0.25
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Heavy,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Heavy,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Heavy,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Heavy,any,S-PROG,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Heavy,any,S-PROG,1,4,0,749,0.2,0.0,0.2
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Heavy,5,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,5,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,5,S-PROG,0,0,0,753,,,
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,10,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Heavy,10,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,10,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,10,S-PROG,0,1,0,752,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Heavy,15,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Heavy,15,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Heavy,15,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Heavy,15,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,15,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,15,S-PROG,0,3,0,750,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Heavy,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Heavy,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Heavy,any,S-PROG,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Heavy,any,S-PROG,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,any,S-PROG,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,any,S-PROG,0,4,0,749,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,5,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,LINDA,1,1,0,56,0.5,0.0,0.5
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Moderate,5,LINDA,1,0,1,56,1.0,0.5,0.5
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Moderate,5,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Moderate,5,LINDA,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Moderate,5,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Moderate,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Moderate,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Moderate,5,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Moderate,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Moderate,5,LINDA,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Moderate,5,LINDA,3,2,0,53,0.6,0.0,0.6
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Moderate,5,LINDA,13,4,1,736,0.765,0.071,0.722
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,10,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,10,LINDA,1,0,1,56,1.0,0.5,0.5
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,10,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Moderate,10,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Moderate,10,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Moderate,10,LINDA,2,1,0,55,0.667,0.0,0.667
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Moderate,10,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Moderate,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Moderate,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Moderate,10,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Moderate,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Moderate,10,LINDA,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Moderate,10,LINDA,2,2,1,53,0.5,0.333,0.4
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Moderate,10,LINDA,12,4,2,736,0.75,0.143,0.667
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,15,LINDA,0,0,2,56,,1.0,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Moderate,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Moderate,15,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Moderate,15,LINDA,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Moderate,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Moderate,15,LINDA,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Moderate,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Moderate,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Moderate,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Moderate,15,LINDA,0,0,2,56,,1.0,0.0
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Moderate,15,LINDA,2,1,1,54,0.667,0.333,0.5
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Moderate,15,LINDA,9,2,6,737,0.818,0.4,0.529
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,any,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,any,LINDA,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,any,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Moderate,any,LINDA,1,0,1,56,1.0,0.5,0.5
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Moderate,any,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Moderate,any,LINDA,2,1,0,55,0.667,0.0,0.667
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Moderate,any,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Moderate,any,LINDA,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Moderate,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Moderate,any,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Moderate,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Moderate,any,LINDA,2,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Moderate,any,LINDA,3,2,0,53,0.6,0.0,0.6
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Moderate,any,LINDA,14,4,2,734,0.778,0.125,0.7
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Moderate,5,LINDA,1,0,0,55,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,LINDA,0,1,0,56,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Moderate,5,LINDA,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Moderate,5,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Moderate,5,LINDA,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Moderate,5,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Moderate,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Moderate,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Moderate,5,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Moderate,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Moderate,5,LINDA,0,0,0,55,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Moderate,5,LINDA,0,2,0,53,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Moderate,5,LINDA,2,3,0,733,0.4,0.0,0.4
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Moderate,10,LINDA,1,0,0,55,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,10,LINDA,0,0,1,56,,1.0,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,10,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Moderate,10,LINDA,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Moderate,10,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Moderate,10,LINDA,0,1,0,55,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Moderate,10,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Moderate,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Moderate,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Moderate,10,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Moderate,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Moderate,10,LINDA,0,0,0,55,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Moderate,10,LINDA,0,2,0,53,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Moderate,10,LINDA,2,3,1,732,0.4,0.333,0.333
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Moderate,15,LINDA,1,0,0,55,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,15,LINDA,0,0,1,56,,1.0,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,15,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Moderate,15,LINDA,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Moderate,15,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Moderate,15,LINDA,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Moderate,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Moderate,15,LINDA,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Moderate,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Moderate,15,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Moderate,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Moderate,15,LINDA,0,0,0,55,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Moderate,15,LINDA,0,1,0,54,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Moderate,15,LINDA,2,1,2,733,0.667,0.5,0.4
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Moderate,any,LINDA,1,0,0,55,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,any,LINDA,1,0,0,56,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,any,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Moderate,any,LINDA,0,0,0,56,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Moderate,any,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Moderate,any,LINDA,0,1,0,55,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Moderate,any,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Moderate,any,LINDA,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Moderate,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Moderate,any,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Moderate,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Moderate,any,LINDA,0,0,0,55,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Moderate,any,LINDA,0,2,0,53,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Moderate,any,LINDA,3,3,1,731,0.5,0.25,0.429
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Heavy,5,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Heavy,5,LINDA,1,0,0,753,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,10,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Heavy,10,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Heavy,10,LINDA,1,1,0,752,0.5,0.0,0.5
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Heavy,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Heavy,15,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Heavy,15,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Heavy,15,LINDA,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Heavy,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Heavy,15,LINDA,2,2,1,749,0.5,0.333,0.4
+nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Heavy,any,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,any,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"RWY 20 short final, 6-20 km NNE",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"RWY 02 short final, 6-20 km SSW",Heavy,any,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector N, 6-30 km",Heavy,any,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,all,"Sector NE, 6-30 km",Heavy,any,LINDA,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,all,"Sector E, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector SE, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector S, 6-30 km",Heavy,any,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,all,"Sector SW, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector W, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,"Sector NW, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,all,ALL AREAS,Heavy,any,LINDA,2,3,1,748,0.4,0.333,0.333
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Heavy,5,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,5,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,5,LINDA,0,0,0,753,,,
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,10,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Heavy,10,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,10,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,10,LINDA,0,1,0,752,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Heavy,15,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Heavy,15,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Heavy,15,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Heavy,15,LINDA,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Heavy,15,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,15,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,15,LINDA,1,2,1,749,0.333,0.5,0.25
+nea2,nea_facl_short,samples,58,onset,Airport (6 km circle),Heavy,any,LINDA,1,0,0,57,1.0,0.0,1.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,any,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"RWY 20 short final, 6-20 km NNE",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"RWY 02 short final, 6-20 km SSW",Heavy,any,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector N, 6-30 km",Heavy,any,LINDA,0,1,0,57,0.0,,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector NE, 6-30 km",Heavy,any,LINDA,0,0,1,57,,1.0,0.0
+nea2,nea_facl_short,samples,58,onset,"Sector E, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SE, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector S, 6-30 km",Heavy,any,LINDA,0,0,0,57,,,
+nea2,nea_facl_short,samples,58,onset,"Sector SW, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector W, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,"Sector NW, 6-30 km",Heavy,any,LINDA,0,0,0,58,,,
+nea2,nea_facl_short,samples,58,onset,ALL AREAS,Heavy,any,LINDA,1,3,1,748,0.25,0.5,0.2
 nea2,nea_facl_short,samples,58,all,Airport (6 km circle),Moderate,5,persistence,0,1,2,55,0.0,1.0,0.0
 nea2,nea_facl_short,samples,58,all,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,5,persistence,1,1,0,56,0.5,0.0,0.5
 nea2,nea_facl_short,samples,58,all,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,5,persistence,1,0,0,57,1.0,0.0,1.0

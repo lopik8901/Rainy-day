@@ -84,8 +84,9 @@ python scripts/atco.py live                            status board from the new
 
 1. **The headline model is one training run.** `NEXT_RUNS.md` group 1 fixes this.
 2. **Stronger baselines nearly match it.** LINDA and S-PROG close about half the gap and are level on the
-   second period. Compare every new model with them (`extra_baselines.py`; change the model name at the
-   top), and compare the status board with them too, which has not been done.
+   second period. On the status board LINDA warns of new heavy rain about twice as often as the model
+   (26 against 12 of 42 onsets). Compare every new model with them (`extra_baselines.py`, and
+   `atco.py cache <ds> --extra=LINDA`), and consider LINDA itself for the product.
 3. **Too few airport events.** Two new Heavy onsets at the airport circle in about 40 days, and 19 Moderate ones. Only more months of data, or an archive from MSS, can change this.
 4. **One season.** Both test periods are late November to early December (north-east monsoon).
 5. **Position tolerance.** When errors of about 23 km are allowed, optical flow and "no change" beat every

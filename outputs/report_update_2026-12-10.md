@@ -262,14 +262,27 @@ forecasts before it warned.
 - The model raises two to four times as many false-alarm episodes as optical flow.
 - At the airport circle the difference (13 against 11 of 19) is not significant.
 - New heavy rain at the airport: 2 events in 40 days; the model warned of 1, optical flow of none.
-- The board has not yet been compared with LINDA or S-PROG.
+
+**The same board driven by LINDA** (one forecast every 15 minutes, same 40 days):
+
+| New-rain events, all 13 areas | Events | Warned by the model | Warned by LINDA | Warned by optical flow |
+|---|---|---|---|---|
+| Moderate | 242 | 109 (45%) | 101 (42%) | 57 (24%) |
+| Heavy | 42 | 12 (29%) | **26 (62%)** | 4 (10%) |
+
+- **For new moderate rain the model and LINDA are level. For new heavy rain LINDA warns about twice as
+  often**, with more false alarms (48% of its warnings against 33%).
+- A likely reason: the model forecasts too little heavy rain. Its adjusted cut-off narrows the gap in
+  the one period where it can be tested fairly, but that is 15 events.
 
 ### 7.5 What this changes
 
 - The model to carry forward is the **15-minute model**, not the standard one.
 - The claim to make is: **better than optical flow at exact cells and at warning of new moderate rain
-  nearby, within 15 minutes; slightly ahead of or level with the best training-free methods; not yet
-  shown at the airport itself, and not for new heavy rain.**
+  nearby, within 15 minutes; slightly ahead of or level with the best training-free methods cell by
+  cell; behind LINDA at warning of new heavy rain; not yet shown at the airport itself.**
+- **For the product, LINDA is a serious candidate in its own right**: no training, no GPU, 3.5 seconds
+  per forecast. The honest next step is to make the model beat it or to use it.
 - Any future model must be compared with LINDA and S-PROG, not only optical flow.
 - The next training runs are written and checked but not run (`NEXT_RUNS.md`, about 2 h 20 min on the
   desktop). The first group repeats the 15-minute model three times, because it is still a single run.

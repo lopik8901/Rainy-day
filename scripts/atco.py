@@ -2,6 +2,9 @@
 
   python scripts/atco.py cache val|nea|nea2 [model]       run the model and optical flow at every 5-minute issue time; stops after
                                                           8 minutes and resumes on the next call. Needed once before the four below
+  python scripts/atco.py cache val|nea|nea2 --extra=S-PROG|LINDA [--minutes=N]
+                                                          the same for a stronger training-free method (see below); S-PROG takes
+                                                          minutes, LINDA about an hour per period. Resumable, saves every 2 minutes
   python scripts/atco.py verify val|nea|nea2 [model]      score area warnings -> outputs/results/atco_<ds>.csv, atco_<ds>_extra.csv
   python scripts/atco.py combined [model]                 onsets over val + nea + nea2 with intervals, and for MIN_SHARE 5 / 10 / 20%
                                                           -> outputs/results/atco_combined.csv, atco_sensitivity.csv
@@ -43,6 +46,13 @@ Definitions
   The cut factors were chosen on val, so val is scored WITHOUT them only.
   INDEX in `view` is the position in this list. The hourly samples of baselines.samples() are a subset
   (wet hours only) and are scored separately as set "samples" in the CSV.
+- Comparison methods: persistence, optical flow (baselines.lagrangian), and two pysteps methods called exactly as
+  scripts/extra_baselines.py calls its `sprog_raw` and `linda_shitomasi`: S-PROG and deterministic LINDA on the raw
+  0-255 values (which are colour classes, not rain rates: a stand-in, as that file explains), rain / no rain at 8,
+  the last 3 frames, optical flow's motion field, pysteps defaults. If pysteps raises, that issue time gets the
+  optical-flow forecast and is counted as a fall-back. S-PROG is run at every 5-minute issue time. LINDA is run at
+  the 15-minute issue times only, so it is in `verify` and `combined` but not in `step5`. A method appears in a
+  table only when its cache covers every issue time of that table.
 - `combined` adds a Wilson 95% interval to POD. It treats events as independent; onsets in overlapping areas and
   in the same storm are not, so the intervals of the pooled rows are too narrow.
 - `step5` walks issue times every 5 minutes. Onset = an area goes from below a level to at or above it between two
@@ -93,14 +103,17 @@ Assumptions (what is wrong if they are off)
 - Not done from the review: holds (SAMKO, NYLON, HOSBA: no coordinates), an on-screen running hit rate,
   squall-line against airmass split.
 """
+import contextlib
 import csv
 import datetime as dt
+import io
+import os
 import sys
 import time
 
 import numpy as np
 
-from baselines import cv2, lagrangian, simvp_forecaster
+from baselines import cv2, flow, lagrangian, nowcasts, simvp_forecaster
 from common import N_IN, REPO, ROOT
 
 BBOX_W, BBOX_N, BBOX_E, BBOX_S = 103.342685, 1.97854, 104.602315, 0.719515  # image edges, EPSG:4326 (see docstring)
@@ -277,16 +290,72 @@ def cached(ds, name, budget=0):
     return z, wins
 
 
+# Stronger training-free methods, called exactly as scripts/extra_baselines.py calls `sprog_raw` and `linda_shitomasi`:
+# raw 0-255 values, rain / no rain at 8, the last 3 frames, the motion field of baselines.flow, pysteps defaults.
+# name: (issue times it is run at, in 5-minute steps; pysteps call). LINDA takes seconds per forecast, so 15-minute issue times only.
+EXTRA = {"S-PROG": (1, lambda x, v: nowcasts.get_method("sprog")(x[-3:], v, LEADS, precip_thr=THR[0])),
+         "LINDA": (3, lambda x, v: nowcasts.get_method("linda")(x[-3:], v, LEADS, feature_method="shitomasi", add_perturbations=False))}
+
+
+def cached_extra(ds, method, budget=0):
+    """Cell counts of one EXTRA method, in its own file outputs/results/atco_cache_<ds>_<method>.npz (the model's cache is
+    not touched): fc[n, 3 leads, areas, 3 classes] on the 5-minute issue list, filled where done[n]. failed[n] marks issue
+    times where pysteps raised and the optical-flow forecast was stored instead. Saves every two minutes, so it can be stopped."""
+    path = OUT / "results" / f"atco_cache_{ds}_{method.lower().replace('-', '')}.npz"
+    frames, wins = windows(ds, 1)
+    starts, (step, call) = np.array([w[0] for w in wins]), EXTRA[method]
+    z = dict(np.load(path)) if path.exists() else {}
+    if not (z and np.array_equal(z["starts"], starts) and np.array_equal(z["cells"], CELLS)):
+        z = dict(starts=starts, cells=CELLS, done=np.zeros(len(wins), bool), failed=np.zeros(len(wins), bool),
+                 fc=np.zeros((len(wins), LEADS, len(AREAS), 3), np.uint16))
+    wanted = (starts - period(ds)[1]) % step == 0
+    todo = np.flatnonzero(wanted & ~z["done"])
+    if len(todo) and budget:
+        cv2.setNumThreads(1)
+        mask, stop, saved = np.ones(CELLS.shape[1:], bool), time.time() + budget, time.time()
+
+        def save():
+            np.savez_compressed(path.with_suffix(".tmp.npz"), **z)
+            os.replace(path.with_suffix(".tmp.npz"), path)  # a reader never sees a half-written file
+            print(f"{ds} {method}: {int(z['done'].sum())} of {int(wanted.sum())} issue times cached, {int(z['failed'].sum())} fell back to optical flow", flush=True)
+
+        for i in todo:
+            if time.time() > stop:
+                break
+            x = frames[starts[i]:starts[i] + N_IN].astype(np.float32)
+            v = flow(x, mask, False)[0]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):  # pysteps prints a page per call
+                    f = np.nan_to_num(call(x, v), nan=0.0)  # cells with no source inside the grid are dry, as in baselines.py
+            except Exception:
+                f, z["failed"][i] = lagrangian(x, mask, False, v=v)[0][:LEADS], True
+            z["fc"][i], z["done"][i] = cell_counts(f), True
+            if time.time() - saved > 120:
+                save()
+                saved = time.time()
+        save()
+    return z, wanted
+
+
 def statuses(ds, name, step=3, share=MIN_SHARE):
-    """Area statuses at every issue time -> now[n, areas], obs[n, 3, areas], fc[4, n, 3, areas], windows.
-    fc rows: the model with its cut factors, the model without, optical flow, persistence."""
+    """Area statuses at every issue time -> now[n, areas], obs[n, 3, areas], fc[methods, n, 3, areas], windows.
+    fc rows, named by method_names(): the model with its cut factors, the model without, optical flow, each EXTRA method
+    that covers every one of these issue times, persistence."""
     z, wins = cached(ds, name)
     use = np.flatnonzero((z["starts"] - period(ds)[1]) % step == 0)
     if not z["done"][use].all():
         raise SystemExit(f"{ds}: {int(z['done'][use].sum())} of {len(use)} issue times are cached. Run `python scripts/atco.py cache {ds}` until it is complete.")
     n_cells = CELLS.sum((1, 2))
     obs, fc = to_status(z["obs"][use], n_cells, share), to_status(z["fc"][use], n_cells, share)
-    return obs[:, 0], obs[:, 1:], np.concatenate([fc.swapaxes(0, 1), np.repeat(obs[None, :, :1], LEADS, 2)]), [wins[i] for i in use]
+    extra = [to_status(e["fc"][use], n_cells, share) for e in (cached_extra(ds, m)[0] for m in EXTRA) if e["done"][use].all()]
+    return obs[:, 0], obs[:, 1:], np.stack([*fc.swapaxes(0, 1), *extra, np.repeat(obs[:, :1], LEADS, 1)]), [wins[i] for i in use]
+
+
+def method_names(ds, name, step=3):
+    """Labels of the fc rows that statuses() returns."""
+    wanted = (cached(ds, name)[0]["starts"] - period(ds)[1]) % step == 0
+    return [f"{name} + cuts" if name == DEFAULT else f"{name} (= raw)", f"{name} raw", "optical flow",
+            *[m for m in EXTRA if cached_extra(ds, m)[0]["done"][wanted].all()], "persistence"]
 
 
 def ratio(a, b):
@@ -298,7 +367,7 @@ def verify(ds, name=DEFAULT):
     sample = np.array([w[2] for w in wins])
     n, A = (len(wins), int(sample.sum())), len(AREAS)
     labels, leads, kinds = [a[0] for a in AREAS] + ["ALL AREAS"], ("5", "10", "15", "any"), ("all", "onset")
-    scored = [f"{name} + cuts" if name == DEFAULT else f"{name} (= raw)", f"{name} raw", *METHODS[1:]]
+    scored = method_names(ds, name)
     mname = lambda m: scored[m]
     ms = list(range(len(scored)))[ds == "val":]  # val: the cut factors were chosen on it, so only the raw model is fair there
     pool = lambda t: np.concatenate([t, t.sum(-1, keepdims=True)], -1)  # areas on the last axis; append their sum
@@ -411,18 +480,20 @@ def wilson(k, n):
 
 
 def combined(name=DEFAULT):
-    """Onsets within 15 minutes, raw model against optical flow, over val + nea + nea2, for each status rule in SHARES."""
+    """Onsets within 15 minutes, raw model against every training-free method, over val + nea + nea2, for each status rule in SHARES."""
     tot, both = {}, "+".join(SETS)
     for share in SHARES:
         for ds in SETS:
             now, obs, fc, _ = statuses(ds, name, 3, share)
             for lv in LEVELS:
-                for m, label in ((1, f"{name} raw"), (2, "optical flow")):
+                for m, label in list(enumerate(method_names(ds, name)))[1:-1]:  # not the cut factors (chosen on val), not persistence (0 by construction)
                     c = counts(now, fc[m], obs, lv)[1, :, :, 3, :3].sum(0)  # [areas, (hit, miss, false alarm)]
                     for g, idx in POOLS.items():
                         for which in (ds, both):
                             key = (share, which, g, NAMES[lv], label)
                             tot[key] = tot.get(key, 0) + c[idx].sum(0)
+    full = set.intersection(*({k[4] for k in tot if k[1] == ds} for ds in SETS))  # methods that cover all three periods
+    tot = {k: v for k, v in tot.items() if k[1] != both or k[4] in full}  # no combined row from a partial sum
     rows = [["min_share", "set", "areas", "level", "method", "onsets", "hits", "misses", "false_alarms", "POD", "POD_low95", "POD_high95", "FAR", "CSI"]]
     for key, (h, mi, fa) in tot.items():
         h, mi, fa = int(h), int(mi), int(fa)
@@ -434,23 +505,30 @@ def combined(name=DEFAULT):
     fmt = lambda v: " -- " if v is None else f"{v:.2f}"
     cell = lambda r: f"POD {fmt(r[9])} [{fmt(r[10])}, {fmt(r[11])}]  FAR {fmt(r[12])}  CSI {fmt(r[13])}  ({r[6]},{r[7]},{r[8]})"
     get = lambda share, which, g, lv: [r for r in rows[1:] if r[:4] == [share, which, g, lv]]
-    print(f"Onsets within 15 minutes (area below the level at issue time), issue times every 15 min. {name} WITHOUT cut factors against optical flow.\n"
-          "POD with its Wilson 95% interval, FAR, CSI, (hits, misses, false alarms). Pooled areas overlap and share storms, so their intervals are too narrow.")
+    print(f"Onsets within 15 minutes (area below the level at issue time), issue times every 15 min. {name} WITHOUT cut factors against the training-free methods.\n"
+          "POD with its Wilson 95% interval, FAR, CSI, (hits, misses, false alarms). Pooled areas overlap and share storms, so their intervals are too narrow.\n"
+          "S-PROG and LINDA are pysteps methods called as in scripts/extra_baselines.py (sprog_raw, linda_shitomasi).")
+    missing = [m for m in EXTRA if m not in full]
+    if missing:
+        print(f"NOT IN THIS TABLE: {', '.join(missing)} (its cache does not cover every 15-minute issue time of all three periods yet).")
     for which in (both, *SETS):
         print(f"\n{which}, status rule {MIN_SHARE:.0%}")
         for g, lv in ((g, NAMES[lv]) for g in POOLS for lv in LEVELS):
-            mo, fl = get(MIN_SHARE, which, g, lv)
-            print(f"  {g:<16}{lv:<9}{mo[5]:>4} onsets  model {cell(mo):<58} flow {cell(fl)}")
+            for i, r in enumerate(get(MIN_SHARE, which, g, lv)):
+                print(f"  {g if not i else '':<16}{lv if not i else '':<9}{str(r[5]) + ' onsets' if not i else '':<12}{r[4]:<20} {cell(r)}")
     print(f"\nSensitivity to the status rule, {both}")
-    order = {"POD": [0, 0], "CSI": [0, 0]}
+    order = {}
     for share, g, lv in ((sh, g, NAMES[lv]) for sh in SHARES for g in POOLS for lv in LEVELS):
-        mo, fl = get(share, both, g, lv)
-        print(f"  {share:>4.0%}  {g:<16}{lv:<9}{mo[5]:>4} onsets  model {cell(mo):<58} flow {cell(fl)}")
-        for k, col in (("POD", 9), ("CSI", 13)):
-            if mo[5]:
-                order[k][0] += mo[col] > fl[col]
-                order[k][1] += 1
-    print("Model ahead of optical flow in " + " and ".join(f"{a} of {b} rows on {k}" for k, (a, b) in order.items()) + " (rows with at least one onset).")
+        mo, *others = [r for r in get(share, both, g, lv) if r[4] in full]
+        for i, r in enumerate([mo, *others]):
+            print(f"  {f'{share:.0%}' if not i else '':<5}{g if not i else '':<16}{lv if not i else '':<9}{str(r[5]) + ' onsets' if not i else '':<12}{r[4]:<20} {cell(r)}")
+        for r in others:
+            for k, col in (("POD", 9), ("CSI", 13)):
+                if mo[5]:
+                    o = order.setdefault((r[4], k), [0, 0, 0])
+                    o[0], o[1], o[2] = o[0] + (mo[col] > r[col]), o[1] + (mo[col] == r[col]), o[2] + 1
+    for (label, k), (ahead, tied, n) in order.items():
+        print(f"Model against {label} on {k}: ahead in {ahead}, tied in {tied}, behind in {n - ahead - tied} of {n} rows with at least one onset.")
 
 
 def damped(f):
@@ -462,11 +540,11 @@ def damped(f):
 
 def timeline(ds, name):
     """5-minute issue times on the slot axis -> observed status so[slot, areas] (-1 = unknown), issue time exists ex[slot],
-    forecast statuses f[4 methods, slot, leads, areas] (0 where there is no issue time)."""
+    forecast statuses f[methods as in method_names(ds, name, 1), slot, leads, areas] (0 where there is no issue time)."""
     now, obs, fc, wins = statuses(ds, name, 1)
     t = np.array([w[0] for w in wins])
     t = t - t.min() + 1
-    so, ex, f = np.full((t.max() + 4, len(AREAS)), -1), np.zeros(t.max() + 4, bool), np.zeros((4, t.max() + 4, LEADS, len(AREAS)), int)
+    so, ex, f = np.full((t.max() + 4, len(AREAS)), -1), np.zeros(t.max() + 4, bool), np.zeros((len(fc), t.max() + 4, LEADS, len(AREAS)), int)
     so[t], ex[t], f[:, t] = now, True, fc
     for k in range(LEADS):
         so[t + k + 1] = obs[:, k]
@@ -492,9 +570,10 @@ def step5(name=DEFAULT):
     acc, flips = {}, {}
     for ds in SETS:
         so, ex, f = timeline(ds, name)
+        assert method_names(ds, name, 1)[3] == "S-PROG", f"{ds}: run `python scripts/atco.py cache {ds} --extra=S-PROG` first"
         days = ex.sum() * 5 / 1440
         for damp, ff in ((False, f), (True, damped(f))):
-            for m, label in ((1, f"{name} raw"), (0, f"{name} + cuts"), (2, "optical flow")):
+            for m, label in ((1, f"{name} raw"), (0, f"{name} + cuts"), (2, "optical flow"), (3, "S-PROG")):
                 if ds == "val" and m == 0:
                     continue  # the cut factors were chosen on val
                 for which in {ds, "nea+nea2" if ds != "val" else "val", "val+nea+nea2" if m else ds}:
@@ -525,7 +604,8 @@ def step5(name=DEFAULT):
     print("Issue times every 5 minutes. For each observed onset (area goes from below to at or above the level, with the three earlier issue times present):\n"
           "the first warning in the 15 minutes before it gives the lead (0 if never warned). A false-alarm episode is a run of consecutive warning issue times\n"
           "none of which is followed by the level within 15 minutes. Status changes = forecast cells (+5, +10, +15) that differ from the previous issue time;\n"
-          "'and back' = changed and changed straight back. Full table: outputs/results/atco_step5.csv")
+          "'and back' = changed and changed straight back. Full table: outputs/results/atco_step5.csv\n"
+          "LINDA is NOT in this table: it takes seconds per forecast and was run at the 15-minute issue times only (see `combined` and `verify`).")
     for which in ("val+nea+nea2", "nea+nea2", *SETS):
         for damp in (0, 1):
             print(f"\n{which}{', DAMPED (a status drops only when two issue times in a row agree)' if damp else ''}")
@@ -782,4 +862,5 @@ if __name__ == "__main__":
         print(view(args[0], int(args[1]), *args[2:3], **opts))
     else:
         {"verify": verify, "examples": examples, "live": live, "combined": combined, "step5": step5,
-         "cache": lambda ds, name=DEFAULT: cached(ds, name, 480)}[cmd](*args, **opts)
+         "cache": lambda ds, name=DEFAULT, extra=None, minutes=8: (cached_extra(ds, extra, 60 * float(minutes)) if extra
+                                                                     else cached(ds, name, 60 * float(minutes)))}[cmd](*args, **opts)

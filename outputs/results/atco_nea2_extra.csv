@@ -2393,6 +2393,1602 @@ nea2,nea_facl_short,clear_time,ALL AREAS,,optical flow,observed_clear_only,13
 nea2,nea_facl_short,clear_time,ALL AREAS,,optical flow,neither,38
 nea2,nea_facl_short,clear_time,ALL AREAS,,optical flow,mean_error_min,0.278
 nea2,nea_facl_short,clear_time,ALL AREAS,,optical flow,mean_abs_error_min,1.944
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,exact_share,0.997
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,exact_share_of_those,0.714
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,S-PROG,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,exact_share,0.995
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Clear or Rain | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,exact_share,1.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,n_moderate_or_heavy,5
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,exact_share_of_those,1.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Clear or Rain | obs Clear or Rain,725
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,exact_share,0.996
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,n_moderate_or_heavy,9
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,exact_share_of_those,0.667
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Clear or Rain | obs Clear or Rain,721
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,exact_share,0.997
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,exact_share_of_those,0.714
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,exact_share,0.996
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,n_moderate_or_heavy,9
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,exact_share_of_those,0.667
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Clear or Rain | obs Clear or Rain,721
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,S-PROG,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,exact_share,0.999
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,exact_share_of_those,0.833
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,exact_share,0.997
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,n_moderate_or_heavy,2
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,exact_share_of_those,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Clear or Rain | obs Clear or Rain,728
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,exact_share,1.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,n_moderate_or_heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,exact_share_of_those,
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Clear or Rain | obs Clear or Rain,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,exact_share,0.999
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,exact_share_of_those,0.833
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,S-PROG,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,exact_share,0.997
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,exact_share_of_those,0.667
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,exact_share,0.999
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,exact_share_of_those,0.857
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,exact_share,0.993
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,n_moderate_or_heavy,14
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,exact_share_of_those,0.643
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Clear or Rain | obs Clear or Rain,716
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Moderate | obs Moderate,9
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,n,9490
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,exact_share,0.997
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,n_moderate_or_heavy,86
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,exact_share_of_those,0.698
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Clear or Rain | obs Clear or Rain,9404
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Clear or Rain | obs Moderate,19
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Moderate | obs Clear or Rain,5
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Moderate | obs Moderate,54
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,ALL AREAS,5,S-PROG,fc Heavy | obs Heavy,6
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,exact_share,0.995
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Moderate | obs Heavy,2
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,exact_share,0.996
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,exact_share_of_those,0.571
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,exact_share,0.999
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,n_moderate_or_heavy,5
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,exact_share_of_those,0.8
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Clear or Rain | obs Clear or Rain,725
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,exact_share,0.995
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,n_moderate_or_heavy,10
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,exact_share_of_those,0.6
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Clear or Rain | obs Clear or Rain,720
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,exact_share,0.996
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,exact_share,0.99
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,n_moderate_or_heavy,12
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,exact_share_of_those,0.417
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Clear or Rain | obs Clear or Rain,718
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Clear or Rain | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,S-PROG,fc Heavy | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,exact_share,0.996
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,exact_share_of_those,0.625
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,exact_share,0.996
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,n_moderate_or_heavy,3
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,exact_share_of_those,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Clear or Rain | obs Clear or Rain,727
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,exact_share,1.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,n_moderate_or_heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,exact_share_of_those,
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Clear or Rain | obs Clear or Rain,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,exact_share,0.993
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,exact_share_of_those,0.375
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Moderate | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,S-PROG,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,exact_share,1.0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,n_moderate_or_heavy,5
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,exact_share_of_those,1.0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Clear or Rain | obs Clear or Rain,725
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,exact_share,0.992
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,n_moderate_or_heavy,11
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,exact_share_of_those,0.455
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Clear or Rain | obs Clear or Rain,719
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Clear or Rain | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,exact_share,0.99
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,n_moderate_or_heavy,13
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,exact_share_of_those,0.462
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Clear or Rain | obs Clear or Rain,717
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Clear or Rain | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,n,9490
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,exact_share,0.995
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,n_moderate_or_heavy,96
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,exact_share_of_those,0.521
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Clear or Rain | obs Clear or Rain,9394
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Clear or Rain | obs Moderate,33
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Moderate | obs Clear or Rain,5
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Moderate | obs Moderate,47
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Moderate | obs Heavy,5
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Heavy | obs Moderate,3
+nea2,nea_facl_short,status3x3,ALL AREAS,10,S-PROG,fc Heavy | obs Heavy,3
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,exact_share,0.995
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,exact_share_of_those,0.333
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Moderate | obs Moderate,2
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Moderate | obs Heavy,2
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,exact_share,0.997
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,n_moderate_or_heavy,5
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,exact_share_of_those,0.6
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Clear or Rain | obs Clear or Rain,725
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,exact_share,0.996
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,exact_share,0.989
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,n_moderate_or_heavy,12
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,exact_share_of_those,0.333
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Clear or Rain | obs Clear or Rain,718
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Clear or Rain | obs Moderate,5
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Moderate | obs Clear or Rain,3
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,exact_share,0.993
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,two_out_share,0.001
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,exact_share_of_those,0.375
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Clear or Rain | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Clear or Rain | obs Heavy,1
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,exact_share,0.993
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,n_moderate_or_heavy,10
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Clear or Rain | obs Clear or Rain,720
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Moderate | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,S-PROG,fc Heavy | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,exact_share,0.995
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,exact_share,0.995
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,n_moderate_or_heavy,4
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,exact_share_of_those,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Clear or Rain | obs Clear or Rain,726
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,exact_share,1.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,n_moderate_or_heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,exact_share_of_those,
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Clear or Rain | obs Clear or Rain,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,exact_share,0.993
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,exact_share_of_those,0.375
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Moderate | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,S-PROG,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,exact_share,0.999
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,n_moderate_or_heavy,5
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,exact_share_of_those,0.8
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Clear or Rain | obs Clear or Rain,725
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,exact_share,0.989
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,n_moderate_or_heavy,11
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,exact_share_of_those,0.273
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Clear or Rain | obs Clear or Rain,719
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Clear or Rain | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,n,730
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,exact_share,0.989
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,n_moderate_or_heavy,13
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,exact_share_of_those,0.385
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Clear or Rain | obs Clear or Rain,717
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Clear or Rain | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Moderate | obs Clear or Rain,3
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,S-PROG,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,n,9490
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,exact_share,0.994
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,two_out_share,0.0
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,n_moderate_or_heavy,96
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,exact_share_of_those,0.406
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Clear or Rain | obs Clear or Rain,9394
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Clear or Rain | obs Moderate,33
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Clear or Rain | obs Heavy,1
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Moderate | obs Clear or Rain,15
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Moderate | obs Moderate,36
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Moderate | obs Heavy,5
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Heavy | obs Moderate,3
+nea2,nea_facl_short,status3x3,ALL AREAS,15,S-PROG,fc Heavy | obs Heavy,3
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Moderate,S-PROG,onsets,5
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Moderate,S-PROG,warned,3
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Moderate,S-PROG,mean_gain_min_all_onsets,4.0
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Moderate,S-PROG,mean_gain_min_when_warned,6.667
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,S-PROG,onsets,6
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,S-PROG,warned,2
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,S-PROG,mean_gain_min_all_onsets,1.667
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,S-PROG,mean_gain_min_when_warned,5.0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,S-PROG,onsets,1
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Moderate,S-PROG,onsets,6
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Moderate,S-PROG,warned,2
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Moderate,S-PROG,mean_gain_min_all_onsets,3.333
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Moderate,S-PROG,mean_gain_min_when_warned,10.0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Moderate,S-PROG,onsets,2
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Moderate,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Moderate,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Moderate,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Moderate,S-PROG,onsets,3
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Moderate,S-PROG,warned,1
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Moderate,S-PROG,mean_gain_min_all_onsets,1.667
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Moderate,S-PROG,mean_gain_min_when_warned,5.0
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Moderate,S-PROG,onsets,4
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Moderate,S-PROG,warned,1
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Moderate,S-PROG,mean_gain_min_all_onsets,1.25
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Moderate,S-PROG,mean_gain_min_when_warned,5.0
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Moderate,S-PROG,onsets,2
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Moderate,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Moderate,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Moderate,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Moderate,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Moderate,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Moderate,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Moderate,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Moderate,S-PROG,onsets,2
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Moderate,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Moderate,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Moderate,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Moderate,S-PROG,onsets,1
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Moderate,S-PROG,warned,1
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Moderate,S-PROG,mean_gain_min_all_onsets,10.0
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Moderate,S-PROG,mean_gain_min_when_warned,10.0
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Moderate,S-PROG,onsets,7
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Moderate,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Moderate,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Moderate,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Moderate,S-PROG,onsets,6
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Moderate,S-PROG,warned,1
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Moderate,S-PROG,mean_gain_min_all_onsets,0.833
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Moderate,S-PROG,mean_gain_min_when_warned,5.0
+nea2,nea_facl_short,lead_gain,ALL AREAS,Moderate,S-PROG,onsets,45
+nea2,nea_facl_short,lead_gain,ALL AREAS,Moderate,S-PROG,warned,11
+nea2,nea_facl_short,lead_gain,ALL AREAS,Moderate,S-PROG,mean_gain_min_all_onsets,1.667
+nea2,nea_facl_short,lead_gain,ALL AREAS,Moderate,S-PROG,mean_gain_min_when_warned,6.818
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Heavy,S-PROG,onsets,1
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Heavy,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,S-PROG,onsets,1
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Heavy,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Heavy,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Heavy,S-PROG,onsets,1
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Heavy,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Heavy,S-PROG,onsets,1
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Heavy,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Heavy,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Heavy,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Heavy,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Heavy,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Heavy,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Heavy,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Heavy,S-PROG,onsets,1
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Heavy,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Heavy,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Heavy,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Heavy,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Heavy,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Heavy,S-PROG,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Heavy,S-PROG,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,ALL AREAS,Heavy,S-PROG,onsets,5
+nea2,nea_facl_short,lead_gain,ALL AREAS,Heavy,S-PROG,warned,0
+nea2,nea_facl_short,lead_gain,ALL AREAS,Heavy,S-PROG,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,ALL AREAS,Heavy,S-PROG,mean_gain_min_when_warned,
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,S-PROG,cases,6
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,S-PROG,both_clear,3
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,S-PROG,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,S-PROG,observed_clear_only,0
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,S-PROG,neither,3
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,S-PROG,mean_error_min,-1.667
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,S-PROG,mean_abs_error_min,1.667
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,S-PROG,cases,4
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,S-PROG,both_clear,1
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,S-PROG,forecast_clear_only,1
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,S-PROG,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,S-PROG,neither,1
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,S-PROG,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,S-PROG,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,S-PROG,cases,5
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,S-PROG,both_clear,0
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,S-PROG,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,S-PROG,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,S-PROG,neither,4
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,S-PROG,mean_error_min,
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,S-PROG,mean_abs_error_min,
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,S-PROG,cases,8
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,S-PROG,both_clear,2
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,S-PROG,forecast_clear_only,2
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,S-PROG,observed_clear_only,2
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,S-PROG,neither,2
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,S-PROG,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,S-PROG,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,S-PROG,cases,7
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,S-PROG,both_clear,2
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,S-PROG,forecast_clear_only,2
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,S-PROG,observed_clear_only,0
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,S-PROG,neither,3
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,S-PROG,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,S-PROG,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,S-PROG,cases,9
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,S-PROG,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,S-PROG,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,S-PROG,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,S-PROG,neither,6
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,S-PROG,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,S-PROG,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,S-PROG,cases,6
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,S-PROG,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,S-PROG,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,S-PROG,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,S-PROG,neither,3
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,S-PROG,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,S-PROG,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,S-PROG,cases,2
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,S-PROG,both_clear,0
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,S-PROG,forecast_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,S-PROG,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,S-PROG,neither,0
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,S-PROG,mean_error_min,
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,S-PROG,mean_abs_error_min,
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,S-PROG,cases,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,S-PROG,both_clear,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,S-PROG,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,S-PROG,observed_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,S-PROG,neither,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,S-PROG,mean_error_min,
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,S-PROG,mean_abs_error_min,
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,S-PROG,cases,7
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,S-PROG,both_clear,1
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,S-PROG,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,S-PROG,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,S-PROG,neither,5
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,S-PROG,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,S-PROG,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,S-PROG,cases,5
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,S-PROG,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,S-PROG,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,S-PROG,observed_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,S-PROG,neither,3
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,S-PROG,mean_error_min,-2.5
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,S-PROG,mean_abs_error_min,2.5
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,S-PROG,cases,8
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,S-PROG,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,S-PROG,forecast_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,S-PROG,observed_clear_only,2
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,S-PROG,neither,3
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,S-PROG,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,S-PROG,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,S-PROG,cases,10
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,S-PROG,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,S-PROG,forecast_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,S-PROG,observed_clear_only,2
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,S-PROG,neither,5
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,S-PROG,mean_error_min,2.5
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,S-PROG,mean_abs_error_min,2.5
+nea2,nea_facl_short,clear_time,ALL AREAS,,S-PROG,cases,77
+nea2,nea_facl_short,clear_time,ALL AREAS,,S-PROG,both_clear,19
+nea2,nea_facl_short,clear_time,ALL AREAS,,S-PROG,forecast_clear_only,8
+nea2,nea_facl_short,clear_time,ALL AREAS,,S-PROG,observed_clear_only,12
+nea2,nea_facl_short,clear_time,ALL AREAS,,S-PROG,neither,38
+nea2,nea_facl_short,clear_time,ALL AREAS,,S-PROG,mean_error_min,-0.263
+nea2,nea_facl_short,clear_time,ALL AREAS,,S-PROG,mean_abs_error_min,0.789
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,n,730
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,exact_share_of_those,0.429
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Moderate | obs Moderate,2
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),5,LINDA,fc Heavy | obs Heavy,1
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,exact_share,0.993
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,exact_share_of_those,0.375
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Clear or Rain | obs Moderate,5
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,exact_share,1.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,n_moderate_or_heavy,5
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,exact_share_of_those,1.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Clear or Rain | obs Clear or Rain,725
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,n_moderate_or_heavy,11
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,exact_share_of_those,0.636
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Clear or Rain | obs Clear or Rain,719
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Moderate | obs Moderate,7
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,exact_share,0.997
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,exact_share_of_those,0.714
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,n_moderate_or_heavy,10
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,exact_share_of_those,0.6
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Clear or Rain | obs Clear or Rain,720
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",5,LINDA,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,exact_share,0.999
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,exact_share_of_those,0.833
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,exact_share,0.997
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,n_moderate_or_heavy,2
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,exact_share_of_those,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Clear or Rain | obs Clear or Rain,728
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,exact_share,1.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,n_moderate_or_heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,exact_share_of_those,
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Clear or Rain | obs Clear or Rain,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,exact_share,0.999
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,exact_share_of_those,0.833
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",5,LINDA,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,exact_share,0.996
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,exact_share_of_those,0.571
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,exact_share,0.999
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,exact_share_of_those,0.857
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,exact_share,0.996
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,n_moderate_or_heavy,12
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,exact_share_of_those,0.75
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Clear or Rain | obs Clear or Rain,718
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Moderate | obs Moderate,9
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",5,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,n,9490
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,exact_share,0.997
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,n_moderate_or_heavy,88
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,exact_share_of_those,0.659
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Clear or Rain | obs Clear or Rain,9402
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Clear or Rain | obs Moderate,20
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Moderate | obs Clear or Rain,7
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Moderate | obs Moderate,53
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Moderate | obs Heavy,2
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,ALL AREAS,5,LINDA,fc Heavy | obs Heavy,5
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,n,730
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,exact_share,0.996
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,exact_share_of_those,0.625
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),10,LINDA,fc Heavy | obs Heavy,1
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,exact_share,0.997
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,n_moderate_or_heavy,5
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,exact_share_of_those,0.6
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Clear or Rain | obs Clear or Rain,725
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,n_moderate_or_heavy,10
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,exact_share_of_those,0.6
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Clear or Rain | obs Clear or Rain,720
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,exact_share,0.997
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,exact_share_of_those,0.667
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,exact_share,0.993
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,n_moderate_or_heavy,13
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,exact_share_of_those,0.615
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Clear or Rain | obs Clear or Rain,717
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Moderate | obs Moderate,7
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",10,LINDA,fc Heavy | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,exact_share,0.997
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,exact_share_of_those,0.75
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,exact_share,0.996
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,n_moderate_or_heavy,3
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,exact_share_of_those,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Clear or Rain | obs Clear or Rain,727
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,exact_share,1.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,n_moderate_or_heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,exact_share_of_those,
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Clear or Rain | obs Clear or Rain,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,exact_share,0.993
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,exact_share_of_those,0.375
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Moderate | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Moderate | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",10,LINDA,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,exact_share,0.997
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,exact_share_of_those,0.667
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,exact_share,0.992
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,n_moderate_or_heavy,11
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,exact_share_of_those,0.455
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Clear or Rain | obs Clear or Rain,719
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Clear or Rain | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Moderate | obs Moderate,5
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,exact_share,0.993
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,n_moderate_or_heavy,13
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,exact_share_of_those,0.615
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Clear or Rain | obs Clear or Rain,717
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Clear or Rain | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Moderate | obs Moderate,8
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",10,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,n,9490
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,n_moderate_or_heavy,99
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,exact_share_of_those,0.566
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Clear or Rain | obs Clear or Rain,9391
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Clear or Rain | obs Moderate,29
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Moderate | obs Clear or Rain,8
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Moderate | obs Moderate,52
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Moderate | obs Heavy,4
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Heavy | obs Moderate,2
+nea2,nea_facl_short,status3x3,ALL AREAS,10,LINDA,fc Heavy | obs Heavy,4
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,n,730
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,exact_share_of_those,0.429
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Moderate | obs Moderate,1
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,Airport (6 km circle),15,LINDA,fc Heavy | obs Heavy,2
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,n_moderate_or_heavy,7
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,exact_share_of_those,0.429
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Clear or Rain | obs Clear or Rain,723
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Clear or Rain | obs Moderate,1
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Moderate | obs Clear or Rain,3
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 final / 02 dep, 20-35 km NNE",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,exact_share_of_those,0.333
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Moderate | obs Moderate,2
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Heavy | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 02 final / 20 dep, 20-35 km SSW",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,exact_share,0.993
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,n_moderate_or_heavy,11
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,exact_share_of_those,0.545
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Clear or Rain | obs Clear or Rain,719
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 20 short final, 6-20 km NNE",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,two_out_share,0.001
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Clear or Rain | obs Heavy,1
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"RWY 02 short final, 6-20 km SSW",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,n_moderate_or_heavy,11
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,exact_share_of_those,0.636
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Clear or Rain | obs Clear or Rain,719
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Moderate | obs Heavy,2
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector N, 6-30 km",15,LINDA,fc Heavy | obs Heavy,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Moderate | obs Moderate,4
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector NE, 6-30 km",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,n_moderate_or_heavy,5
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,exact_share_of_those,0.2
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Clear or Rain | obs Clear or Rain,725
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Moderate | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector E, 6-30 km",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,exact_share,1.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,n_moderate_or_heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,exact_share_of_those,
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Clear or Rain | obs Clear or Rain,730
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Moderate | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Moderate | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SE, 6-30 km",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,exact_share,0.995
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,n_moderate_or_heavy,8
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Clear or Rain | obs Clear or Rain,722
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Clear or Rain | obs Moderate,2
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Moderate | obs Clear or Rain,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Moderate | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector S, 6-30 km",15,LINDA,fc Heavy | obs Heavy,3
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,exact_share,0.996
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,n_moderate_or_heavy,6
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Clear or Rain | obs Clear or Rain,724
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Clear or Rain | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector SW, 6-30 km",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,exact_share,0.988
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,n_moderate_or_heavy,12
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,exact_share_of_those,0.25
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Clear or Rain | obs Clear or Rain,718
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Clear or Rain | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Moderate | obs Clear or Rain,3
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Moderate | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Heavy | obs Moderate,0
+nea2,nea_facl_short,status3x3,"Sector W, 6-30 km",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,n,730
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,exact_share,0.992
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,n_moderate_or_heavy,12
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,exact_share_of_those,0.5
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Clear or Rain | obs Clear or Rain,718
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Clear or Rain | obs Moderate,3
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Clear or Rain | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Moderate | obs Clear or Rain,2
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Moderate | obs Moderate,6
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Moderate | obs Heavy,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Heavy | obs Moderate,1
+nea2,nea_facl_short,status3x3,"Sector NW, 6-30 km",15,LINDA,fc Heavy | obs Heavy,0
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,n,9490
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,exact_share,0.994
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,two_out_share,0.0
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,n_moderate_or_heavy,101
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,exact_share_of_those,0.455
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Clear or Rain | obs Clear or Rain,9389
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Clear or Rain | obs Moderate,25
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Clear or Rain | obs Heavy,1
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Moderate | obs Clear or Rain,20
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Moderate | obs Moderate,40
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Moderate | obs Heavy,2
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Heavy | obs Clear or Rain,0
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Heavy | obs Moderate,7
+nea2,nea_facl_short,status3x3,ALL AREAS,15,LINDA,fc Heavy | obs Heavy,6
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Moderate,LINDA,onsets,5
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Moderate,LINDA,warned,3
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Moderate,LINDA,mean_gain_min_all_onsets,4.0
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Moderate,LINDA,mean_gain_min_when_warned,6.667
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,LINDA,onsets,6
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,LINDA,warned,3
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,LINDA,mean_gain_min_all_onsets,2.5
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Moderate,LINDA,mean_gain_min_when_warned,5.0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,LINDA,onsets,1
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,LINDA,warned,1
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,LINDA,mean_gain_min_all_onsets,15.0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Moderate,LINDA,mean_gain_min_when_warned,15.0
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Moderate,LINDA,onsets,6
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Moderate,LINDA,warned,2
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Moderate,LINDA,mean_gain_min_all_onsets,3.333
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Moderate,LINDA,mean_gain_min_when_warned,10.0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Moderate,LINDA,onsets,2
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Moderate,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Moderate,LINDA,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Moderate,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Moderate,LINDA,onsets,3
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Moderate,LINDA,warned,2
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Moderate,LINDA,mean_gain_min_all_onsets,3.333
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Moderate,LINDA,mean_gain_min_when_warned,5.0
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Moderate,LINDA,onsets,4
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Moderate,LINDA,warned,2
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Moderate,LINDA,mean_gain_min_all_onsets,2.5
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Moderate,LINDA,mean_gain_min_when_warned,5.0
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Moderate,LINDA,onsets,2
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Moderate,LINDA,warned,1
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Moderate,LINDA,mean_gain_min_all_onsets,7.5
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Moderate,LINDA,mean_gain_min_when_warned,15.0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Moderate,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Moderate,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Moderate,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Moderate,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Moderate,LINDA,onsets,2
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Moderate,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Moderate,LINDA,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Moderate,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Moderate,LINDA,onsets,1
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Moderate,LINDA,warned,1
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Moderate,LINDA,mean_gain_min_all_onsets,10.0
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Moderate,LINDA,mean_gain_min_when_warned,10.0
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Moderate,LINDA,onsets,7
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Moderate,LINDA,warned,2
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Moderate,LINDA,mean_gain_min_all_onsets,2.143
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Moderate,LINDA,mean_gain_min_when_warned,7.5
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Moderate,LINDA,onsets,6
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Moderate,LINDA,warned,1
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Moderate,LINDA,mean_gain_min_all_onsets,0.833
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Moderate,LINDA,mean_gain_min_when_warned,5.0
+nea2,nea_facl_short,lead_gain,ALL AREAS,Moderate,LINDA,onsets,45
+nea2,nea_facl_short,lead_gain,ALL AREAS,Moderate,LINDA,warned,18
+nea2,nea_facl_short,lead_gain,ALL AREAS,Moderate,LINDA,mean_gain_min_all_onsets,3.0
+nea2,nea_facl_short,lead_gain,ALL AREAS,Moderate,LINDA,mean_gain_min_when_warned,7.5
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Heavy,LINDA,onsets,1
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Heavy,LINDA,warned,1
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Heavy,LINDA,mean_gain_min_all_onsets,15.0
+nea2,nea_facl_short,lead_gain,Airport (6 km circle),Heavy,LINDA,mean_gain_min_when_warned,15.0
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"RWY 20 final / 02 dep, 20-35 km NNE",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,LINDA,onsets,1
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,LINDA,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"RWY 02 final / 20 dep, 20-35 km SSW",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Heavy,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Heavy,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"RWY 20 short final, 6-20 km NNE",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Heavy,LINDA,onsets,1
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Heavy,LINDA,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"RWY 02 short final, 6-20 km SSW",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Heavy,LINDA,onsets,1
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Heavy,LINDA,mean_gain_min_all_onsets,0.0
+nea2,nea_facl_short,lead_gain,"Sector N, 6-30 km",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Heavy,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Heavy,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector NE, 6-30 km",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Heavy,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Heavy,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector E, 6-30 km",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Heavy,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Heavy,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector SE, 6-30 km",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Heavy,LINDA,onsets,1
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Heavy,LINDA,warned,1
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Heavy,LINDA,mean_gain_min_all_onsets,10.0
+nea2,nea_facl_short,lead_gain,"Sector S, 6-30 km",Heavy,LINDA,mean_gain_min_when_warned,10.0
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Heavy,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Heavy,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector SW, 6-30 km",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Heavy,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Heavy,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector W, 6-30 km",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Heavy,LINDA,onsets,0
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Heavy,LINDA,warned,0
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Heavy,LINDA,mean_gain_min_all_onsets,
+nea2,nea_facl_short,lead_gain,"Sector NW, 6-30 km",Heavy,LINDA,mean_gain_min_when_warned,
+nea2,nea_facl_short,lead_gain,ALL AREAS,Heavy,LINDA,onsets,5
+nea2,nea_facl_short,lead_gain,ALL AREAS,Heavy,LINDA,warned,2
+nea2,nea_facl_short,lead_gain,ALL AREAS,Heavy,LINDA,mean_gain_min_all_onsets,5.0
+nea2,nea_facl_short,lead_gain,ALL AREAS,Heavy,LINDA,mean_gain_min_when_warned,12.5
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,LINDA,cases,6
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,LINDA,both_clear,3
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,LINDA,forecast_clear_only,1
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,LINDA,observed_clear_only,0
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,LINDA,neither,2
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,LINDA,mean_error_min,-1.667
+nea2,nea_facl_short,clear_time,Airport (6 km circle),,LINDA,mean_abs_error_min,1.667
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,LINDA,cases,4
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,LINDA,both_clear,1
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,LINDA,forecast_clear_only,1
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,LINDA,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,LINDA,neither,1
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,LINDA,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"RWY 20 final / 02 dep, 20-35 km NNE",,LINDA,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,LINDA,cases,5
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,LINDA,both_clear,0
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,LINDA,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,LINDA,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,LINDA,neither,4
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,LINDA,mean_error_min,
+nea2,nea_facl_short,clear_time,"RWY 02 final / 20 dep, 20-35 km SSW",,LINDA,mean_abs_error_min,
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,LINDA,cases,8
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,LINDA,both_clear,2
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,LINDA,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,LINDA,observed_clear_only,2
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,LINDA,neither,4
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,LINDA,mean_error_min,5.0
+nea2,nea_facl_short,clear_time,"RWY 20 short final, 6-20 km NNE",,LINDA,mean_abs_error_min,5.0
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,LINDA,cases,7
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,LINDA,both_clear,2
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,LINDA,forecast_clear_only,1
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,LINDA,observed_clear_only,0
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,LINDA,neither,4
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,LINDA,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"RWY 02 short final, 6-20 km SSW",,LINDA,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,LINDA,cases,9
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,LINDA,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,LINDA,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,LINDA,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,LINDA,neither,6
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,LINDA,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector N, 6-30 km",,LINDA,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,LINDA,cases,6
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,LINDA,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,LINDA,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,LINDA,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,LINDA,neither,3
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,LINDA,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector NE, 6-30 km",,LINDA,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,LINDA,cases,2
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,LINDA,both_clear,0
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,LINDA,forecast_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,LINDA,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,LINDA,neither,0
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,LINDA,mean_error_min,
+nea2,nea_facl_short,clear_time,"Sector E, 6-30 km",,LINDA,mean_abs_error_min,
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,LINDA,cases,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,LINDA,both_clear,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,LINDA,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,LINDA,observed_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,LINDA,neither,0
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,LINDA,mean_error_min,
+nea2,nea_facl_short,clear_time,"Sector SE, 6-30 km",,LINDA,mean_abs_error_min,
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,LINDA,cases,7
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,LINDA,both_clear,1
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,LINDA,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,LINDA,observed_clear_only,1
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,LINDA,neither,5
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,LINDA,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector S, 6-30 km",,LINDA,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,LINDA,cases,5
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,LINDA,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,LINDA,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,LINDA,observed_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,LINDA,neither,3
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,LINDA,mean_error_min,-5.0
+nea2,nea_facl_short,clear_time,"Sector SW, 6-30 km",,LINDA,mean_abs_error_min,5.0
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,LINDA,cases,8
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,LINDA,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,LINDA,forecast_clear_only,2
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,LINDA,observed_clear_only,2
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,LINDA,neither,2
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,LINDA,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector W, 6-30 km",,LINDA,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,LINDA,cases,10
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,LINDA,both_clear,2
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,LINDA,forecast_clear_only,0
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,LINDA,observed_clear_only,2
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,LINDA,neither,6
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,LINDA,mean_error_min,0.0
+nea2,nea_facl_short,clear_time,"Sector NW, 6-30 km",,LINDA,mean_abs_error_min,0.0
+nea2,nea_facl_short,clear_time,ALL AREAS,,LINDA,cases,77
+nea2,nea_facl_short,clear_time,ALL AREAS,,LINDA,both_clear,19
+nea2,nea_facl_short,clear_time,ALL AREAS,,LINDA,forecast_clear_only,6
+nea2,nea_facl_short,clear_time,ALL AREAS,,LINDA,observed_clear_only,12
+nea2,nea_facl_short,clear_time,ALL AREAS,,LINDA,neither,40
+nea2,nea_facl_short,clear_time,ALL AREAS,,LINDA,mean_error_min,-0.263
+nea2,nea_facl_short,clear_time,ALL AREAS,,LINDA,mean_abs_error_min,1.316
 nea2,nea_facl_short,status3x3,Airport (6 km circle),5,persistence,n,730
 nea2,nea_facl_short,status3x3,Airport (6 km circle),5,persistence,exact_share,0.995
 nea2,nea_facl_short,status3x3,Airport (6 km circle),5,persistence,two_out_share,0.0

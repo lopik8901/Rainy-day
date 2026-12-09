@@ -11,8 +11,8 @@ Also done on the laptop on 10 Dec, with no training.
 - **Negative result, stated first: stronger extrapolation methods close about half of the model's lead,
   and on the second test period they are level with it.** The lead reported so far was over plain
   optical flow, which is not the strongest baseline available.
-- The warning product still warns of clearly more new Moderate rain than optical flow when areas are
-  pooled, now over three periods; at the airport circle alone the difference is inside the uncertainty.
+- The warning product warns of clearly more new Moderate rain than optical flow, now over three
+  periods, **but no more than LINDA does, and of new Heavy rain LINDA warns about twice as often.**
 - The two radar products line up with no shift when placed by their recorded map bounds.
 
 **1. Stronger baselines** (`extra_baselines.py`, `results/extra_baselines.csv`). pysteps LINDA and S-PROG
@@ -74,11 +74,43 @@ the three issue times before it warned.
   (Heavy, all areas: 0.23 to 1.25 a day for one more onset).
 - Damping (a status only drops when two issues agree) removes about 80% of flip-flops and roughly doubles
   false-alarm episodes. It is off by default.
-- **The warning product has not been compared with LINDA or S-PROG**, only with optical flow. Given
-  section 1, part of its lead may not survive that comparison.
+- The comparison with LINDA and S-PROG is in section 2b: **the model's lead in warnings does not
+  survive against LINDA.**
 - Live mode needs 13 consecutive frames, so one missed radar frame makes it STALE for up to an hour.
   Seen on 10 Dec (no 01:10 frame). Not fixed: filling a frame changes the model's input.
 - New display options: `--runway=02|20`, `--members=...` (how many of the listed models agree), `--damp`.
+
+**2b. The warning product against S-PROG and LINDA** (added overnight; `results/atco_combined.csv`,
+`atco_cache_*_{sprog,linda}.npz`). Onsets within 15 minutes, one forecast per issue time, issue times
+every 15 minutes, val + `nea` + `nea2`, 10% rule. Cells are hits of onsets, then POD / FAR / CSI.
+
+| Areas | Level | Onsets | Model (raw) | LINDA | S-PROG | Optical flow |
+|---|---|---|---|---|---|---|
+| Airport circle | Moderate | 19 | 9, 0.47 / 0.18 / 0.43 | **10, 0.53 / 0.17 / 0.48** | 6, 0.32 / 0.00 / 0.32 | 7, 0.37 / 0.00 / 0.37 |
+| 5 primary areas | Moderate | 104 | **51, 0.49 / 0.27 / 0.41** | 45, 0.43 / 0.33 / 0.36 | 33, 0.32 / 0.25 / 0.29 | 32, 0.31 / 0.26 / 0.28 |
+| All 13 areas | Moderate | 242 | **109, 0.45 / 0.34 / 0.36** | 101, 0.42 / 0.35 / 0.34 | 71, 0.29 / 0.30 / 0.26 | 57, 0.24 / 0.32 / 0.21 |
+| Airport circle | Heavy | 2 | 0 | 1 | 0 | 0 |
+| 5 primary areas | Heavy | 19 | 4, 0.21 / 0.20 / 0.20 | **11, 0.58 / 0.48 / 0.38** | 5, 0.26 / 0.44 / 0.22 | 2, 0.10 / 0.71 / 0.08 |
+| All 13 areas | Heavy | 42 | 12, 0.29 / 0.33 / 0.25 | **26, 0.62 / 0.48 / 0.39** | 8, 0.19 / 0.58 / 0.15 | 4, 0.10 / 0.60 / 0.08 |
+
+- **Negative result for the model: LINDA warns of new Heavy rain about twice as often** (26 of 42
+  against 12 of 42; Wilson intervals 0.47 to 0.75 and 0.17 to 0.44), with more false alarms and a higher
+  CSI. For new Moderate rain the two are level (101 against 109 of 242).
+- S-PROG is close to optical flow for Moderate and between optical flow and the model for Heavy.
+- A likely reason, not tested: the raw model forecasts too little heavy rain (forecast / observed cells
+  0.48 to 0.53 at 15 minutes), LINDA slightly too much (1.0 to 1.2). On `nea` alone, where the model's
+  cut factors may be used, model + cuts warned of 10 of 15 Heavy onsets with 12 false alarms, LINDA of
+  7 of 15 with 6; most Heavy onsets (22 of 42) are in the validation period, where cut factors cannot be
+  used fairly.
+- Per period, all 13 areas, Heavy: `nea` model 6 of 15, LINDA 7 of 15; `nea2` model 0 of 5, LINDA 2 of 5.
+- LINDA was scored at 15-minute issue times only (3.5 s per forecast), so it is not in the 5-minute
+  table. S-PROG is: refreshed every 5 minutes it warned of 115 of 243 Moderate onsets (0.47; model 0.71,
+  optical flow 0.41) and 18 of 42 Heavy onsets (0.43; model 0.59, optical flow 0.21).
+- One LINDA forecast failed in val and one in `nea2`; S-PROG failed 1 and 2 times. How failed issue times
+  are scored was not checked.
+- The earlier model and optical-flow rows in `atco_combined.csv` are unchanged (the diff only adds rows).
+- This part was run by an agent that was cut off before reporting; the tables here are read from its
+  output files, and its code changes in `atco.py` were not reviewed line by line.
 
 **3. Map position.** Placing the 70 km and 240 km images by the boundary boxes in the API specification
 and shifting one against the other, echo overlap is highest at zero shift (127 rainy frame pairs in

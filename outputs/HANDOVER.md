@@ -9,7 +9,8 @@ Written 10 December 2026, for continuing without an AI assistant. Read this firs
 - **Scope:** rain nowcasts 0 to 15 minutes ahead around Changi, from NEA radar (data.gov.sg).
 - **Best model:** `nea_facl_short`: SimVP trained on US radar, then on Singapore radar, with the FACL
   loss, on the first 15 minutes only. It beats optical flow at every rain level on two separate test
-  periods. It is one training run.
+  periods. Against stronger training-free methods (LINDA, S-PROG) it is ahead on the first period and
+  only level on the second. It is one training run.
 - **Product:** `scripts/atco.py` turns a forecast into a status board for the airport and its approach
   areas, and has a live mode that reads the collector's newest frames.
 - **Honest limits:** 3.5 months of local data; two test periods from the same season; at the airport
@@ -39,8 +40,11 @@ python scripts/train.py check                          self-check of every train
 python scripts/baselines.py nea  --simvp=A,B --tag=next    score models A and B on test period 1
 python scripts/baselines.py nea2 --simvp=A,B --tag=next    the same on test period 2 (laptop only)
 python scripts/short_range.py                          day-resampling intervals, model combinations, cut values
+python scripts/extra_baselines.py                      the model against LINDA, S-PROG and other extrapolation methods (25 min)
 python scripts/prep_nea2.py                            rebuild test period 2 from the newest radar frames
 python scripts/atco.py verify nea2                     area warning scores for the status board
+python scripts/atco.py cache nea2                      rebuild the saved forecasts the next command reads (resumable)
+python scripts/atco.py step5                           warning scores with the board refreshed every 5 minutes
 python scripts/atco.py examples                        the three example displays
 python scripts/atco.py live                            status board from the newest radar frames -> outputs/live/
 ```
@@ -79,14 +83,19 @@ python scripts/atco.py live                            status board from the new
 ## 6. Known weak points, most important first
 
 1. **The headline model is one training run.** `NEXT_RUNS.md` group 1 fixes this.
-2. **Too few airport events.** One new Heavy onset at the airport circle per test period, missed by every
-   method. Only more months of data, or an archive from MSS, can change this.
-3. **One season.** Both test periods are late November to early December (north-east monsoon).
-4. **Position tolerance.** When errors of about 23 km are allowed, optical flow and "no change" beat every
+2. **Stronger baselines nearly match it.** LINDA and S-PROG close about half the gap and are level on the
+   second period. Compare every new model with them (`extra_baselines.py`; change the model name at the
+   top), and compare the status board with them too, which has not been done.
+3. **Too few airport events.** Two new Heavy onsets at the airport circle in about 40 days, and 19 Moderate ones. Only more months of data, or an archive from MSS, can change this.
+4. **One season.** Both test periods are late November to early December (north-east monsoon).
+5. **Position tolerance.** When errors of about 23 km are allowed, optical flow and "no change" beat every
    trained model. The model is better at exact cells, not at roughly where it rains.
-5. **Map position** of the radar image is taken from the API's boundary box and not checked against a
-   landmark. Check it before trusting the airport circle: plot one frame with the coastline.
-6. **Class meaning.** NEA's Moderate and Heavy colour classes have no confirmed dBZ or mm/h values.
-7. **The clutter mask is empty** (no pixel is filtered). Probably harmless, not investigated.
-8. **Untuned guesses** in the next-run code: the probability-loss weights, the soft-CSI weight, the area
+6. **Map position** of the radar image is taken from the API's boundary box and not checked against a
+   landmark. The 70 km and 240 km products do agree with each other to about 1 km. Check against a
+   coastline before trusting the airport circle.
+7. **Class meaning.** NEA's Moderate and Heavy colour classes have no confirmed dBZ or mm/h values.
+8. **The clutter mask is empty** (no pixel is filtered). Probably harmless, not investigated.
+9. **Live mode goes stale after one missed radar frame**, for up to an hour, because it needs 13
+   consecutive frames.
+10. **Untuned guesses** in the next-run code: the probability-loss weights, the soft-CSI weight, the area
    sizes and the 10% status rule.

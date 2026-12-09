@@ -2,6 +2,89 @@
 
 Last updated: 2026-12-10 SGT. A plain-language summary of everything since 30 Nov is in `report_update_2026-12-10.md`.
 
+## 10 Dec, second round: stronger baselines, more airport events, 5-minute updating
+
+Also done on the laptop on 10 Dec, with no training.
+
+**Short answers**
+
+- **Negative result, stated first: stronger extrapolation methods close about half of the model's lead,
+  and on the second test period they are level with it.** The lead reported so far was over plain
+  optical flow, which is not the strongest baseline available.
+- The warning product still warns of clearly more new Moderate rain than optical flow when areas are
+  pooled, now over three periods; at the airport circle alone the difference is inside the uncertainty.
+- The two radar products line up with no shift when placed by their recorded map bounds.
+
+**1. Stronger baselines** (`extra_baselines.py`, `results/extra_baselines.csv`). pysteps LINDA and S-PROG
+model growth, decay and smoothing on top of the same motion field. CSI, counts pooled over 5 to 15
+minutes; the bracket is the difference to `nea_facl_short` with the middle 95% of day resamples
+(negative = model ahead).
+
+| Method | Level | `nea` (16 days) | `nea2` (9 days) | Both (24 days) |
+|---|---|---|---|---|
+| `nea_facl_short` | Any echo | 0.712 | 0.607 | 0.696 |
+| | Moderate | 0.547 | 0.550 | 0.548 |
+| | Heavy | 0.350 | 0.407 | 0.368 |
+| LINDA | Any echo | 0.689 [-0.027, -0.019] | 0.600 [-0.012, -0.002] | 0.675 [-0.025, -0.016] |
+| | Moderate | 0.510 [-0.044, -0.028] | 0.545 [-0.017, +0.013] | 0.518 [-0.038, -0.020] |
+| | Heavy | 0.306 [-0.059, -0.025] | 0.394 [-0.034, +0.002] | 0.332 [-0.051, -0.019] |
+| S-PROG | Any echo | 0.684 [-0.035, -0.021] | **0.617 [+0.004, +0.019]** | 0.674 [-0.030, -0.013] |
+| | Moderate | 0.503 [-0.057, -0.030] | 0.527 [-0.034, -0.006] | 0.508 [-0.050, -0.027] |
+| | Heavy | 0.308 [-0.058, -0.023] | 0.384 [-0.036, -0.011] | 0.332 [-0.049, -0.022] |
+| Optical flow (`lagrangian`) | Any echo | 0.670 | 0.591 | 0.658 |
+| | Moderate | 0.477 | 0.483 | 0.478 |
+| | Heavy | 0.295 | 0.350 | 0.313 |
+
+- On `nea` the model is ahead of every baseline at every level, intervals excluding zero.
+- On `nea2`, S-PROG beats the model for any echo, and LINDA is level with it for Moderate and Heavy
+  (intervals include zero). LINDA beats the model for Moderate at 5 minutes (0.687 against 0.669).
+- Over both periods the model leads the best baseline by 0.021 / 0.030 / 0.036 (any echo / Moderate /
+  Heavy), against 0.038 / 0.070 / 0.055 over optical flow.
+- Changing only the motion estimate (more frames, Farneback, DARTS, a constant vector) changes almost
+  nothing. The gain of LINDA and S-PROG comes from modelling growth, decay and smoothing.
+- LINDA takes 3.5 s per forecast on the laptop; the model 0.13 s; S-PROG 0.02 s.
+- Assumptions: pysteps expects rain rate or dBZ; the NEA values are intensity classes, used as they
+  are (the alternative log transform scored far worse for Moderate and Heavy). All pysteps parameters are
+  defaults. LINDA ran with the `shitomasi` detector because its default needs scikit-image.
+- Not done: cut values were tuned for neither the model nor the baselines here; about 20 methods were
+  compared with no correction for multiple comparisons; no position-tolerant scores; VET and Proesmans
+  motion are blocked on this laptop.
+
+**2. Warning product, three periods** (`results/atco_combined.csv`, `atco_step5.csv`,
+`atco_sensitivity.csv`). The validation period (1 to 15 Nov) was added: the model kept its last epoch and
+was never selected on it, so the raw model is fair there. Cut factors were chosen on it, so they are not
+used in the combined tables.
+
+Board refreshed every 5 minutes, val + `nea` + `nea2`, raw model. An onset counts as warned if any of
+the three issue times before it warned.
+
+| Areas | Level | Onsets | Model: warned, mean lead, false episodes a day | Optical flow |
+|---|---|---|---|---|
+| Airport circle | Moderate | 19 | 13 (0.68 [0.46, 0.85]), 6.6 min, 0.17 | 11 (0.58 [0.36, 0.77]), 3.9 min, 0.08 |
+| Airport circle | Heavy | 2 | 1 | 0 |
+| 5 primary areas | Moderate | 105 | 74 (0.70 [0.61, 0.78]), 7.0 min, 1.24 | 53 (0.51 [0.41, 0.60]), 4.3 min, 0.58 |
+| 5 primary areas | Heavy | 19 | 11 (0.58 [0.36, 0.77]), 3.9 min, 0.17 | 5 (0.26 [0.12, 0.49]), 2.6 min, 0.28 |
+| All 13 areas | Moderate | 243 | 172 (0.71 [0.65, 0.76]), 6.8 min, 3.01 | 99 (0.41 [0.35, 0.47]), 3.4 min, 1.27 |
+| All 13 areas | Heavy | 42 | 25 (0.59 [0.45, 0.73]), 4.4 min, 0.58 | 9 (0.21 [0.12, 0.36]), 2.1 min, 0.41 |
+
+- Brackets are Wilson 95% intervals. For pooled rows they are too narrow: areas overlap and share storms.
+- The median lead is 5 minutes. The model raises two to four times as many false-alarm episodes.
+- The ordering holds when the status rule is 5%, 10% or 20% of an area's cells.
+- With cut factors (test periods only) a few more onsets are warned and false episodes rise further
+  (Heavy, all areas: 0.23 to 1.25 a day for one more onset).
+- Damping (a status only drops when two issues agree) removes about 80% of flip-flops and roughly doubles
+  false-alarm episodes. It is off by default.
+- **The warning product has not been compared with LINDA or S-PROG**, only with optical flow. Given
+  section 1, part of its lead may not survive that comparison.
+- Live mode needs 13 consecutive frames, so one missed radar frame makes it STALE for up to an hour.
+  Seen on 10 Dec (no 01:10 frame). Not fixed: filling a frame changes the model's input.
+- New display options: `--runway=02|20`, `--members=...` (how many of the listed models agree), `--damp`.
+
+**3. Map position.** Placing the 70 km and 240 km images by the boundary boxes in the API specification
+and shifting one against the other, echo overlap is highest at zero shift (127 rainy frame pairs in
+December; 1 km steps). The two products are mutually consistent to about 1 km. This is not a check
+against a landmark.
+
 ## 10 Dec: second test period, uncertainty, airport warning product, next-run code
 
 Done on the laptop on 10 Dec, with no training. Everything here is scored with the 17 model files in

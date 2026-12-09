@@ -220,11 +220,57 @@ How often it warns of **new** moderate rain in an area within 15 minutes (rain t
 - A live mode reads the newest radar frames and writes the same board. It is a demonstration, not an
   operational tool.
 
-### 7.3 What this changes
+### 7.3 A harder comparison: the model against stronger extrapolation methods
+
+Optical flow only moves the rain. Two established methods, LINDA and S-PROG, also let it grow, fade and
+smooth out. They need no training. CSI pooled over 5 to 15 minutes:
+
+| Rain level | 15-minute model | LINDA | S-PROG | Optical flow |
+|---|---|---|---|---|
+| **First period (16 days)** | | | | |
+| Any rain | **0.712** | 0.689 | 0.684 | 0.670 |
+| Moderate | **0.547** | 0.510 | 0.503 | 0.477 |
+| Heavy | **0.350** | 0.306 | 0.308 | 0.295 |
+| **Second period (9 days)** | | | | |
+| Any rain | 0.607 | 0.600 | **0.617** | 0.591 |
+| Moderate | 0.550 | 0.545 (level) | 0.527 | 0.483 |
+| Heavy | 0.407 | 0.394 (level) | 0.384 | 0.350 |
+
+- **In the first period the model beats everything.**
+- **In the second period it does not:** S-PROG is ahead for any rain, and LINDA is level with the model
+  for moderate and heavy rain ("level" = the difference is inside the day-to-day uncertainty).
+- Over both periods the model's lead over the best alternative is about half of its lead over optical
+  flow (0.02 to 0.04 CSI in place of 0.04 to 0.07).
+- These methods expect rain rates; they were given NEA's intensity classes as they are. That is an
+  assumption, and their scores depend on it.
+
+**This is the most important caution in this report.** The fair statement is: the model is ahead of
+optical flow, and slightly ahead of or level with the best training-free methods.
+
+### 7.4 The status board, refreshed every 5 minutes, over three periods
+
+Adding the validation period gives about 40 days. An event counts as warned if any of the three
+forecasts before it warned.
+
+| | New moderate-rain events | Warned by the model | Warned by optical flow |
+|---|---|---|---|
+| Airport circle | 19 | 13 (68%) | 11 (58%) |
+| Airport and approach areas | 105 | 74 (70%) | 53 (51%) |
+| All 13 areas | 243 | 172 (71%) | 99 (41%) |
+
+- Typical warning time is 5 minutes.
+- The model raises two to four times as many false-alarm episodes as optical flow.
+- At the airport circle the difference (13 against 11 of 19) is not significant.
+- New heavy rain at the airport: 2 events in 40 days; the model warned of 1, optical flow of none.
+- The board has not yet been compared with LINDA or S-PROG.
+
+### 7.5 What this changes
 
 - The model to carry forward is the **15-minute model**, not the standard one.
 - The claim to make is: **better than optical flow at exact cells and at warning of new moderate rain
-  nearby, within 15 minutes; not yet shown at the airport itself, and not for new heavy rain.**
+  nearby, within 15 minutes; slightly ahead of or level with the best training-free methods; not yet
+  shown at the airport itself, and not for new heavy rain.**
+- Any future model must be compared with LINDA and S-PROG, not only optical flow.
 - The next training runs are written and checked but not run (`NEXT_RUNS.md`, about 2 h 20 min on the
   desktop). The first group repeats the 15-minute model three times, because it is still a single run.
 - How to continue is in `HANDOVER.md`.

@@ -1,10 +1,13 @@
 """Score the two no-training baselines on the test split of one dataset.
 
-  python scripts/baselines.py nus|sevir|nea [max_samples] [--simvp[=CKPT,CKPT...]]
+  python scripts/baselines.py nus|sevir|nea [max_samples] [--simvp[=CKPT,CKPT...]] [--blend=CKPT] [--tag=NAME]
 
 With --simvp the trained SimVP checkpoint (ckpt/simvp_<dataset>/best.pt) is scored on the same samples,
 and outputs are named scores_<dataset> instead of baselines_<dataset>. --simvp=sevir,nea scores several
 checkpoints; one trained on another dataset is labelled zero-shot (it never saw this dataset).
+--blend=CKPT (one of the --simvp checkpoints) adds the method "blend": optical flow for the 5-minute frame,
+that checkpoint for every later frame (optical flow is best at 5 minutes, the FACL model from 10).
+--tag=NAME writes <NAME>_<dataset> files instead, so a partial comparison does not replace the main score file.
 
 Baselines (pysteps): Eulerian persistence (last frame held), and Lagrangian persistence
 (Lucas-Kanade motion from the last 4 input frames + semi-Lagrangian extrapolation).
@@ -26,6 +29,7 @@ Benchmark-style rows (lead_min = "all"), added so the tables have the form used 
 - CSI_pool4, CSI_pool16: the same after max-pooling forecast and observation over 4 x 4 and 16 x 16 cells
   (the CSI4-m / CSI16-m columns of the FACL paper, Yan et al. 2024, which does not say max or mean; max is
   assumed here). A pooled cell is valid if any of its cells is.
+- lead_min = "0-15" holds the same three pooled scores over the first 3 lead times only (5, 10, 15 minutes).
 The form matches the papers; the numbers are comparable only on the same grid and split. Published SEVIR
 numbers are for 384 x 384 at 1 km and the full dataset, ours for 96 x 96 at 4 km and three files.
 """
@@ -109,6 +113,7 @@ def counts(fc, ob, mask, thr):
 
 
 POOLS = (1, 4, 16)  # cells per side for the benchmark-style pooled CSI; 1 = no pooling
+HORIZONS = {"all": N_OUT, "0-15": 3}  # lead times pooled together: every one, or the first 15 minutes
 
 
 def pooled(a, mask, k):
@@ -141,11 +146,11 @@ def simvp_forecaster(ds):
     return forecast
 
 
-def main(ds, limit=None, simvp=()):
+def main(ds, limit=None, simvp=(), blend=None, tag=None):
     c = CFG[ds]
     label = lambda name: "simvp" if name == ds else f"simvp_{name}" if name.startswith(ds) else f"simvp_{name}_zero_shot"
     models = {label(name): simvp_forecaster(name) for name in simvp}
-    methods = ["persistence", "lagrangian", *models]
+    methods = ["persistence", "lagrangian", *models, *(["blend"] if blend else [])]
     total = sum(r["split"] == "test" for r in csv.DictReader(open(ROOT / "proc" / ds / "index.csv")))
     total = min(total, limit or total)
     examples = {total // 4: None, total // 2: None, 3 * total // 4: None}
@@ -153,7 +158,7 @@ def main(ds, limit=None, simvp=()):
     fss = {(m, t, s, L): verification.spatialscores.fss_init(t, s)
            for m in methods for t in c["thr"] for s in c["scales"] for L in range(N_OUT)}
     thr_all = c.get("thr_all", c["thr"])
-    ptab = {(m, k, t): np.zeros(3) for m in methods for k in POOLS for t in thr_all}
+    ptab = {(m, k, t, hz): np.zeros(3) for m in methods for k in POOLS for t in thr_all for hz in HORIZONS}
     unknown, n, lk_failed, obs_cells, valid_cells = np.zeros(N_OUT), 0, 0, {t: 0 for t in c["thr"]}, 0
     for x, mask in samples(ds):
         if limit and n >= limit:
@@ -163,6 +168,8 @@ def main(ds, limit=None, simvp=()):
         fcs = {"persistence": np.repeat(x_in[-1:], N_OUT, 0), "lagrangian": lag}
         for m, model in models.items():
             fcs[m] = model(x_in)
+        if blend:
+            fcs["blend"] = np.concatenate([lag[:1], fcs[label(blend)][1:]])
         if n in examples:
             examples[n] = (x_in[-1], y, fcs, mask)
         unknown += unk[:, mask].mean(1)
@@ -173,7 +180,9 @@ def main(ds, limit=None, simvp=()):
             for m in methods:
                 fk = pooled(fcs[m], mask, k)[0]
                 for t in thr_all:
-                    ptab[m, k, t] += counts(fk, yk, mk, t).sum(0)
+                    cnt = counts(fk, yk, mk, t)
+                    for hz, nl in HORIZONS.items():
+                        ptab[m, k, t, hz] += cnt[:nl].sum(0)
         y_nan = np.where(mask, y, np.nan)
         for t in c["thr"]:
             obs_cells[t] += (y[:, mask] >= t).sum()
@@ -199,13 +208,14 @@ def main(ds, limit=None, simvp=()):
         rows.append([ds, m, 5 * (L + 1), "FSS", t, s, round(float(verification.spatialscores.fss_compute(acc)), 4)])
     for m in methods:
         for k in POOLS:
-            csi = [ptab[m, k, t][0] / max(ptab[m, k, t].sum(), 1.0) for t in thr_all]  # 0 when the level never occurs
-            rows += [[ds, m, "all", f"CSI_pool{k}", t, "", round(float(v), 4)] for t, v in zip(thr_all, csi)]
-            rows.append([ds, m, "all", f"CSI_pool{k}", "mean", "", round(float(np.mean(csi)), 4)])
+            for hz in HORIZONS:
+                csi = [ptab[m, k, t, hz][0] / max(ptab[m, k, t, hz].sum(), 1.0) for t in thr_all]  # 0 when the level never occurs
+                rows += [[ds, m, hz, f"CSI_pool{k}", t, "", round(float(v), 4)] for t, v in zip(thr_all, csi)]
+                rows.append([ds, m, hz, f"CSI_pool{k}", "mean", "", round(float(np.mean(csi)), 4)])
     rows += [[ds, "lagrangian", 5 * (L + 1), "unknown_source_share", "", "", round(float(unknown[L] / n), 4)] for L in range(N_OUT)]
     rows += [[ds, "observed", "", "base_rate", t, "", round(obs_cells[t] / valid_cells, 5)] for t in c["thr"]]
     rows += [[ds, "", "", "n_samples", "", "", n], [ds, "lagrangian", "", "lk_fallbacks", "", "", lk_failed]]
-    tag = "scores" if simvp else "baselines"
+    tag = tag or ("scores" if simvp else "baselines")
     with open(out / f"{tag}_{ds}.csv", "w", newline="") as f:
         csv.writer(f).writerows([["dataset", "method", "lead_min", "metric", "threshold", "fss_scale_cells", "value"], *rows])
     print(f"{ds}: {n} samples, LK fell back {lk_failed} time(s)")
@@ -275,6 +285,7 @@ if __name__ == "__main__":
     # pooling: the masked 9 never wins, a block is valid if any cell is, and k = 1 changes nothing
     pf, pm = pooled(fc, mk, 2)
     assert pf.tolist() == [[[5, 0], [0, 0]]] and pm.all() and np.array_equal(pooled(ob, mk, 1)[0][:, mk], ob[:, mk])
-    args = [a for a in sys.argv[1:] if not a.startswith("--simvp")]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    blend, tag = (next((a.partition("=")[2] for a in sys.argv[1:] if a.startswith(f"--{k}=")), None) for k in ("blend", "tag"))
     flag = next((a for a in sys.argv[1:] if a.startswith("--simvp")), None)
-    main(args[0], int(args[1]) if len(args) > 1 else None, simvp=() if flag is None else flag.partition("=")[2].split(",") if "=" in flag else [args[0]])
+    main(args[0], int(args[1]) if len(args) > 1 else None, simvp=() if flag is None else flag.partition("=")[2].split(",") if "=" in flag else [args[0]], blend=blend, tag=tag)

@@ -19,6 +19,8 @@ NAME is a dataset (sevir or nea) followed by any of these options, joined with "
   corr    a small SimVP that corrects the optical-flow forecast: it sees the 13 inputs plus the 12
           extrapolated frames and predicts what to add to the extrapolation. Starts as pure optical flow.
           The extrapolations are computed once with pysteps and cached under <data root>/proc/<dataset>/.
+  short   train on the first 3 forecast frames only (5 to 15 minutes); the later frames are then meaningless.
+  sN      random seed N (e.g. nea_facl_s2), for repeat runs. Without it the seed is 0.
 Validation and test data are always the plain sets, unchanged.
 
 Inputs are 13 frames, targets the next 12, both scaled to 0-1 (pixel / 255). SimVP returns as many
@@ -49,14 +51,20 @@ LR_FINETUNE = 3e-4  # not tuned: a third of the from-scratch rate so the pretrai
 # 4 translator blocks. OpenSTL's default is hid_S=16, hid_T=256, N_S=4, N_T=4.
 MODEL = dict(in_shape=(N_IN, 1, 96, 96), hid_S=32, hid_T=128, N_S=4, N_T=4)
 MODEL_CORR = dict(in_shape=(SEQ, 1, 96, 96), hid_S=8, hid_T=64, N_S=4, N_T=4)  # 1.15 M parameters, a quarter of MODEL
-OPTIONS = {"aug", "cap", "freeze", "facl", "corr"}
+OPTIONS = {"aug", "cap", "freeze", "facl", "corr", "short"}
+N_SHORT = 3
 
 
 def opts(name):
     """'nea_aug_cap' -> ('nea', {'aug', 'cap'})."""
     base, *o = name.split("_")
+    o = [t for t in o if not (t[0] == "s" and t[1:].isdigit())]  # sN is the seed, see seed_of
     assert base in ("sevir", "nea") and set(o) <= OPTIONS, f"unknown run name {name}"
     return base, set(o)
+
+
+def seed_of(name):
+    return next((int(t[1:]) for t in name.split("_") if t[0] == "s" and t[1:].isdigit()), 0)
 
 
 def load(split, name="sevir"):
@@ -110,6 +118,8 @@ def facl(pred, y, use_fal):
 def loss_fn(model, x, y, o=frozenset(), use_fal=None):
     """use_fal is None for plain or weighted MSE; True / False picks the FACL term for this step."""
     pred = predict(model, x, o)
+    if "short" in o:
+        pred, y = pred[:, :N_SHORT], y[:, :N_SHORT]
     if use_fal is not None:
         return facl(pred, y, use_fal)
     err = (pred - y) ** 2
@@ -162,7 +172,8 @@ def check():
     y = torch.rand(2, N_OUT, 1, 96, 96, device=DEV)
     assert facl(y, y, True).item() < 1e-9 and abs(facl(y, y, False).item()) < 1e-5, "FACL of identical fields is not 0"
     assert abs(facl(y, torch.roll(y, 5, -1), True).item()) < 1e-6, "the amplitude loss should ignore a shift"
-    for name in ("nea", "nea_aug", "nea_aug_cap", "nea_freeze", "sevir_facl", "nea_corr", "nea_aug_cap_freeze", "nea_aug_facl"):
+    assert opts("nea_facl_s2") == ("nea", {"facl"}) and seed_of("nea_facl_s2") == 2 and seed_of("sevir") == 0
+    for name in ("nea", "nea_aug", "nea_aug_cap", "nea_freeze", "sevir_facl", "nea_corr", "nea_aug_cap_freeze", "nea_aug_facl", "nea_facl_short_s1"):
         o = opts(name)[1]
         model = setup(o)
         if "freeze" in o:
@@ -223,7 +234,8 @@ def bench(h=None, w=None, bs=BATCH):
 
 def train(epochs, name="sevir", init=None):
     CKPT, LOG = ROOT / "ckpt" / f"simvp_{name}", REPO / "outputs" / "results" / f"train_log_simvp_{name}.csv"
-    o = opts(name)[1]
+    global SEED
+    o, SEED = opts(name)[1], seed_of(name)
     assert init or "freeze" not in o, "freeze needs INIT: there is nothing worth keeping fixed in a new model"
     assert not init or "corr" not in o, "corr trains a new small model; give no INIT"
     assert not init or ("facl" in o) == ("facl" in opts(init)[1]), "a facl run can only start from a facl run"

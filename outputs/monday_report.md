@@ -1,6 +1,6 @@
 # Rain nowcasting for Changi: what the first weekend of experiments shows
 
-Report date: Monday 30 November 2026. All numbers were computed on Sunday 29 November on one laptop.
+Report date: Monday 30 November 2026. All numbers were computed on Sunday 29 November on one laptop. **A later update is in `report_update_2026-12-10.md`.**
 
 **Read this first.** These are small-scale results: reduced resolution, CPU only, one model, one
 training run. They are good enough to rank methods and to answer the three questions below. They

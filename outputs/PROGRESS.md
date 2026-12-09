@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-09 SGT
+Last updated: 2026-12-10 SGT. A plain-language summary of everything since 30 Nov is in `report_update_2026-12-10.md`.
 
 ## 0 to 15 minutes: repeat runs, blend and short model (trained and scored 9 Dec on the desktop GPU)
 

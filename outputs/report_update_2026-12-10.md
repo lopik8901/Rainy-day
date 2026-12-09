@@ -162,4 +162,71 @@ small position errors are tolerated.
    30 November report, not only cell by cell.
 3. Test on a second period as the radar collection grows.
 
+---
+
+## 7. Added later on 10 December: a second test period and a first controller product
+
+Three of the gaps listed in section 5 were worked on the same day, without any new training.
+
+### 7.1 A second, unseen test period
+
+Nine more days of radar (1 to 9 December, 58 samples) had been collected since the first test. No model
+had seen them. CSI gain over optical flow, pooled over 5 to 15 minutes; the bracket is the range from
+re-drawing which test days are included (95%):
+
+| Model | Rain level | First period (16 days) | Second period (9 days) |
+|---|---|---|---|
+| 15-minute model | Any rain | +0.042 [+0.037, +0.046] | +0.017 [+0.009, +0.024] |
+| | Moderate | +0.070 [+0.058, +0.081] | +0.067 [+0.048, +0.080] |
+| | Heavy | +0.055 [+0.041, +0.068] | +0.057 [+0.040, +0.085] |
+| Standard model, range of 4 runs | Any rain | +0.019 to +0.026 | **-0.020 to -0.009** |
+| | Moderate | +0.022 to +0.045 | +0.032 to +0.043 |
+| | Heavy | +0.021 to +0.046 | +0.028 to +0.063 |
+
+- **The 15-minute model's lead held** at every rain level in both periods.
+- **One earlier claim is withdrawn:** for "any rain", the standard model is behind optical flow in the
+  second period. Its lead for moderate and heavy rain held.
+- The 15-minute model forecasts only about half as much heavy rain at 15 minutes as is observed.
+  Adjusting its cut-off, using validation data only, raised heavy-rain CSI at 15 minutes from 0.208 to
+  0.262 and from 0.262 to 0.315 in the two periods (optical flow: 0.181 and 0.209).
+- Nine days is a small base, and both periods are from the same season.
+
+### 7.2 A first product for controllers
+
+A review of what controllers use elsewhere (sources in `lit_atc_products.md`) points to a **status table
+by area** as the main display, and says a 15-minute horizon suits airfield and final-approach impact and
+"all clear" decisions, not rerouting. That is what was built:
+
+![Status board example](fig_atco_example_hit.png)
+
+*An archived case from 6 December. Left: the forecast status board. Right: what happened. Below: the
+radar and the forecast maps. The areas (a 6 km circle on the airport, approach boxes along the runway
+direction, eight surrounding sectors) are placeholders to be agreed with controllers.*
+
+How often it warns of **new** moderate rain in an area within 15 minutes (rain that is not there yet):
+
+| | Period | New-rain events | Warned by the model | Warned by optical flow | Model's false-alarm share |
+|---|---|---|---|---|---|
+| All 13 areas together | First | 79 | 53% | 20% | 47% |
+| | Second | 45 | 58% | 18% | 23% |
+| Airport circle only | First | 6 | 1 of 6 | 2 of 6 | |
+| | Second | 5 | 3 of 5 | 2 of 5 | |
+
+- **Across all areas the model warns of about half of new moderate rain; optical flow of about a
+  fifth.** Average warning time gained over watching the radar: about 4 minutes against about 1.5.
+- **At the airport itself there are too few events to say anything.** Five or six per period.
+- **New heavy rain at the airport: one event per period, missed by every method.**
+- The areas overlap and share storms, so "all 13 areas" is not 13 times the evidence.
+- A live mode reads the newest radar frames and writes the same board. It is a demonstration, not an
+  operational tool.
+
+### 7.3 What this changes
+
+- The model to carry forward is the **15-minute model**, not the standard one.
+- The claim to make is: **better than optical flow at exact cells and at warning of new moderate rain
+  nearby, within 15 minutes; not yet shown at the airport itself, and not for new heavy rain.**
+- The next training runs are written and checked but not run (`NEXT_RUNS.md`, about 2 h 20 min on the
+  desktop). The first group repeats the 15-minute model three times, because it is still a single run.
+- How to continue is in `HANDOVER.md`.
+
 Details are in `PROGRESS.md`; exact commands in `REPRODUCE.md`.

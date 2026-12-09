@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 logs/
 rainy-day-gpu-data/
+outputs/live/

@@ -2,6 +2,128 @@
 
 Last updated: 2026-12-10 SGT. A plain-language summary of everything since 30 Nov is in `report_update_2026-12-10.md`.
 
+## 10 Dec: second test period, uncertainty, airport warning product, next-run code
+
+Done on the laptop on 10 Dec, with no training. Everything here is scored with the 17 model files in
+`checkpoints/`.
+
+**Short answers**
+
+- **A second test period exists** (`prep_nea2.py`, dataset `nea2`): 58 hourly samples on 9 days, 1 to
+  9 Dec 2026, from frames archived after everything any model was trained, selected or first tested on.
+- **The 15-minute model (`nea_facl_short`) is the solid result.** Pooled over 5 to 15 minutes it beats
+  optical flow at every rain level in both periods, and the range from resampling test days excludes zero.
+- **The full-length model's lead for "any echo" did not replicate.** On `nea2` all four runs are below
+  optical flow for any echo over 5 to 15 minutes. Their lead for moderate and heavy rain did replicate.
+- **Lowering the cut value for heavy rain is a free gain cell by cell** (chosen on validation data only),
+  but it does not clearly help area warnings.
+- **Airport warning product built** (`atco.py`). Pooled over 13 areas it warns of about half of new
+  Moderate onsets within 15 minutes against about a fifth for optical flow. **At the airport circle alone
+  there are 5 or 6 onsets per period, too few to rank anything, and no method warned of the one new Heavy
+  onset there in either period.**
+
+**1. Uncertainty** (`short_range.py`, `results/short_range.csv`). CSI difference to optical flow, counts
+pooled over 5, 10 and 15 minutes; brackets are the middle 95% of 2,000 resamples of whole test days.
+
+| Method | Level | `nea` (16 days, 202 samples) | `nea2` (9 days, 58 samples) |
+|---|---|---|---|
+| `nea_facl_short` | Any echo | +0.042 [+0.037, +0.046] | +0.017 [+0.009, +0.024] |
+| | Moderate | +0.070 [+0.058, +0.081] | +0.067 [+0.048, +0.080] |
+| | Heavy | +0.055 [+0.041, +0.068] | +0.057 [+0.040, +0.085] |
+| `short_tuned` (cut values from validation) | Any echo | +0.048 [+0.044, +0.052] | +0.027 [+0.016, +0.037] |
+| | Moderate | +0.066 [+0.056, +0.075] | +0.067 [+0.050, +0.080] |
+| | Heavy | +0.061 [+0.046, +0.076] | +0.071 [+0.051, +0.105] |
+| Four full-length runs (range of the four) | Any echo | +0.019 to +0.026 | -0.020 to -0.009 |
+| | Moderate | +0.022 to +0.045 | +0.032 to +0.043 |
+| | Heavy | +0.021 to +0.046 | +0.028 to +0.063 |
+| `ens5` (mean of the five models) | Any echo | +0.030 [+0.023, +0.036] | -0.005 [-0.013, +0.001] |
+| | Moderate | +0.058 [+0.046, +0.069] | +0.055 [+0.032, +0.072] |
+| | Heavy | +0.054 [+0.039, +0.068] | +0.063 [+0.041, +0.094] |
+
+- For two full-length runs the heavy-rain interval on `nea2` touches zero ([-0.001, +0.077] and
+  [-0.005, +0.064]).
+- Combining models (`ens4`, `ens5`, `vote`) beats any single full-length run but not the 15-minute model.
+- The 15-minute model under-forecasts heavy rain at 15 minutes: forecast cells / observed cells 0.48 on
+  `nea` and 0.53 on `nea2`. Cut factors chosen on validation (heavy: 1.0, 0.95, 0.90 at 5, 10, 15 min)
+  bring that to 1.2 and 1.1 and raise heavy CSI at 15 minutes from 0.208 to 0.262 (`nea`) and from 0.262
+  to 0.315 (`nea2`); optical flow has 0.181 and 0.209. The any-echo factor came out at 1.3, the edge of
+  the range tried, so it may not be the best value.
+- Model agreement as a rough probability (`results/short_range_reliability.csv`): when all 5 models say
+  heavy, heavy was observed in 69% (`nea`) and 79% (`nea2`) of cells; when 1 of 5 does, 22% and 27%.
+- Limits: 9 days is a small base for resampling; both periods are late November to early December; the
+  intervals do not include retraining noise for the 15-minute model, which is still one run.
+
+**2. `nea2` scores per lead time** (`results/scores_nea2.csv`). CSI, no pooling.
+
+| Level | Lead | Optical flow | Full-length, range of 4 | `nea_facl_short` |
+|---|---|---|---|---|
+| Any echo | 5 min | 0.691 | 0.636 to 0.650 | 0.689 |
+| | 10 min | 0.584 | 0.567 to 0.580 | 0.604 |
+| | 15 min | 0.507 | 0.515 to 0.524 | 0.539 |
+| Moderate | 5 min | 0.642 | 0.606 to 0.614 | 0.669 |
+| | 10 min | 0.471 | 0.507 to 0.524 | 0.543 |
+| | 15 min | 0.361 | 0.423 to 0.441 | 0.442 |
+| Heavy | 5 min | 0.527 | 0.498 to 0.523 | 0.556 |
+| | 10 min | 0.347 | 0.383 to 0.421 | 0.401 |
+| | 15 min | 0.209 | 0.239 to 0.289 | 0.262 |
+
+- The earlier statement "the 15-minute model beats optical flow at 5 minutes at every level" does not
+  hold for any echo on `nea2` (0.689 against 0.691).
+- With 16-cell pooling over the first 15 minutes, persistence (0.710) and optical flow (0.688) still beat
+  every trained model (0.605 to 0.642), as in the first period.
+
+**3. Airport warning product** (`atco.py`; `results/atco_*.csv`; `fig_atco_example_*.png`).
+Areas: a 6 km circle on the Changi reference point, final-approach and short-final boxes along
+023 / 203 degrees, and eight 6 to 30 km sectors. An area's status is the highest class reached by at least
+10% of its cells. Issue times every 15 minutes: 1,358 in `nea`, 730 in `nea2`. Model: `nea_facl_short`
+with the cut factors above. Cells are POD / FAR / CSI.
+
+| Event, within 15 min | Period | Events | Model | Optical flow |
+|---|---|---|---|---|
+| Moderate ONSET, all 13 areas pooled | `nea` | 79 | 0.53 / 0.47 / 0.36 | 0.20 / 0.27 / 0.19 |
+| | `nea2` | 45 | 0.58 / 0.23 / 0.49 | 0.18 / 0.11 / 0.17 |
+| Heavy ONSET, all areas pooled | `nea` | 15 | 0.67 / 0.55 / 0.37 | 0.13 / 0.33 / 0.12 |
+| | `nea2` | 5 | 0 hits | 0 hits |
+| Moderate ONSET, airport circle only | `nea` | 6 | 1 hit, 5 misses, 2 false alarms | 2 hits, 4 misses, 0 false alarms |
+| | `nea2` | 5 | 3 hits, 2 misses, 0 false alarms | 2 hits, 3 misses, 0 false alarms |
+| Heavy, airport circle (onset or not) | `nea` | 1 | missed | missed |
+| | `nea2` | 3 | 2 hits (both already Heavy at issue time) | same |
+
+- An onset is an area below the level now and at or above it at the lead time. Persistence scores 0 on
+  onsets by construction, so this is the fair test of a warning.
+- Mean warning time gained on Moderate onsets over watching the radar: 4.2 min (`nea`) and 4.0 min
+  (`nea2`) for the model, 1.3 and 1.6 min for optical flow.
+- The model also raises more false alarms: about half of its onset warnings in `nea` were wrong.
+- Areas overlap and share storms, so the pooled counts are not 13 times the evidence.
+- `python scripts/atco.py live` reads the collector's newest 13 frames and writes `outputs/live/`
+  (status lines and a display); it marks itself STALE when the newest frame is over 15 minutes old.
+- Assumptions: map position from the API's boundary box, not checked against a landmark (a one-cell
+  error moves about a quarter of the airport circle); reference point 1.35921 N, 103.98933 E and runway
+  bearing 023 / 203 from the literature review, not from a file on disk; the 6 km circle is Changi's
+  lightning radius, used here for rain; box sizes and the 10% rule are placeholders to agree with
+  controllers. Moderate and Heavy are NEA colour classes with unconfirmed dBZ or mm/h boundaries.
+- Not built from the review: only the runway in use, holding fixes, damping of status flips, a running
+  hit rate on screen.
+
+**4. Literature** (`lit_atc_products.md`, `lit_short_range_methods.md`; claims are tagged by whether the
+source was opened). A 15-minute horizon supports aerodrome and final-approach impact and all-clear
+decisions, not rerouting. No opened source shows a learned model beating good extrapolation under
+15 minutes with this little data once position errors are tolerated.
+
+**5. Code for the next GPU runs** (`NEXT_RUNS.md`, built and self-checked, NOT RUN): independent seeds
+(`rN`), all 240 km patches (`all`), a probability output per level (`prob`, optional soft-CSI term `jac`),
+a lower fine-tuning rate (`lr10`) and a final model trained on every period (`deploy`, scorable on `nea2`
+only). Verified on the laptop: one step per variant, old checkpoints give bit-identical forecasts, old
+seeds keep their batch order.
+
+**Found along the way**
+
+- `proc/nea/meta.npz` has a clutter mask with no pixels set, so the clutter step removes nothing. That
+  may be right for this archive; it has not been looked into.
+- Rescoring on the laptop CPU differs from the desktop GPU scores in 9 of 1,394 rows, in the last digit.
+- `prep_nea.py` must not be rerun as it is: it would rebuild `frames.npy` with the newer frames and
+  recompute the clutter mask and the splits.
+
 ## 0 to 15 minutes: repeat runs, blend and short model (trained and scored 9 Dec on the desktop GPU)
 
 All eight runs in the plan below were trained on 9 Dec on the AMD desktop (settings identical to

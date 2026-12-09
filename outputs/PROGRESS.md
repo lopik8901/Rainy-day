@@ -2,7 +2,118 @@
 
 Last updated: 2026-12-09 SGT
 
-## Scope change (9 Dec): 0 to 15 minutes, and repeat runs (BUILT, NOT RUN YET)
+## 0 to 15 minutes: repeat runs, blend and short model (trained and scored 9 Dec on the desktop GPU)
+
+All eight runs in the plan below were trained on 9 Dec on the AMD desktop (settings identical to
+7 Dec except the seed and the `short` option) and scored on the unchanged NEA test set (202
+samples, 16 Nov to 1 Dec 2026). Rows for the older models in `results/scores_nea.csv` are
+identical to the committed file (all 2,921 rows; 1,512 rows added).
+
+**Short answers**
+
+- **The lead over optical flow at 10 and 15 minutes held in all four runs, at all three rain
+  levels.** For heavy rain at 15 minutes the four runs gave 0.226, 0.207, 0.225 and 0.195 against
+  0.181 for optical flow. The smallest margin is 0.014, a third of the first run's 0.045.
+- **At 5 minutes optical flow beat all four runs at all three levels.** That also held every time.
+- **The blend is barely different from `nea_facl` alone** over the first 15 minutes: better for
+  moderate rain, the same or slightly worse for heavy rain.
+- **The short model was better than `nea_facl` in 8 of 9 cells, and beat optical flow at 5 minutes
+  too.** The exception is heavy rain at 15 minutes (0.208 against 0.226), which is inside the
+  spread of the four full-length runs. This is one run; it has not been repeated.
+
+**1. Repeat runs.** CSI, no pooling. Flow = optical flow; run 0 = `nea_facl` from 7 Dec (seed 0);
+s1 to s3 = `nea_facl_s1` to `_s3`, each fine-tuned from its own `sevir_facl_sN`.
+
+| Level | Lead | Flow | Run 0 | s1 | s2 | s3 | Mean of 4 | Range of 4 | Runs ahead of flow |
+|---|---|---|---|---|---|---|---|---|---|
+| Any echo (8) | 5 min | 0.752 | 0.743 | 0.752 | 0.747 | 0.743 | 0.746 | 0.743 to 0.752 | 0 of 4 |
+| | 10 min | 0.666 | 0.689 | 0.696 | 0.692 | 0.689 | 0.692 | 0.689 to 0.696 | 4 of 4 |
+| | 15 min | 0.599 | 0.642 | 0.646 | 0.646 | 0.641 | 0.644 | 0.641 to 0.646 | 4 of 4 |
+| Moderate (131) | 5 min | 0.637 | 0.562 | 0.589 | 0.604 | 0.590 | 0.586 | 0.562 to 0.604 | 0 of 4 |
+| | 10 min | 0.467 | 0.502 | 0.504 | 0.522 | 0.509 | 0.509 | 0.502 to 0.522 | 4 of 4 |
+| | 15 min | 0.353 | 0.431 | 0.426 | 0.439 | 0.427 | 0.431 | 0.426 to 0.439 | 4 of 4 |
+| Heavy (201) | 5 min | 0.459 | 0.424 | 0.446 | 0.448 | 0.440 | 0.439 | 0.424 to 0.448 | 0 of 4 |
+| | 10 min | 0.278 | 0.335 | 0.327 | 0.339 | 0.302 | 0.326 | 0.302 to 0.339 | 4 of 4 |
+| | 15 min | 0.181 | 0.226 | 0.207 | 0.225 | 0.195 | 0.213 | 0.195 to 0.226 | 4 of 4 |
+
+- Any echo at 5 minutes is a near tie: s1 is 0.7522 against 0.7524.
+- The spread between runs is small for any echo (0.005 to 0.010) and larger for moderate rain
+  (0.013 to 0.042) and heavy rain (0.024 to 0.037), so heavy-rain differences of a few hundredths between two single runs mean little.
+- The models detect more heavy rain than optical flow at 15 minutes in three of four runs (POD
+  0.324, 0.272, 0.307, 0.249 against 0.269) with fewer false alarms in all four (FAR 0.573, 0.538,
+  0.542, 0.525 against 0.644).
+
+**2. Blend** (optical flow for the 5-minute frame, `nea_facl` run 0 from 10 minutes). CSI with
+counts pooled over the 5, 10 and 15-minute frames (`lead_min = 0-15`).
+
+| Pooling | Level | Flow | `nea_facl` | Blend |
+|---|---|---|---|---|
+| None | Any echo | 0.670 | 0.690 | 0.692 |
+| | Moderate | 0.477 | 0.500 | 0.516 |
+| | Heavy | 0.295 | 0.334 | 0.333 |
+| | Mean of 3 | 0.481 | 0.508 | 0.514 |
+| 4 x 4 cells | Any echo | 0.716 | 0.702 | 0.715 |
+| | Moderate | 0.603 | 0.605 | 0.615 |
+| | Heavy | 0.410 | 0.453 | 0.436 |
+| | Mean of 3 | 0.577 | 0.587 | 0.588 |
+| 16 x 16 cells | Any echo | 0.825 | 0.721 | 0.756 |
+| | Moderate | 0.736 | 0.684 | 0.697 |
+| | Heavy | 0.558 | 0.537 | 0.521 |
+| | Mean of 3 | 0.706 | 0.648 | 0.658 |
+
+- Without pooling the blend beats optical flow at every level and beats `nea_facl` only for
+  moderate rain (0.516 against 0.500). For heavy rain it does not help: 0.333 against 0.334, and
+  0.436 against 0.453 with 4-cell pooling.
+- With 16-cell pooling optical flow beats both, and persistence (0.729 mean) beats all three. This
+  is the same pattern as over the full hour.
+- By construction the blend scores exactly as optical flow at 5 minutes and as `nea_facl` after.
+
+**3. Short model** (`nea_facl_short`: loss on the first 3 frames only, in both training stages).
+CSI, no pooling, against `nea_facl` run 0 and optical flow. Its frames after 15 minutes are
+meaningless and are not reported.
+
+| Level | Lead | Flow | `nea_facl` | Range of 4 runs | `nea_facl_short` |
+|---|---|---|---|---|---|
+| Any echo | 5 min | 0.752 | 0.743 | 0.743 to 0.752 | 0.775 |
+| | 10 min | 0.666 | 0.689 | 0.689 to 0.696 | 0.711 |
+| | 15 min | 0.599 | 0.642 | 0.641 to 0.646 | 0.656 |
+| Moderate | 5 min | 0.637 | 0.562 | 0.562 to 0.604 | 0.667 |
+| | 10 min | 0.467 | 0.502 | 0.502 to 0.522 | 0.540 |
+| | 15 min | 0.353 | 0.431 | 0.426 to 0.439 | 0.439 |
+| Heavy | 5 min | 0.459 | 0.424 | 0.424 to 0.448 | 0.493 |
+| | 10 min | 0.278 | 0.335 | 0.302 to 0.339 | 0.339 |
+| | 15 min | 0.181 | 0.226 | 0.195 to 0.226 | 0.208 |
+
+- For any echo at all three lead times, moderate rain at 5 and 10 minutes, and heavy rain at
+  5 minutes, the short model is clearly above the best of the four full-length runs. For moderate
+  rain at 15 minutes and heavy rain at 10 minutes it equals the best of them (within 0.001), and
+  for heavy rain at 15 minutes it is inside their range. No gain is shown in those three cells.
+- It is the only trained model here that beats optical flow at 5 minutes, at all three levels.
+  If that survives repeat runs, the blend is not needed.
+- Pooled over the first 15 minutes it leads without pooling (mean 0.537 against 0.508 and 0.481
+  for flow), is level with 4-cell pooling (0.590 against 0.587 and 0.577), and loses to optical
+  flow with 16-cell pooling (0.641 against 0.706).
+- It raises fewer false alarms than `nea_facl` in every cell (heavy rain at 5 minutes: FAR 0.345
+  against 0.508) and detects less heavy rain (POD at 15 minutes 0.255 against 0.324).
+
+**Limits**
+
+- Four runs of the full-length model; one run of the short model and one blend (built on run 0).
+- The seed changes the weight initialisation and the batch order, but batch order is seeded with
+  seed + epoch, so each seed's shuffles are a one-epoch-shifted copy of the previous seed's. The
+  repeats are independent in initialisation, not fully in data order.
+- One test period of about two weeks (16 Nov to 1 Dec 2026), 202 overlapping samples from few
+  storm days. Seed spread does not measure how the result would change in another period.
+- Heavy rain is 0.17% of test cells, moderate 1.2%, any echo 15%. Heavy-rain CSI rests on few cells.
+- No significance test was done. "Held in 4 of 4" is a count, not a confidence level.
+- The comparison is cell by cell. With 16-cell pooling (about 23 km) optical flow and persistence
+  still beat every trained model, including over the first 15 minutes.
+- Training times: `sevir_facl_s1` to `_s3` 16.1, 14.9 and 15.4 min; `nea_facl_s1` to `_s3` 3.5
+  each; `sevir_facl_short` 11.9; `nea_facl_short` 3.4; scoring all 13 checkpoints 2.2.
+
+The `best.pt` file of every run is in `checkpoints/` in this repository (see `REPRODUCE.md`).
+
+### The plan as written before the runs (9 Dec)
 
 **Decision (the intern's, 9 Dec, to be confirmed with the supervisor):** focus on nowcasts 0 to 15
 minutes ahead. Reason: that is where the results below show real skill; nothing here is useful for
@@ -21,7 +132,8 @@ nothing from it was kept):
 New in the code: run-name options `sN` (seed) and `short` (loss on the first 3 frames), scorer flags
 `--blend=` and `--tag=`, and pooled CSI over the first 15 minutes (`lead_min = 0-15`). Verified on
 the laptop: `train.py check` passes, and a six-sample scoring test of the blend gave optical flow's
-score at 5 minutes and the model's from 10. Not verified: anything on a GPU, and any full run.
+score at 5 minutes and the model's from 10. At that point nothing had run on a GPU; the full runs
+are reported above.
 
 A draft data request to the Meteorological Service Singapore is in `mss_data_request_draft.md`
 (not sent; the right contact channel is not verified).

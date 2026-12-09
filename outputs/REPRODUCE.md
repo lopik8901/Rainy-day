@@ -167,6 +167,31 @@ python scripts/baselines.py sevir --simvp=sevir,sevir_facl
 Both score files now also hold benchmark-style rows (`lead_min = all`: `CSI_pool1`, `CSI_pool4`,
 `CSI_pool16`, per threshold and their mean); see the header of `baselines.py`.
 
+Added on 9 Dec (scope 0 to 15 minutes): three repeat runs with other seeds, a model trained on the
+first 15 minutes only, and scoring with the blend (optical flow at 5 minutes, `nea_facl` after).
+Settings are those of 7 Dec apart from the seed and `short`. The score file gains rows with
+`lead_min = 0-15` (pooled CSI over the first three frames).
+
+```
+python scripts/train.py train 20 sevir_facl_s1
+python scripts/train.py train 20 sevir_facl_s2
+python scripts/train.py train 20 sevir_facl_s3
+python scripts/train.py train 10 nea_facl_s1 sevir_facl_s1
+python scripts/train.py train 10 nea_facl_s2 sevir_facl_s2
+python scripts/train.py train 10 nea_facl_s3 sevir_facl_s3
+python scripts/train.py train 20 sevir_facl_short
+python scripts/train.py train 10 nea_facl_short sevir_facl_short
+python scripts/baselines.py nea --simvp=sevir,nea,nea_aug,nea_freeze,nea_aug_cap,nea_corr,sevir_facl,nea_facl,nea_aug_facl,nea_facl_s1,nea_facl_s2,nea_facl_s3,nea_facl_short --blend=nea_facl
+```
+
+Measured on the AMD desktop, 9 Dec: `sevir_facl_s1` to `_s3` 16.1, 14.9 and 15.4 min;
+`nea_facl_s1` to `_s3` 3.5 min each; `sevir_facl_short` 11.9; `nea_facl_short` 3.4; scoring 2.2.
+About 75 minutes in all. The rows of the older models rescored identically to the 7 Dec file.
+
+**Model files.** The `best.pt` of all 17 runs (18.4 MB each, the corrector 4.4 MB, 300 MB in all)
+is committed in this repository as `checkpoints/simvp_<name>/best.pt`; no `last.pt` is included.
+To use them on another computer, copy each to `<data root>/ckpt/simvp_<name>/best.pt`.
+
 Bring back `outputs/results/scores_nea.csv`, `outputs/results/train_log_simvp_*.csv`, the two
 `outputs/fig_*scores_nea.png` figures and the new `ckpt/simvp_*/best.pt` files.
 

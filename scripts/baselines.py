@@ -1,6 +1,6 @@
 """Score the two no-training baselines on the test split of one dataset.
 
-  python scripts/baselines.py nus|sevir|nea [max_samples] [--simvp[=CKPT,CKPT...]] [--blend=CKPT] [--tag=NAME]
+  python scripts/baselines.py nus|sevir|nea|nea2 [max_samples] [--simvp[=CKPT,CKPT...]] [--blend=CKPT] [--tag=NAME]
 
 With --simvp the trained SimVP checkpoint (ckpt/simvp_<dataset>/best.pt) is scored on the same samples,
 and outputs are named scores_<dataset> instead of baselines_<dataset>. --simvp=sevir,nea scores several
@@ -8,6 +8,8 @@ checkpoints; one trained on another dataset is labelled zero-shot (it never saw 
 --blend=CKPT (one of the --simvp checkpoints) adds the method "blend": optical flow for the 5-minute frame,
 that checkpoint for every later frame (optical flow is best at 5 minutes, the FACL model from 10).
 --tag=NAME writes <NAME>_<dataset> files instead, so a partial comparison does not replace the main score file.
+nea2 is the second NEA test period (prep_nea2.py): frames archived after everything any model was trained,
+selected or first tested on.
 
 Baselines (pysteps): Eulerian persistence (last frame held), and Lagrangian persistence
 (Lucas-Kanade motion from the last 4 input frames + semi-Lagrangian extrapolation).
@@ -35,6 +37,7 @@ numbers are for 384 x 384 at 1 km and the full dataset, ours for 96 x 96 at 4 km
 """
 import csv
 import sys
+import types
 import warnings
 
 import numpy as np
@@ -43,7 +46,12 @@ from common import N_IN, N_OUT, REPO, ROOT, SEQ, THREADS
 
 warnings.filterwarnings("ignore")
 import cv2  # noqa: E402
-from pysteps import motion, nowcasts, utils, verification  # noqa: E402
+try:
+    from pysteps import motion, nowcasts, utils, verification  # noqa: E402
+except ImportError:  # Smart App Control blocks these two compiled extensions on the laptop; neither is ever called
+    for _m in ("_vet", "_proesmans"):
+        sys.modules[f"pysteps.motion.{_m}"] = types.SimpleNamespace(_warp=None, _cost_function=None, _compute_advection_field=None)
+    from pysteps import motion, nowcasts, utils, verification  # noqa: E402
 
 cv2.setNumThreads(THREADS)
 CFG = {
@@ -56,6 +64,7 @@ CFG = {
     # NEA legend level x 255/33 (see prep_nea.py): any echo, Moderate class, Heavy class; cells are about 1.46 km
     "nea": dict(thr=[8.0, 131.0, 201.0], scales=[1, 2, 4, 8], km=1.46, unit="NEA level x 255/33", db=False),
 }
+CFG["nea2"] = CFG["nea"]
 
 
 def samples(ds, split="test"):
@@ -68,8 +77,8 @@ def samples(ds, split="test"):
                 last = (r["date"], np.load(ROOT / f"proc/nus/days/{r['date']}.npz")["rain"])
             s = int(r["start"])
             yield last[1][s:s + SEQ], mask
-    elif ds == "nea":
-        frames = np.load(ROOT / "proc/nea/frames.npy", mmap_mode="r")
+    elif ds in ("nea", "nea2"):
+        frames = np.load(ROOT / "proc" / ds / "frames.npy", mmap_mode="r")
         for r in rows:
             yield frames[int(r["start"]):int(r["start"]) + SEQ].astype(np.float32), np.ones((96, 96), bool)
     else:
@@ -148,7 +157,8 @@ def simvp_forecaster(ds):
 
 def main(ds, limit=None, simvp=(), blend=None, tag=None):
     c = CFG[ds]
-    label = lambda name: "simvp" if name == ds else f"simvp_{name}" if name.startswith(ds) else f"simvp_{name}_zero_shot"
+    home = ds.rstrip("2")  # nea2 is NEA data, so a model trained on nea is not zero-shot there
+    label = lambda name: "simvp" if name == ds else f"simvp_{name}" if name.startswith(home) else f"simvp_{name}_zero_shot"
     models = {label(name): simvp_forecaster(name) for name in simvp}
     methods = ["persistence", "lagrangian", *models, *(["blend"] if blend else [])]
     total = sum(r["split"] == "test" for r in csv.DictReader(open(ROOT / "proc" / ds / "index.csv")))

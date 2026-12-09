@@ -1,9 +1,18 @@
 """Airport-centred rain warnings for Changi controllers from the 0 to 15 minute radar nowcast. First version.
 
-  python scripts/atco.py verify nea|nea2 [model]      score area warnings -> outputs/results/atco_<ds>.csv, atco_<ds>_extra.csv
-  python scripts/atco.py view nea|nea2 INDEX [model]  one display -> outputs/fig_atco_<ds>_<INDEX>.png
-  python scripts/atco.py examples                     three displays from nea2, picked by the rule below
-  python scripts/atco.py live                         newest archived frames -> outputs/live/nowcast.png, nowcast.txt
+  python scripts/atco.py cache val|nea|nea2 [model]       run the model and optical flow at every 5-minute issue time; stops after
+                                                          8 minutes and resumes on the next call. Needed once before the four below
+  python scripts/atco.py verify val|nea|nea2 [model]      score area warnings -> outputs/results/atco_<ds>.csv, atco_<ds>_extra.csv
+  python scripts/atco.py combined [model]                 onsets over val + nea + nea2 with intervals, and for MIN_SHARE 5 / 10 / 20%
+                                                          -> outputs/results/atco_combined.csv, atco_sensitivity.csv
+  python scripts/atco.py step5 [model]                    a board refreshed every 5 minutes: warning lead, false-alarm episodes,
+                                                          status flips, with and without damping -> outputs/results/atco_step5.csv
+  python scripts/atco.py examples                         three displays from nea2, picked by the rule below
+  python scripts/atco.py view val|nea|nea2 INDEX [model]  one display -> outputs/fig_atco_<ds>_<INDEX>.png
+  python scripts/atco.py live [model]                     newest archived frames -> outputs/live/nowcast.png, nowcast.txt
+  Options for view and live: --runway=02|20 (show only that direction's approach and departure boxes),
+  --members=RUN,RUN,... (add "n/m agree": how many of those models reach the status shown; agreement, not a probability),
+  --damp (a forecast status drops only when two issue times in a row agree; off by default).
 
 model = a run name under ckpt/simvp_<name> (default nea_facl_short, trained on the first 15 minutes only).
 Only the +5, +10 and +15 minute frames of any model are ever used here.
@@ -27,10 +36,24 @@ Definitions
   reported from that run and were not re-derived by this file. No factor was given for any echo, so it stays 1.
   They were tuned on cells, not on area warnings, and for nea_facl_short only: any other model runs without them.
   `verify` scores the model with and without them ("raw") side by side.
-- Issue times: every 15 minutes in the test period with 16 gap-free frames (13 in, 3 out), dry times included.
-  nea: from the first test row of index.csv (16 Nov 2026) to the end; nea2: the whole second period.
+- Issue times: every 15 minutes in the period with 16 gap-free frames (13 in, 3 out), dry times included.
+  nea: from the first test row of index.csv (16 Nov 2026) to the end; nea2: the whole second period;
+  val: from the first val row (1 Nov) to just before the first test row. No model trained on val frames, and
+  nea_facl_short kept its last epoch rather than the best on validation, so its raw forecast is fair there.
+  The cut factors were chosen on val, so val is scored WITHOUT them only.
   INDEX in `view` is the position in this list. The hourly samples of baselines.samples() are a subset
   (wet hours only) and are scored separately as set "samples" in the CSV.
+- `combined` adds a Wilson 95% interval to POD. It treats events as independent; onsets in overlapping areas and
+  in the same storm are not, so the intervals of the pooled rows are too narrow.
+- `step5` walks issue times every 5 minutes. Onset = an area goes from below a level to at or above it between two
+  frames (only onsets with all three earlier issue times present are counted). Warning = the area is below the
+  level at issue time and the forecast reaches it at +5, +10 or +15. Lead = minutes from the FIRST warning in the
+  15 minutes before the onset, 0 if there was none. False-alarm episode = a run of consecutive warning issue times
+  none of which is followed by the level within 15 minutes. Damping takes, per board cell, the higher of this
+  issue's and the previous issue's forecast status.
+- outputs/results/atco_cache_<ds>_<model>.npz holds, per 5-minute issue time and area, how many cells reach each
+  class in the observation and in each forecast. Every score is derived from it, so no score needs a second
+  model pass. It is rebuilt if the areas or the cut factors change.
 - Scores, per area, level (Moderate, Heavy) and lead (5, 10, 15, and "any" = at some point within 15 minutes):
   hit = forecast and observed status both at or above the level at that lead. POD = hits / (hits + misses),
   FAR = false alarms / (hits + false alarms), CSI = hits / (hits + misses + false alarms).
@@ -66,12 +89,14 @@ Assumptions (what is wrong if they are off)
   A smaller share warns earlier and more often; all scores change with it.
 - Few events: both test periods are short (16 and 9 days) and Heavy onsets at one area are a handful. Event
   counts are printed beside every score; scores on under 30 events are marked * and should not be compared.
-- Not done from the review: only the boxes for the runway in use, holds (SAMKO, NYLON, HOSBA: no coordinates),
-  damping of status flips between updates, an on-screen running hit rate, squall-line against airmass split.
+- --runway shows the boxes whose label names that runway; which runway is in use is not known to this script.
+- Not done from the review: holds (SAMKO, NYLON, HOSBA: no coordinates), an on-screen running hit rate,
+  squall-line against airmass split.
 """
 import csv
 import datetime as dt
 import sys
+import time
 
 import numpy as np
 
@@ -147,10 +172,20 @@ def classes(x, cut=None):
     return sum((x >= thr[..., k, :, :]).astype(int) for k in range(3))
 
 
-def status(x, cells=CELLS, cut=None):
-    """x[..., H, W] -> status 0..3 per area, [..., areas]: the highest class that at least MIN_SHARE of the area's cells reach."""
+def cell_counts(x, cells=CELLS, cut=None):
+    """x[..., H, W] -> how many of each area's cells are at or above each class, [..., areas, 3]."""
     cl = classes(x, cut)
-    return np.stack([sum(((cl[..., c] >= k).mean(-1) >= MIN_SHARE).astype(int) for k in (1, 2, 3)) for c in cells], -1)
+    return np.stack([np.stack([(cl[..., c] >= k).sum(-1) for k in (1, 2, 3)], -1) for c in cells], -2)
+
+
+def to_status(cnt, n_cells, share=MIN_SHARE):
+    """Counts [..., areas, 3] -> status 0..3 per area: the highest class that at least `share` of the area's cells reach."""
+    return (cnt / n_cells[:, None] >= share).sum(-1)
+
+
+def status(x, cells=CELLS, cut=None):
+    """x[..., H, W] -> status 0..3 per area, [..., areas]."""
+    return to_status(cell_counts(x, cells, cut), cells.sum((1, 2)))
 
 
 def first(b):
@@ -179,11 +214,11 @@ def cut_of(name):
     return CUT if name == DEFAULT else RAW
 
 
-def forecaster(name):
+def forecaster(name, threads=THREADS):
     import torch
     model = simvp_forecaster(name)
-    torch.set_num_threads(THREADS)  # after the call: simvp_forecaster sets its own count
-    cv2.setNumThreads(THREADS)
+    torch.set_num_threads(threads)  # after the call: simvp_forecaster sets its own count
+    cv2.setNumThreads(threads)
     return model
 
 
@@ -193,32 +228,65 @@ def forecasts(x_in, model):
     return dict(zip(METHODS, (model(x_in)[:LEADS], flow[:LEADS], np.repeat(x_in[-1:], LEADS, 0))))
 
 
-def windows(ds):
-    """(frames, [(first slot, issue time, is a baselines.samples() test sample)]) for every 15-minute issue time."""
-    meta = np.load(ROOT / "proc" / ds / "meta.npz")
+def period(ds):
+    """Verification set -> (folder under proc, first slot, slot the windows must end before or None)."""
+    if ds == "nea2":
+        return "nea2", 0, None  # all of it is test
+    rows = list(csv.DictReader(open(ROOT / "proc" / "nea" / "index.csv")))
+    start = {split: min(int(r["start"]) for r in rows if r["split"] == split) for split in ("val", "test")}
+    return ("nea", start["val"], start["test"]) if ds == "val" else ("nea", start["test"], None)
+
+
+def windows(ds, step=3):
+    """(frames, [(first slot, issue time, is an hourly index.csv sample)]) for issue times every 5 x step minutes."""
+    src, a, b = period(ds)
+    meta = np.load(ROOT / "proc" / src / "meta.npz")
     valid, t0 = meta["valid"], dt.datetime.fromisoformat(str(meta["t0"]))
-    test = {int(r["start"]) for r in csv.DictReader(open(ROOT / "proc" / ds / "index.csv")) if r["split"] == "test"}
-    first_slot = 0 if ds == "nea2" else min(test)  # nea: nothing before the test split; nea2 is all test
-    wins = [(s, t0 + dt.timedelta(minutes=5 * (s + N_IN - 1)), s in test)
-            for s in range(first_slot, len(valid) - W + 1, 3) if valid[s:s + W].all()]
-    return np.load(ROOT / "proc" / ds / "frames.npy", mmap_mode="r"), wins
+    hourly = {int(r["start"]) for r in csv.DictReader(open(ROOT / "proc" / src / "index.csv")) if r["split"] == ("val" if ds == "val" else "test")}
+    wins = [(s, t0 + dt.timedelta(minutes=5 * (s + N_IN - 1)), s in hourly)
+            for s in range(a, (b or len(valid)) - W + 1, step) if valid[s:s + W].all()]
+    return np.load(ROOT / "proc" / src / "frames.npy", mmap_mode="r"), wins
 
 
-def statuses(ds, name):
+def cached(ds, name, budget=0):
+    """Cell counts per area for every 5-minute issue time, kept in outputs/results/atco_cache_<ds>_<model>.npz so that
+    the 15-minute scores, the 5-minute scores and other MIN_SHARE values all come from one model pass.
+    obs[n, 4 (now, +5, +10, +15), areas, 3 classes], fc[n, 3 (model with cuts, model raw, optical flow), 3 leads, areas, 3].
+    With a budget in seconds it computes missing issue times (the 15-minute ones first) until the budget runs out."""
+    path = OUT / "results" / f"atco_cache_{ds}_{name}.npz"
+    frames, wins = windows(ds, 1)
+    starts, A = np.array([w[0] for w in wins]), len(AREAS)
+    z = dict(np.load(path)) if path.exists() else {}
+    if not (z and np.array_equal(z["starts"], starts) and np.array_equal(z["cells"], CELLS) and np.array_equal(z["cut"], cut_of(name))):
+        z = dict(starts=starts, cells=CELLS, cut=cut_of(name), done=np.zeros(len(wins), bool),
+                 obs=np.zeros((len(wins), 4, A, 3), np.uint16), fc=np.zeros((len(wins), 3, LEADS, A, 3), np.uint16))
+    todo = sorted(np.flatnonzero(~z["done"]), key=lambda i: ((starts[i] - period(ds)[1]) % 3 != 0, i))
+    if todo and budget:
+        model, stop = forecaster(name, 1), time.time() + budget  # one thread, so three sets can be cached side by side
+        for i in todo:
+            if time.time() > stop:
+                break
+            x = frames[starts[i]:starts[i] + W].astype(np.float32)
+            f = forecasts(x[:N_IN], model)
+            z["obs"][i] = cell_counts(x[N_IN - 1:])
+            z["fc"][i] = [cell_counts(f["model"], cut=cut_of(name)), cell_counts(f["model"]), cell_counts(f["optical flow"])]
+            z["done"][i] = True
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(path, **z)
+        print(f"{ds}: {int(z['done'].sum())} of {len(wins)} five-minute issue times cached", flush=True)
+    return z, wins
+
+
+def statuses(ds, name, step=3, share=MIN_SHARE):
     """Area statuses at every issue time -> now[n, areas], obs[n, 3, areas], fc[4, n, 3, areas], windows.
     fc rows: the model with its cut factors, the model without, optical flow, persistence."""
-    frames, wins = windows(ds)
-    model = forecaster(name)
-    now, obs, fc = [], [], []
-    for i, (s, _, _) in enumerate(wins):
-        x = frames[s:s + W].astype(np.float32)
-        now.append(status(x[N_IN - 1]))
-        obs.append(status(x[N_IN:]))
-        f = forecasts(x[:N_IN], model)
-        fc.append([status(f["model"], cut=cut_of(name)), *(status(v) for v in f.values())])
-        if i % 300 == 0:
-            print(i, "of", len(wins), "issue times", flush=True)
-    return np.array(now), np.array(obs), np.array(fc).swapaxes(0, 1), wins
+    z, wins = cached(ds, name)
+    use = np.flatnonzero((z["starts"] - period(ds)[1]) % step == 0)
+    if not z["done"][use].all():
+        raise SystemExit(f"{ds}: {int(z['done'][use].sum())} of {len(use)} issue times are cached. Run `python scripts/atco.py cache {ds}` until it is complete.")
+    n_cells = CELLS.sum((1, 2))
+    obs, fc = to_status(z["obs"][use], n_cells, share), to_status(z["fc"][use], n_cells, share)
+    return obs[:, 0], obs[:, 1:], np.concatenate([fc.swapaxes(0, 1), np.repeat(obs[None, :, :1], LEADS, 2)]), [wins[i] for i in use]
 
 
 def ratio(a, b):
@@ -232,6 +300,7 @@ def verify(ds, name=DEFAULT):
     labels, leads, kinds = [a[0] for a in AREAS] + ["ALL AREAS"], ("5", "10", "15", "any"), ("all", "onset")
     scored = [f"{name} + cuts" if name == DEFAULT else f"{name} (= raw)", f"{name} raw", *METHODS[1:]]
     mname = lambda m: scored[m]
+    ms = list(range(len(scored)))[ds == "val":]  # val: the cut factors were chosen on it, so only the raw model is fair there
     pool = lambda t: np.concatenate([t, t.sum(-1, keepdims=True)], -1)  # areas on the last axis; append their sum
     blank = lambda v: "" if v is None else v
 
@@ -239,7 +308,7 @@ def verify(ds, name=DEFAULT):
              "hits", "misses", "false_alarms", "correct_negatives", "POD", "FAR", "CSI"]]
     tab = {}
     for si, sel in enumerate((slice(None), sample)):
-        for m, (li, lv) in ((m, e) for m in range(len(scored)) for e in enumerate(LEVELS)):
+        for m, (li, lv) in ((m, e) for m in ms for e in enumerate(LEVELS)):
             c = pool(np.moveaxis(counts(now[sel], fc[m][sel], obs[sel], lv).sum(1), 1, -1))  # [2, 4 leads, 4, areas + 1]
             for k, L, a in np.ndindex(2, 4, A + 1):
                 h, mi, fa, cn = (int(v) for v in c[k, L, :, a])
@@ -259,7 +328,7 @@ def verify(ds, name=DEFAULT):
 
     g = lambda s: np.clip(s - 1, 0, 2)
     t_clear, at = first(obs < LEVELS[0]), now >= LEVELS[0]
-    for m in range(len(scored)):
+    for m in ms:
         for L in range(LEADS):
             conf = pool(np.array([[((g(fc[m][:, L]) == i) & (g(obs[:, L]) == j)).sum(0) for j in range(3)] for i in range(3)]))
             for a in range(A + 1):
@@ -287,13 +356,15 @@ def verify(ds, name=DEFAULT):
 
     star = lambda k: f"{k}{'*' if k < 30 else ''}"
     fmt = lambda v: " -- " if v is None else f"{v:.2f}"
-    print(f"\n{ds}: {n[0]} issue times every 15 min, {wins[0][1]} to {wins[-1][1]} ({n[1]} of them are hourly test samples). Model {name}.\n"
+    print(f"\n{ds}: {n[0]} issue times every 15 min, {wins[0][1]} to {wins[-1][1]} ({n[1]} of them are hourly index samples). Model {name}.\n"
           "Moderate / Heavy = NEA radar colour classes (dBZ and mm/h boundaries not confirmed). * = under 30 events: too few to compare methods.\n"
           f"'+ cuts' = with the validation-chosen cut factors {CUT[:, 1:].T.tolist()} (Moderate, Heavy by lead); 'raw' = without.\n"
-          f"Every area and the samples-only set: outputs/results/atco_{ds}.csv and atco_{ds}_extra.csv")
-    h, mi, fa, cn = tab[0, 0, 0, 1, 3, 0]
+          f"Every area and the samples-only set: outputs/results/atco_{ds}.csv and atco_{ds}_extra.csv"
+          + ("\nval: the cut factors were chosen on this period, so the model is scored here WITHOUT them only. The model itself kept its last epoch "
+             "and was not selected on validation." if ds == "val" else ""))
+    h, mi, fa, cn = tab[0, 0, 0, 1, 3, ms[0]]
     print(f"\nHEADLINE EVENT, Heavy in the 6 km airport circle within 15 min: {star(h + mi)} events in {n[0]} issue times.")
-    for m in range(len(scored)):
+    for m in ms:
         h, mi, fa, cn = tab[0, 0, 0, 1, 3, m]
         ho, mo, fo, _ = tab[0, 1, 0, 1, 3, m]
         print(f"  {mname(m):<22} POD {fmt(ratio(h, h + mi))}  FAR {fmt(ratio(fa, h + fa))}  (hits {h}, misses {mi}, false alarms {fa}); in alert {100 * (h + fa) / n[0]:.1f}% of issue times; "
@@ -301,28 +372,167 @@ def verify(ds, name=DEFAULT):
     print("\nPOD / FAR / CSI (hits, misses, false alarms); events = hits + misses")
     for k, a in ((0, 0), (1, 0), (0, A), (1, A)):
         what = "every issue time" if k == 0 else "ONSETS only (area below the level at issue time)"
-        print(f"\n{labels[a]}, {what}\n{'level':9}{'lead':>5}{'events':>8}  " + "".join(f"{mname(m):<31}" for m in range(len(scored))))
+        print(f"\n{labels[a]}, {what}\n{'level':9}{'lead':>5}{'events':>8}  " + "".join(f"{mname(m):<31}" for m in ms))
         for li, L in np.ndindex(len(LEVELS), 4):
-            cells = [f"{fmt(ratio(h, h + mi))}/{fmt(ratio(fa, h + fa))}/{fmt(ratio(h, h + mi + fa))} ({h},{mi},{fa})" for h, mi, fa, _ in (tab[0, k, a, li, L, m] for m in range(len(scored)))]
-            print(f"{NAMES[LEVELS[li]]:9}{leads[L]:>5}{star(sum(tab[0, k, a, li, L, 0][:2])):>8}  " + "".join(f"{c:<31}" for c in cells))
+            cells = [f"{fmt(ratio(h, h + mi))}/{fmt(ratio(fa, h + fa))}/{fmt(ratio(h, h + mi + fa))} ({h},{mi},{fa})" for h, mi, fa, _ in (tab[0, k, a, li, L, m] for m in ms)]
+            print(f"{NAMES[LEVELS[li]]:9}{leads[L]:>5}{star(sum(tab[0, k, a, li, L, ms[0]][:2])):>8}  " + "".join(f"{c:<31}" for c in cells))
     for a in (0, A):
         print(f"\n{labels[a]}: forecast status against observed status in three groups ({' / '.join(GROUPS)})")
-        for L, m in np.ndindex(LEADS, len(scored)):
+        for L, m in ((L, m) for L in range(LEADS) for m in ms):
             e = ex["status3x3", a, 5 * (L + 1), m]
             print(f"  +{5 * (L + 1):<2} {mname(m):<22} exactly right {fmt(e['exact_share'])}, two groups out {e['two_out_share']:.4f} (n {e['n']}); "
                   f"where forecast or observed is Moderate or Heavy: exactly right {fmt(e['exact_share_of_those'])} (n {star(e['n_moderate_or_heavy'])})")
-        e = ex["status3x3", a, 15, 0]
-        print(f"  {scored[0]} at +15, rows = forecast, columns = observed:", [[e[f"fc {i} | obs {j}"] for j in GROUPS] for i in GROUPS])
+        e = ex["status3x3", a, 15, ms[0]]
+        print(f"  {scored[ms[0]]} at +15, rows = forecast, columns = observed:", [[e[f"fc {i} | obs {j}"] for j in GROUPS] for i in GROUPS])
         print(f"{labels[a]}: lead time gained on onsets, minutes (persistence = watching current radar = 0 by definition)")
-        for lv, m in np.ndindex(len(LEVELS), 3):
+        for lv, m in ((lv, m) for lv in range(len(LEVELS)) for m in ms[:-1]):
             e = ex["lead_gain", a, NAMES[LEVELS[lv]], m]
             print(f"  {NAMES[LEVELS[lv]]:<9}{mname(m):<22} warned {e['warned']} of {star(e['onsets'])} onsets; mean gain {fmt(e['mean_gain_min_all_onsets'])} min over all onsets, "
                   f"{fmt(e['mean_gain_min_when_warned'])} min when warned")
         print(f"{labels[a]}: time to clear, areas at Moderate or Heavy at issue time (persistence never forecasts clearing)")
-        for m in range(3):
+        for m in ms[:-1]:
             e = ex["clear_time", a, "", m]
             print(f"  {mname(m):<22} {star(e['cases'])} cases: both clear within 15 min {star(e['both_clear'])} (mean error {fmt(e['mean_error_min'])} min, mean absolute {fmt(e['mean_abs_error_min'])} min); "
                   f"forecast clear but stayed {e['forecast_clear_only']}; cleared but not forecast {e['observed_clear_only']}; neither {e['neither']}")
+
+
+POOLS = {"Airport circle": [0], "5 primary areas": [a for a, r in enumerate(AREAS) if r[3] == "primary"], "All 13 areas": list(range(len(AREAS)))}
+SETS = ("val", "nea", "nea2")
+SHARES = (0.05, 0.10, 0.20)  # status rules tried by `combined`; MIN_SHARE stays the product's rule
+
+
+def wilson(k, n):
+    """95% Wilson interval for k of n -> (low, high); (None, None) when n is 0."""
+    if not n:
+        return None, None
+    z = 1.96
+    c, h = (k + z * z / 2) / (n + z * z), z * np.sqrt(k * (n - k) / n + z * z / 4) / (n + z * z)
+    return round(float(c - h), 3), round(float(c + h), 3)
+
+
+def combined(name=DEFAULT):
+    """Onsets within 15 minutes, raw model against optical flow, over val + nea + nea2, for each status rule in SHARES."""
+    tot, both = {}, "+".join(SETS)
+    for share in SHARES:
+        for ds in SETS:
+            now, obs, fc, _ = statuses(ds, name, 3, share)
+            for lv in LEVELS:
+                for m, label in ((1, f"{name} raw"), (2, "optical flow")):
+                    c = counts(now, fc[m], obs, lv)[1, :, :, 3, :3].sum(0)  # [areas, (hit, miss, false alarm)]
+                    for g, idx in POOLS.items():
+                        for which in (ds, both):
+                            key = (share, which, g, NAMES[lv], label)
+                            tot[key] = tot.get(key, 0) + c[idx].sum(0)
+    rows = [["min_share", "set", "areas", "level", "method", "onsets", "hits", "misses", "false_alarms", "POD", "POD_low95", "POD_high95", "FAR", "CSI"]]
+    for key, (h, mi, fa) in tot.items():
+        h, mi, fa = int(h), int(mi), int(fa)
+        rows.append([*key, h + mi, h, mi, fa, ratio(h, h + mi), *wilson(h, h + mi), ratio(fa, h + fa), ratio(h, h + mi + fa)])
+    for file, keep in (("atco_sensitivity.csv", rows[1:]), ("atco_combined.csv", [r for r in rows[1:] if r[0] == MIN_SHARE])):
+        with open(OUT / "results" / file, "w", newline="") as f:
+            csv.writer(f).writerows([rows[0], *[["" if v is None else v for v in r] for r in keep]])
+
+    fmt = lambda v: " -- " if v is None else f"{v:.2f}"
+    cell = lambda r: f"POD {fmt(r[9])} [{fmt(r[10])}, {fmt(r[11])}]  FAR {fmt(r[12])}  CSI {fmt(r[13])}  ({r[6]},{r[7]},{r[8]})"
+    get = lambda share, which, g, lv: [r for r in rows[1:] if r[:4] == [share, which, g, lv]]
+    print(f"Onsets within 15 minutes (area below the level at issue time), issue times every 15 min. {name} WITHOUT cut factors against optical flow.\n"
+          "POD with its Wilson 95% interval, FAR, CSI, (hits, misses, false alarms). Pooled areas overlap and share storms, so their intervals are too narrow.")
+    for which in (both, *SETS):
+        print(f"\n{which}, status rule {MIN_SHARE:.0%}")
+        for g, lv in ((g, NAMES[lv]) for g in POOLS for lv in LEVELS):
+            mo, fl = get(MIN_SHARE, which, g, lv)
+            print(f"  {g:<16}{lv:<9}{mo[5]:>4} onsets  model {cell(mo):<58} flow {cell(fl)}")
+    print(f"\nSensitivity to the status rule, {both}")
+    order = {"POD": [0, 0], "CSI": [0, 0]}
+    for share, g, lv in ((sh, g, NAMES[lv]) for sh in SHARES for g in POOLS for lv in LEVELS):
+        mo, fl = get(share, both, g, lv)
+        print(f"  {share:>4.0%}  {g:<16}{lv:<9}{mo[5]:>4} onsets  model {cell(mo):<58} flow {cell(fl)}")
+        for k, col in (("POD", 9), ("CSI", 13)):
+            if mo[5]:
+                order[k][0] += mo[col] > fl[col]
+                order[k][1] += 1
+    print("Model ahead of optical flow in " + " and ".join(f"{a} of {b} rows on {k}" for k, (a, b) in order.items()) + " (rows with at least one onset).")
+
+
+def damped(f):
+    """Forecast statuses f[methods, slots, leads, areas] -> the same with a drop shown only when two issue times in a row agree."""
+    out = f.copy()
+    out[:, 1:] = np.maximum(f[:, 1:], f[:, :-1])
+    return out
+
+
+def timeline(ds, name):
+    """5-minute issue times on the slot axis -> observed status so[slot, areas] (-1 = unknown), issue time exists ex[slot],
+    forecast statuses f[4 methods, slot, leads, areas] (0 where there is no issue time)."""
+    now, obs, fc, wins = statuses(ds, name, 1)
+    t = np.array([w[0] for w in wins])
+    t = t - t.min() + 1
+    so, ex, f = np.full((t.max() + 4, len(AREAS)), -1), np.zeros(t.max() + 4, bool), np.zeros((4, t.max() + 4, LEADS, len(AREAS)), int)
+    so[t], ex[t], f[:, t] = now, True, fc
+    for k in range(LEADS):
+        so[t + k + 1] = obs[:, k]
+    return so, ex, f
+
+
+def first_warnings(so, ex, f, lv):
+    """One method's forecasts f[slot, leads, areas] -> lead[slots - 3, areas] (minutes from the first warning in the 15 minutes
+    before to the onset, 0 if none), onset[slots - 3, areas], and per area: false warning issue times, warning issue times, false-alarm episodes.
+    A warning = the area is below the level at issue time and the forecast reaches it at +5, +10 or +15."""
+    below = (so >= 0) & (so < lv)
+    warn = ex[:, None] & below & (f >= lv).any(1)
+    T = np.arange(3, len(so))
+    onset = (so[T] >= lv) & below[T - 1] & (ex[T - 1] & ex[T - 2] & ex[T - 3])[:, None]  # needs all three earlier issue times
+    lead = np.select([warn[T - 3], warn[T - 2], warn[T - 1]], [15, 10, 5], 0)
+    later = np.max([so[k:len(so) - 3 + k] for k in (1, 2, 3)], 0) >= lv
+    false = warn[:-3] & ~later
+    return lead, onset, false.sum(0), warn[:-3].sum(0), (false[1:] & ~false[:-1]).sum(0) + false[0]  # a run of false warnings is one episode
+
+
+def step5(name=DEFAULT):
+    """A board that refreshes every 5 minutes: warning lead per observed onset, false-alarm episodes, status flips, with and without damping."""
+    acc, flips = {}, {}
+    for ds in SETS:
+        so, ex, f = timeline(ds, name)
+        days = ex.sum() * 5 / 1440
+        for damp, ff in ((False, f), (True, damped(f))):
+            for m, label in ((1, f"{name} raw"), (0, f"{name} + cuts"), (2, "optical flow")):
+                if ds == "val" and m == 0:
+                    continue  # the cut factors were chosen on val
+                for which in {ds, "nea+nea2" if ds != "val" else "val", "val+nea+nea2" if m else ds}:
+                    pair = ex[1:] & ex[:-1]
+                    change = (ff[m][1:] != ff[m][:-1]) & pair[:, None, None]
+                    back = change[1:] & change[:-1] & (ff[m][2:] == ff[m][:-2])  # changed and changed straight back
+                    for g, idx in POOLS.items():
+                        v = flips.setdefault((which, label, damp, g), np.zeros(3))
+                        v += [change[:, :, idx].sum(), back[:, :, idx].sum(), days]
+                        for lv in LEVELS:
+                            lead, onset, n_false, n_warn, episodes = first_warnings(so, ex, ff[m], lv)
+                            e = acc.setdefault((which, label, damp, g, NAMES[lv]), dict(leads=[], false=0, warn=0, episodes=0, days=0.0))
+                            e["leads"] += lead[:, idx][onset[:, idx]].tolist()
+                            e["false"], e["warn"], e["episodes"], e["days"] = e["false"] + int(n_false[idx].sum()), e["warn"] + int(n_warn[idx].sum()), e["episodes"] + int(episodes[idx].sum()), e["days"] + days
+    rows = [["set", "method", "damped", "areas", "level", "days", "onsets", "warned", "share_warned", "share_low95", "share_high95", "median_lead_min", "mean_lead_min",
+             "mean_lead_min_when_warned", "false_alarm_episodes", "episodes_per_day", "warning_issue_times", "false_share_of_warning_issue_times",
+             "status_changes_per_day", "changed_and_back_per_day"]]
+    for (which, label, damp, g, lv), e in acc.items():
+        L = np.array(e["leads"])
+        ch, back, d = flips[which, label, damp, g]
+        rows.append([which, label, int(damp), g, lv, round(e["days"], 2), len(L), int((L > 0).sum()), ratio((L > 0).sum(), len(L)), *wilson(int((L > 0).sum()), len(L)),
+                     float(np.median(L)) if len(L) else None, ratio(L.sum(), len(L)), ratio(L.sum(), (L > 0).sum()), e["episodes"], ratio(e["episodes"], e["days"]),
+                     e["warn"], ratio(e["false"], e["warn"]), ratio(ch, d), ratio(back, d)])
+    with open(OUT / "results" / "atco_step5.csv", "w", newline="") as f:
+        csv.writer(f).writerows([rows[0], *[["" if v is None else v for v in r] for r in rows[1:]]])
+
+    fmt = lambda v: " -- " if v is None else f"{v:.2f}"
+    print("Issue times every 5 minutes. For each observed onset (area goes from below to at or above the level, with the three earlier issue times present):\n"
+          "the first warning in the 15 minutes before it gives the lead (0 if never warned). A false-alarm episode is a run of consecutive warning issue times\n"
+          "none of which is followed by the level within 15 minutes. Status changes = forecast cells (+5, +10, +15) that differ from the previous issue time;\n"
+          "'and back' = changed and changed straight back. Full table: outputs/results/atco_step5.csv")
+    for which in ("val+nea+nea2", "nea+nea2", *SETS):
+        for damp in (0, 1):
+            print(f"\n{which}{', DAMPED (a status drops only when two issue times in a row agree)' if damp else ''}")
+            print(f"  {'areas':<16}{'level':<9}{'method':<22}{'onsets':>7}{'warned':>7}  {'share [95%]':<19}{'median':>7}{'mean':>6} min  {'false ep./day':>13}{'false share':>12}{'changes/day':>12}{'and back':>9}")
+            for r in rows[1:]:
+                if r[0] == which and r[2] == damp:
+                    print(f"  {r[3]:<16}{r[4]:<9}{r[1]:<22}{r[6]:>7}{r[7]:>7}  {fmt(r[8])} [{fmt(r[9])}, {fmt(r[10])}]  {fmt(r[11]):>7}{fmt(r[12]):>6}      {fmt(r[15]):>13}{fmt(r[17]):>12}{fmt(r[18]):>12}{fmt(r[19]):>9}")
 
 
 def lines(now, fc, areas=range(len(AREAS))):
@@ -340,7 +550,7 @@ def lines(now, fc, areas=range(len(AREAS))):
     return out
 
 
-def draw(path, title, sub, now_frame, fc, cut, obs=None, alert=False):
+def draw(path, title, sub, now_frame, fc, cut, obs=None, alert=False, st_fc=None, show=None, agree=None, note=""):
     """The display: the status board first, then maps of the last observed frame and the three forecast frames; with obs[3], the outcome too."""
     import matplotlib
     matplotlib.use("Agg")
@@ -353,7 +563,7 @@ def draw(path, title, sub, now_frame, fc, cut, obs=None, alert=False):
     n_maps = 1 if obs is None else 2
     height = 2.2 + 8.2 + 4.6 * n_maps
     fig = plt.figure(figsize=(22, height), facecolor="white")
-    gs = fig.add_gridspec(n_maps + 2, 8, height_ratios=[1.3, 8.2, *[4.6] * n_maps], left=0.02, right=0.985, top=0.988, bottom=1.25 / height, hspace=0.14, wspace=0.5)
+    gs = fig.add_gridspec(n_maps + 2, 8, height_ratios=[1.3, 8.2, *[4.6] * n_maps], left=0.02, right=0.985, top=0.988, bottom=(1.25 + 0.22 * len(note.splitlines())) / height, hspace=0.14, wspace=0.5)
 
     head = fig.add_subplot(gs[0, :])
     head.axis("off")
@@ -362,7 +572,9 @@ def draw(path, title, sub, now_frame, fc, cut, obs=None, alert=False):
     head.text(0.012, 0.72, title, fontsize=23, weight="bold", color=fg, va="center")
     head.text(0.012, 0.29, sub, fontsize=12.5, color=fg, va="center")
 
-    def board(ax, name, now, seq, band, colour):
+    show = list(range(len(AREAS))) if show is None else show
+
+    def board(ax, name, now, seq, band, colour, agree=None):
         gap = lambda a: 0.9 * (AREAS[a][3] != "primary")  # room for the heading of the secondary set
         ax.set_xlim(0, 100); ax.set_ylim(len(AREAS) + 3.7, 0); ax.axis("off")
         ax.text(0, 0.35, name, fontsize=19, weight="bold", va="center")
@@ -373,21 +585,24 @@ def draw(path, title, sub, now_frame, fc, cut, obs=None, alert=False):
         for x, c in zip(xs, ["Now", "+5 min", "+10 min", "+15 min", "Moderate\nin", "Heavy\nin", "Clear\nin"]):
             ax.text(x + 4.3, 1.95, c, fontsize=12.5, weight="bold", ha="center", va="center")
         ax.text(xs[5] + 4.3, 1.15, "time to impact / clear", fontsize=10.5, ha="center", va="center", color="#444444")
-        for a, (label, _, _, group) in enumerate(AREAS):
-            y = a + 2.5 + gap(a)
-            if group != "primary" and AREAS[a - 1][3] == "primary":
+        for r, a in enumerate(show):
+            label, group, y = AREAS[a][0], AREAS[a][3], r + 2.5 + gap(a)
+            if group != "primary" and AREAS[show[r - 1]][3] == "primary":
                 ax.text(0, y - 0.4, "Surroundings (secondary)", fontsize=11.5, style="italic", color="#444444", va="center")
             ax.text(0, y + 0.45, label, fontsize=13, weight="bold" if a == 0 else "normal", va="center")
-            for x, s in zip(xs, [now[a], *seq[:, a]]):
+            for j, (x, s) in enumerate(zip(xs, [now[a], *seq[:, a]])):
                 ax.add_patch(FancyBboxPatch((x + 0.3, y + 0.06), 8.1, 0.8, boxstyle="round,pad=0,rounding_size=0.15", fc=STYLE[s][0], ec="#777777", lw=0.6))
-                ax.text(x + 4.3, y + 0.46, NAMES[s], fontsize=11, weight="bold", color=STYLE[s][1], ha="center", va="center")
+                both = agree is not None and j > 0
+                ax.text(x + 4.3, y + (0.33 if both else 0.46), NAMES[s], fontsize=11, weight="bold", color=STYLE[s][1], ha="center", va="center")
+                if both:  # model agreement, not a probability
+                    ax.text(x + 4.3, y + 0.68, f"{agree[0][j - 1, a]}/{agree[1]} agree", fontsize=8.5, color=STYLE[s][1], ha="center", va="center")
             times = [impact(now[a], seq[:, a], lv) for lv in LEVELS] + [clear(now[a], seq[:, a])]
             for x, t in zip(xs[4:], times):
                 ax.text(x + 4.3, y + 0.46, "–" if t is None else f"{t} min" if t != "now" else t, fontsize=13,
                         weight="bold" if t not in (None, "now") else "normal", ha="center", va="center")
 
     st_now = status(now_frame)
-    board(fig.add_subplot(gs[1, :4]), "Status board", st_now, status(fc, cut=cut), "FORECAST", FC_COLOUR)
+    board(fig.add_subplot(gs[1, :4]), "Status board", st_now, status(fc, cut=cut) if st_fc is None else st_fc, "FORECAST", FC_COLOUR, agree)
     if obs is not None:
         board(fig.add_subplot(gs[1, 4:]), "What actually happened", st_now, status(obs), "OBSERVED LATER", "#333333")
     else:
@@ -405,7 +620,7 @@ def draw(path, title, sub, now_frame, fc, cut, obs=None, alert=False):
 
     def chart(ax, frame, name, forecast):
         ax.imshow(frame, cmap=cmap, vmin=-0.5, vmax=3.5, extent=extent, origin="upper", interpolation="nearest")
-        for (_, kind, p, _), cells in zip(AREAS, CELLS):  # outlines follow the cells that are actually counted
+        for (_, kind, p, _), cells in ((AREAS[a], CELLS[a]) for a in show):  # outlines follow the cells that are actually counted
             ax.contour(EAST, NORTH, cells.astype(float), levels=[0.5], colors="black", linewidths=0.6 if kind == "sector" else 1.8)
             if kind == "sector":
                 ax.text(EAST[cells].mean(), NORTH[cells].mean(), p[0], fontsize=11, ha="center", va="center", alpha=0.6)
@@ -424,9 +639,9 @@ def draw(path, title, sub, now_frame, fc, cut, obs=None, alert=False):
     for j, (frame, name, is_fc) in enumerate(panels):
         chart(fig.add_subplot(gs[2, 2 * j:2 * j + 2]), frame, name, is_fc)
     if obs is not None:
-        note = fig.add_subplot(gs[3, :2])
-        note.axis("off")
-        note.text(0.5, 0.5, "What actually happened:\nobserved radar at the\nsame three times  →", fontsize=18, weight="bold", ha="center", va="center")
+        side = fig.add_subplot(gs[3, :2])
+        side.axis("off")
+        side.text(0.5, 0.5, "What actually happened:\nobserved radar at the\nsame three times  →", fontsize=18, weight="bold", ha="center", va="center")
         for i, f in enumerate(classes(obs)):
             chart(fig.add_subplot(gs[3, 2 * i + 2:2 * i + 4]), f, f"RADAR +{5 * (i + 1)} min (observed later)", False)
 
@@ -435,21 +650,42 @@ def draw(path, title, sub, now_frame, fc, cut, obs=None, alert=False):
              f"Maps: km east and north of the airport reference point; thick bar = runway direction ({RUNWAY_DEG:03d} deg true). Map position from the API boundary box, not checked against a landmark. "
              "6 km circle = Changi's lightning radius, used here for rain;\nboxes and the 10% rule are placeholders to be agreed with controllers. No lightning, echo tops or wind shear. "
              "Tested skill: outputs/results/atco_*.csv."
-             + ("" if (cut == 1).all() else " Forecast classes use validation-chosen cut factors (see atco.py)."), fontsize=11, color="#333333", va="bottom")
+             + ("" if (cut == 1).all() else " Forecast classes use validation-chosen cut factors (see atco.py).") + ("\n" + note if note else ""), fontsize=11, color="#333333", va="bottom")
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=80)
     plt.close(fig)
     print("wrote", path)
 
 
-def view(ds, i, name=DEFAULT, model=None, tag=None, why="Not picked for any outcome"):
+def options(x_in, x_prev, name, model, st_fc, runway=None, members="", damp=False):
+    """Display options -> keyword arguments for draw(): the forecast statuses to show, the rows, model agreement and a note."""
+    notes = []
+    if damp and x_prev is not None:
+        st_fc = np.maximum(st_fc, status(model(x_prev)[:LEADS], cut=cut_of(name)))
+        notes.append("Damped: a forecast status drops only when two issue times in a row agree (the maps are not damped).")
+    agree = None
+    if members:
+        names = members.split(",")
+        agree = (sum((status(forecaster(m)(x_in)[:LEADS], cut=cut_of(m)) >= st_fc).astype(int) for m in names), len(names))
+        notes.append(f"'n/{len(names)} agree' = how many of {', '.join(names)} reach the status shown: model agreement, not a probability.")
+    if runway:
+        notes.append(f"Runway {runway} in use: only its approach and departure boxes are shown.")
+    show = [a for a, (label, kind, _, _) in enumerate(AREAS)
+            if kind != "box" or not runway or any(f"{runway} {w}" in label for w in ("final", "dep", "short final"))]
+    return dict(st_fc=st_fc, show=show, agree=agree, note="\n".join(notes))
+
+
+def view(ds, i, name=DEFAULT, model=None, tag=None, why="Not picked for any outcome", **opts):
     frames, wins = windows(ds)
     s, t, _ = wins[i]
     x = frames[s:s + W].astype(np.float32)
-    fc = (model or forecaster(name))(x[:N_IN])[:LEADS]
-    head = lines(status(x[N_IN - 1]), status(fc, cut=cut_of(name)), [0])[0]
+    model = model or forecaster(name)
+    fc = model(x[:N_IN])[:LEADS]
+    prev = frames[s - 1:s - 1 + N_IN].astype(np.float32) if s - 1 in {w[0] for w in windows(ds, 1)[1]} else None
+    o = options(x[:N_IN], prev, name, model, status(fc, cut=cut_of(name)), **opts)
+    head = lines(status(x[N_IN - 1]), o["st_fc"], [0])[0]
     draw(OUT / f"fig_atco_{tag or f'{ds}_{i}'}.png", head, f"Issued {t:%H:%M, %d %b %Y} SGT from archived test data ({ds}, issue {i}), model {name}.\n{why}.",
-         x[N_IN - 1], fc, cut_of(name), x[N_IN:])
+         x[N_IN - 1], fc, cut_of(name), x[N_IN:], **o)
     return head
 
 
@@ -468,7 +704,7 @@ def examples():
         print(f"{kind}: issue {i}, {wins[i][1]}, area '{AREAS[a][0]}' |", view("nea2", int(i), DEFAULT, model, f"example_{kind.replace(' ', '_')}", why))
 
 
-def live(name=DEFAULT):
+def live(name=DEFAULT, **opts):
     from prep_nea import F, SCALE, SRC, legend, levels  # the archive location and the exact conversion
 
     days = sorted((SRC / "70km" / "png").glob("*/*/*"))[-2:]
@@ -482,13 +718,15 @@ def live(name=DEFAULT):
     stale = age > 15
     lut, keep = legend(), ~np.load(ROOT / "proc" / "nea" / "meta.npz")["clutter"]
     cnt, unknown, x = np.maximum(keep.reshape(96, F, 96, F).sum(axis=(1, 3)), 1), 0, []
-    for k in range(N_IN - 1, -1, -1):
+    for k in range(N_IN - (last - N_IN * step not in files), -1, -1):  # one frame more, when it exists, for the damping option
         lv, u = levels(files[last - k * step], lut)
         unknown += u
         x.append(np.rint((lv * keep).reshape(96, F, 96, F).sum(axis=(1, 3)) / cnt * SCALE))
     x = np.stack(x).astype(np.float32)
-    fc = forecaster(name)(x)[:LEADS]
-    st_now, st_fc = status(x[-1]), status(fc, cut=cut_of(name))
+    x, prev, model = x[-N_IN:], x[:N_IN] if len(x) > N_IN else None, forecaster(name)
+    fc = model(x)[:LEADS]
+    o = options(x, prev, name, model, status(fc, cut=cut_of(name)), **opts)
+    st_now, st_fc = status(x[-1]), o["st_fc"]
 
     flag = "STALE, NOT A CURRENT FORECAST" if stale else "NOWCAST"
     text = [f"{flag}. Latest radar frame used: {last:%H:%M on %d %b %Y} SGT, {age:.0f} min old when this was written ({now:%H:%M} SGT).",
@@ -500,7 +738,7 @@ def live(name=DEFAULT):
         text.append(f"WARNING: {unknown} pixels had colours outside the NEA legend and were read as no echo.")
     if stale:
         text.append(f"The lines below describe {last:%H:%M on %d %b}, not the present. Do not use them as a current forecast.")
-    text += lines(st_now, st_fc)
+    text += lines(st_now, st_fc, o["show"]) + ([o["note"]] if o["note"] else [])
     text.append(f"Status = highest class on at least {MIN_SHARE:.0%} of an area's cells. Moderate / Heavy = NEA radar colour classes "
                 "(dBZ and mm/h boundaries not confirmed). Rain only: no lightning. Tested skill: outputs/results/atco_*.csv.")
     (OUT / "live").mkdir(parents=True, exist_ok=True)
@@ -508,7 +746,7 @@ def live(name=DEFAULT):
     print("\n".join(text))
     draw(OUT / "live" / "nowcast.png", ("STALE, NOT CURRENT: " if stale else "") + lines(st_now, st_fc, [0])[0],
          f"Radar frame {last:%H:%M, %d %b %Y} SGT, {age:.0f} min old at {now:%H:%M}. Model {name}." + (" Frames are missing after it." if newest != last else ""),
-         x[-1], fc, cut_of(name), alert=stale)
+         x[-1], fc, cut_of(name), alert=stale, **o)
 
 
 if __name__ == "__main__":
@@ -529,8 +767,19 @@ if __name__ == "__main__":
     assert c[0, 0].argmax(-1).tolist() == [3, 2, 1, 0] and c[0, 1].argmax(-1).tolist() == [0, 0, 2, 0]  # area 0: no, false alarm, miss, hit within 15
     assert c[1, 0].tolist() == c[0, 0].tolist() and not c[1, 1].any()
     assert CELLS[0].sum() >= 40 and CELLS[0][np.unravel_index(np.hypot(EAST, NORTH).argmin(), EAST.shape)] and (CELLS.sum((1, 2)) >= 30).all()
-    cmd, *args = sys.argv[1:]
+    # damping: with forecasts Heavy, Rain, Rain at three issue times the board shows Heavy, Heavy, Rain
+    assert damped(np.array([3, 1, 1, 2, 0])[None, :, None, None])[0, :, 0, 0].tolist() == [3, 3, 1, 2, 2]
+    # 5-minute scoring on a hand-made timeline, one area: Moderate from slot 6; warned from slot 4 (lead 10); one false episode at slots 9-10
+    so = np.array([0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0])[:, None]
+    ff = np.zeros((15, 3, 1), int)
+    ff[[4, 5, 9, 10], 0] = 2
+    lead, onset, n_false, n_warn, episodes = first_warnings(so, np.arange(15) < 12, ff, 2)
+    assert lead[onset].tolist() == [10] and (int(n_false[0]), int(n_warn[0]), int(episodes[0])) == (2, 4, 1)
+    assert wilson(0, 0) == (None, None) and wilson(5, 10) == (0.237, 0.763)
+    opts = dict(a[2:].split("=", 1) if "=" in a else (a[2:], True) for a in sys.argv[1:] if a.startswith("--"))
+    cmd, *args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if cmd == "view":
-        print(view(args[0], int(args[1]), *args[2:3]))
+        print(view(args[0], int(args[1]), *args[2:3], **opts))
     else:
-        {"verify": verify, "examples": examples, "live": live}[cmd](*args)
+        {"verify": verify, "examples": examples, "live": live, "combined": combined, "step5": step5,
+         "cache": lambda ds, name=DEFAULT: cached(ds, name, 480)}[cmd](*args, **opts)

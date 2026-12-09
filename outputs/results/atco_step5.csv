@@ -1,0 +1,157 @@
+set,method,damped,areas,level,days,onsets,warned,share_warned,share_low95,share_high95,median_lead_min,mean_lead_min,mean_lead_min_when_warned,false_alarm_episodes,episodes_per_day,warning_issue_times,false_share_of_warning_issue_times,status_changes_per_day,changed_and_back_per_day
+val,nea_facl_short raw,0,Airport circle,Moderate,14.55,8,6,0.75,0.409,0.929,10.0,8.125,10.833,2,0.137,15,0.133,28.25,5.842
+val,nea_facl_short raw,0,Airport circle,Heavy,14.55,0,0,,,,,,,2,0.137,2,1.0,28.25,5.842
+val,nea_facl_short raw,0,5 primary areas,Moderate,14.55,49,38,0.776,0.641,0.87,10.0,7.857,10.132,20,1.375,99,0.263,196.582,51.826
+val,nea_facl_short raw,0,5 primary areas,Heavy,14.55,10,6,0.6,0.313,0.832,5.0,4.5,7.5,5,0.344,15,0.4,196.582,51.826
+val,nea_facl_short raw,0,All 13 areas,Moderate,14.55,119,85,0.714,0.627,0.788,5.0,6.807,9.529,46,3.162,222,0.324,479.771,126.06
+val,nea_facl_short raw,0,All 13 areas,Heavy,14.55,22,12,0.545,0.347,0.731,5.0,3.636,6.667,16,1.1,35,0.543,479.771,126.06
+val+nea+nea2,nea_facl_short raw,0,Airport circle,Moderate,36.23,19,13,0.684,0.46,0.846,5.0,6.579,9.615,6,0.166,30,0.2,25.286,5.162
+val+nea+nea2,nea_facl_short raw,0,Airport circle,Heavy,36.23,2,1,0.5,0.095,0.905,5.0,5.0,10.0,2,0.055,4,0.5,25.286,5.162
+val+nea+nea2,nea_facl_short raw,0,5 primary areas,Moderate,36.23,105,74,0.705,0.612,0.784,5.0,7.0,9.932,45,1.242,203,0.296,172.391,47.811
+val+nea+nea2,nea_facl_short raw,0,5 primary areas,Heavy,36.23,19,11,0.579,0.363,0.769,5.0,3.947,6.818,6,0.166,23,0.348,172.391,47.811
+val+nea+nea2,nea_facl_short raw,0,All 13 areas,Moderate,36.23,243,172,0.708,0.648,0.761,5.0,6.749,9.535,109,3.009,481,0.358,417.825,112.02
+val+nea+nea2,nea_facl_short raw,0,All 13 areas,Heavy,36.23,42,25,0.595,0.445,0.73,5.0,4.405,7.4,21,0.58,64,0.406,417.825,112.02
+val,optical flow,0,Airport circle,Moderate,14.55,8,5,0.625,0.306,0.863,5.0,5.0,8.0,3,0.206,11,0.273,25.707,4.262
+val,optical flow,0,Airport circle,Heavy,14.55,0,0,,,,,,,1,0.069,3,1.0,25.707,4.262
+val,optical flow,0,5 primary areas,Moderate,14.55,49,27,0.551,0.413,0.681,5.0,5.0,9.074,12,0.825,70,0.314,173.144,35.467
+val,optical flow,0,5 primary areas,Heavy,14.55,10,5,0.5,0.237,0.763,2.5,5.0,10.0,8,0.55,22,0.545,173.144,35.467
+val,optical flow,0,All 13 areas,Moderate,14.55,119,55,0.462,0.375,0.552,0.0,4.16,9.0,31,2.131,160,0.388,393.096,76.983
+val,optical flow,0,All 13 areas,Heavy,14.55,22,5,0.227,0.101,0.434,0.0,2.273,10.0,11,0.756,26,0.615,393.096,76.983
+val+nea+nea2,optical flow,0,Airport circle,Moderate,36.23,19,11,0.579,0.363,0.769,5.0,3.947,6.818,3,0.083,17,0.176,20.897,2.595
+val+nea+nea2,optical flow,0,Airport circle,Heavy,36.23,2,0,0.0,0.0,0.658,0.0,0.0,,1,0.028,3,1.0,20.897,2.595
+val+nea+nea2,optical flow,0,5 primary areas,Moderate,36.23,105,53,0.505,0.411,0.599,5.0,4.286,8.491,21,0.58,128,0.328,143.903,31.055
+val+nea+nea2,optical flow,0,5 primary areas,Heavy,36.23,19,5,0.263,0.118,0.488,0.0,2.632,10.0,10,0.276,24,0.583,143.903,31.055
+val+nea+nea2,optical flow,0,All 13 areas,Moderate,36.23,243,99,0.407,0.348,0.47,0.0,3.374,8.283,46,1.27,250,0.368,328.524,65.81
+val+nea+nea2,optical flow,0,All 13 areas,Heavy,36.23,42,9,0.214,0.117,0.359,0.0,2.143,10.0,15,0.414,38,0.526,328.524,65.81
+val,nea_facl_short raw,1,Airport circle,Moderate,14.55,8,6,0.75,0.409,0.929,10.0,8.75,11.667,6,0.412,21,0.333,23.576,0.962
+val,nea_facl_short raw,1,Airport circle,Heavy,14.55,0,0,,,,,,,2,0.137,4,1.0,23.576,0.962
+val,nea_facl_short raw,1,5 primary areas,Moderate,14.55,49,39,0.796,0.664,0.885,10.0,8.367,10.513,33,2.268,134,0.41,162.627,8.729
+val,nea_facl_short raw,1,5 primary areas,Heavy,14.55,10,6,0.6,0.313,0.832,5.0,5.5,9.167,9,0.619,25,0.6,162.627,8.729
+val,nea_facl_short raw,1,All 13 areas,Moderate,14.55,119,91,0.765,0.681,0.832,5.0,7.479,9.78,82,5.636,315,0.467,388.766,20.208
+val,nea_facl_short raw,1,All 13 areas,Heavy,14.55,22,12,0.545,0.347,0.731,5.0,4.091,7.5,25,1.718,62,0.726,388.766,20.208
+val+nea+nea2,nea_facl_short raw,1,Airport circle,Moderate,36.23,19,13,0.684,0.46,0.846,5.0,6.842,10.0,14,0.386,45,0.422,21.587,1.187
+val+nea+nea2,nea_facl_short raw,1,Airport circle,Heavy,36.23,2,1,0.5,0.095,0.905,5.0,5.0,10.0,3,0.083,7,0.714,21.587,1.187
+val+nea+nea2,nea_facl_short raw,1,5 primary areas,Moderate,36.23,105,78,0.743,0.652,0.817,10.0,7.667,10.321,74,2.043,282,0.454,141.943,8.281
+val+nea+nea2,nea_facl_short raw,1,5 primary areas,Heavy,36.23,19,11,0.579,0.363,0.769,5.0,4.474,7.727,14,0.386,38,0.579,141.943,8.281
+val+nea+nea2,nea_facl_short raw,1,All 13 areas,Moderate,36.23,243,186,0.765,0.708,0.814,5.0,7.551,9.866,187,5.162,688,0.497,339.51,19.02
+val+nea+nea2,nea_facl_short raw,1,All 13 areas,Heavy,36.23,42,25,0.595,0.445,0.73,5.0,4.643,7.8,39,1.077,104,0.625,339.51,19.02
+val,optical flow,1,Airport circle,Moderate,14.55,8,6,0.75,0.409,0.929,5.0,6.875,9.167,7,0.481,19,0.526,22.408,0.412
+val,optical flow,1,Airport circle,Heavy,14.55,0,0,,,,,,,1,0.069,4,1.0,22.408,0.412
+val,optical flow,1,5 primary areas,Moderate,14.55,49,29,0.592,0.452,0.718,5.0,5.714,9.655,32,2.2,106,0.509,145.581,5.568
+val,optical flow,1,5 primary areas,Heavy,14.55,10,5,0.5,0.237,0.763,2.5,5.5,11.0,14,0.962,36,0.694,145.581,5.568
+val,optical flow,1,All 13 areas,Moderate,14.55,119,63,0.529,0.44,0.617,5.0,4.916,9.286,82,5.636,252,0.571,331.441,11.479
+val,optical flow,1,All 13 areas,Heavy,14.55,22,5,0.227,0.101,0.434,0.0,2.5,11.0,24,1.65,50,0.78,331.441,11.479
+val+nea+nea2,optical flow,1,Airport circle,Moderate,36.23,19,12,0.632,0.41,0.809,5.0,4.737,7.5,8,0.221,27,0.407,19.268,0.414
+val+nea+nea2,optical flow,1,Airport circle,Heavy,36.23,2,0,0.0,0.0,0.658,0.0,0.0,,1,0.028,4,1.0,19.268,0.414
+val+nea+nea2,optical flow,1,5 primary areas,Moderate,36.23,105,57,0.543,0.448,0.635,5.0,4.952,9.123,64,1.767,201,0.522,119.087,4.858
+val+nea+nea2,optical flow,1,5 primary areas,Heavy,36.23,19,5,0.263,0.118,0.488,0.0,2.895,11.0,16,0.442,40,0.725,119.087,4.858
+val+nea+nea2,optical flow,1,All 13 areas,Moderate,36.23,243,110,0.453,0.391,0.516,0.0,3.909,8.636,149,4.113,415,0.578,274.833,10.462
+val+nea+nea2,optical flow,1,All 13 areas,Heavy,36.23,42,9,0.214,0.117,0.359,0.0,2.262,10.556,30,0.828,67,0.716,274.833,10.462
+nea+nea2,nea_facl_short raw,0,Airport circle,Moderate,21.68,11,7,0.636,0.354,0.848,5.0,5.455,8.571,4,0.185,15,0.267,23.296,4.705
+nea+nea2,nea_facl_short raw,0,Airport circle,Heavy,21.68,2,1,0.5,0.095,0.905,5.0,5.0,10.0,0,0.0,2,0.0,23.296,4.705
+nea+nea2,nea_facl_short raw,0,5 primary areas,Moderate,21.68,56,36,0.643,0.512,0.755,5.0,6.25,9.722,25,1.153,104,0.327,156.156,45.117
+nea+nea2,nea_facl_short raw,0,5 primary areas,Heavy,21.68,9,5,0.556,0.267,0.811,5.0,3.333,6.0,1,0.046,8,0.25,156.156,45.117
+nea+nea2,nea_facl_short raw,0,All 13 areas,Moderate,21.68,124,87,0.702,0.616,0.775,5.0,6.694,9.54,63,2.906,259,0.386,376.25,102.597
+nea+nea2,nea_facl_short raw,0,All 13 areas,Heavy,21.68,20,13,0.65,0.433,0.819,5.0,5.25,8.077,5,0.231,29,0.241,376.25,102.597
+nea,nea_facl_short raw,0,Airport circle,Moderate,14.11,6,2,0.333,0.097,0.7,0.0,2.5,7.5,4,0.283,7,0.571,24.868,5.101
+nea,nea_facl_short raw,0,Airport circle,Heavy,14.11,1,0,0.0,0.0,0.793,0.0,0.0,,0,0.0,0,,24.868,5.101
+nea,nea_facl_short raw,0,5 primary areas,Moderate,14.11,37,24,0.649,0.488,0.782,5.0,6.351,9.792,22,1.559,78,0.397,184.348,53.703
+nea,nea_facl_short raw,0,5 primary areas,Heavy,14.11,6,4,0.667,0.3,0.903,5.0,3.333,5.0,1,0.071,6,0.333,184.348,53.703
+nea,nea_facl_short raw,0,All 13 areas,Moderate,14.11,82,61,0.744,0.64,0.826,5.0,7.195,9.672,49,3.472,188,0.415,449.748,124.41
+nea,nea_facl_short raw,0,All 13 areas,Heavy,14.11,15,10,0.667,0.417,0.848,5.0,5.667,8.5,4,0.283,23,0.217,449.748,124.41
+nea+nea2,nea_facl_short + cuts,0,Airport circle,Moderate,21.68,11,8,0.727,0.434,0.903,5.0,6.818,9.375,6,0.277,19,0.316,23.712,4.798
+nea+nea2,nea_facl_short + cuts,0,Airport circle,Heavy,21.68,2,1,0.5,0.095,0.905,5.0,5.0,10.0,1,0.046,3,0.333,23.712,4.798
+nea+nea2,nea_facl_short + cuts,0,5 primary areas,Moderate,21.68,56,40,0.714,0.585,0.816,5.0,7.143,10.0,34,1.568,124,0.363,158.324,45.716
+nea+nea2,nea_facl_short + cuts,0,5 primary areas,Heavy,21.68,9,5,0.556,0.267,0.811,5.0,3.889,7.0,9,0.415,18,0.611,158.324,45.716
+nea+nea2,nea_facl_short + cuts,0,All 13 areas,Moderate,21.68,124,96,0.774,0.693,0.839,10.0,7.621,9.844,87,4.013,322,0.429,381.555,103.243
+nea+nea2,nea_facl_short + cuts,0,All 13 areas,Heavy,21.68,20,14,0.7,0.481,0.855,5.0,7.0,10.0,27,1.246,69,0.58,381.555,103.243
+nea,nea_facl_short + cuts,0,Airport circle,Moderate,14.11,6,3,0.5,0.188,0.812,2.5,5.0,10.0,5,0.354,10,0.5,25.364,5.243
+nea,nea_facl_short + cuts,0,Airport circle,Heavy,14.11,1,0,0.0,0.0,0.793,0.0,0.0,,1,0.071,1,1.0,25.364,5.243
+nea,nea_facl_short + cuts,0,5 primary areas,Moderate,14.11,37,27,0.73,0.57,0.846,5.0,7.432,10.185,29,2.055,94,0.426,187.041,54.483
+nea,nea_facl_short + cuts,0,5 primary areas,Heavy,14.11,6,4,0.667,0.3,0.903,5.0,4.167,6.25,6,0.425,13,0.615,187.041,54.483
+nea,nea_facl_short + cuts,0,All 13 areas,Moderate,14.11,82,67,0.817,0.72,0.886,10.0,8.354,10.224,67,4.747,238,0.458,456.266,125.119
+nea,nea_facl_short + cuts,0,All 13 areas,Heavy,14.11,15,11,0.733,0.48,0.891,5.0,8.0,10.909,22,1.559,55,0.545,456.266,125.119
+nea+nea2,optical flow,0,Airport circle,Moderate,21.68,11,6,0.545,0.28,0.787,5.0,3.182,5.833,0,0.0,6,0.0,17.668,1.476
+nea+nea2,optical flow,0,Airport circle,Heavy,21.68,2,0,0.0,0.0,0.658,0.0,0.0,,0,0.0,0,,17.668,1.476
+nea+nea2,optical flow,0,5 primary areas,Moderate,21.68,56,26,0.464,0.34,0.593,0.0,3.661,7.885,9,0.415,58,0.345,124.279,28.094
+nea+nea2,optical flow,0,5 primary areas,Heavy,21.68,9,0,0.0,0.0,0.299,0.0,0.0,,2,0.092,2,1.0,124.279,28.094
+nea+nea2,optical flow,0,All 13 areas,Moderate,21.68,124,44,0.355,0.276,0.442,0.0,2.621,7.386,15,0.692,90,0.333,285.186,58.31
+nea+nea2,optical flow,0,All 13 areas,Heavy,21.68,20,4,0.2,0.081,0.416,0.0,2.0,10.0,4,0.185,12,0.333,285.186,58.31
+nea,optical flow,0,Airport circle,Moderate,14.11,6,3,0.5,0.188,0.812,2.5,2.5,5.0,0,0.0,3,0.0,18.066,1.559
+nea,optical flow,0,Airport circle,Heavy,14.11,1,0,0.0,0.0,0.793,0.0,0.0,,0,0.0,0,,18.066,1.559
+nea,optical flow,0,5 primary areas,Moderate,14.11,37,18,0.486,0.334,0.641,0.0,3.514,7.222,7,0.496,41,0.39,152.679,36.133
+nea,optical flow,0,5 primary areas,Heavy,14.11,6,0,0.0,0.0,0.39,0.0,0.0,,2,0.142,2,1.0,152.679,36.133
+nea,optical flow,0,All 13 areas,Moderate,14.11,82,31,0.378,0.281,0.486,0.0,2.622,6.935,10,0.708,60,0.333,350.701,74.533
+nea,optical flow,0,All 13 areas,Heavy,14.11,15,4,0.267,0.109,0.52,0.0,2.667,10.0,4,0.283,12,0.333,350.701,74.533
+nea+nea2,nea_facl_short raw,1,Airport circle,Moderate,21.68,11,7,0.636,0.354,0.848,5.0,5.455,8.571,8,0.369,24,0.5,20.252,1.338
+nea+nea2,nea_facl_short raw,1,Airport circle,Heavy,21.68,2,1,0.5,0.095,0.905,5.0,5.0,10.0,1,0.046,3,0.333,20.252,1.338
+nea+nea2,nea_facl_short raw,1,5 primary areas,Moderate,21.68,56,39,0.696,0.567,0.801,5.0,7.054,10.128,41,1.891,148,0.493,128.062,7.981
+nea+nea2,nea_facl_short raw,1,5 primary areas,Heavy,21.68,9,5,0.556,0.267,0.811,5.0,3.333,6.0,5,0.231,13,0.538,128.062,7.981
+nea+nea2,nea_facl_short raw,1,All 13 areas,Moderate,21.68,124,95,0.766,0.684,0.832,5.0,7.621,9.947,105,4.844,373,0.523,306.453,18.222
+nea+nea2,nea_facl_short raw,1,All 13 areas,Heavy,21.68,20,13,0.65,0.433,0.819,5.0,5.25,8.077,14,0.646,42,0.476,306.453,18.222
+nea,nea_facl_short raw,1,Airport circle,Moderate,14.11,6,2,0.333,0.097,0.7,0.0,2.5,7.5,6,0.425,13,0.769,21.184,1.771
+nea,nea_facl_short raw,1,Airport circle,Heavy,14.11,1,0,0.0,0.0,0.793,0.0,0.0,,1,0.071,1,1.0,21.184,1.771
+nea,nea_facl_short raw,1,5 primary areas,Moderate,14.11,37,26,0.703,0.542,0.825,5.0,7.162,10.192,31,2.196,111,0.55,146.657,10.344
+nea,nea_facl_short raw,1,5 primary areas,Heavy,14.11,6,4,0.667,0.3,0.903,5.0,3.333,5.0,5,0.354,11,0.636,146.657,10.344
+nea,nea_facl_short raw,1,All 13 areas,Moderate,14.11,82,65,0.793,0.693,0.866,10.0,7.988,10.077,75,5.314,270,0.544,359.203,23.097
+nea,nea_facl_short raw,1,All 13 areas,Heavy,14.11,15,10,0.667,0.417,0.848,5.0,5.667,8.5,12,0.85,34,0.471,359.203,23.097
+nea+nea2,nea_facl_short + cuts,1,Airport circle,Moderate,21.68,11,8,0.727,0.434,0.903,10.0,7.727,10.625,9,0.415,30,0.467,20.575,1.338
+nea+nea2,nea_facl_short + cuts,1,Airport circle,Heavy,21.68,2,1,0.5,0.095,0.905,5.0,5.0,10.0,2,0.092,5,0.6,20.575,1.338
+nea+nea2,nea_facl_short + cuts,1,5 primary areas,Moderate,21.68,56,43,0.768,0.642,0.859,10.0,8.125,10.581,46,2.122,176,0.511,129.861,7.935
+nea+nea2,nea_facl_short + cuts,1,5 primary areas,Heavy,21.68,9,5,0.556,0.267,0.811,5.0,3.889,7.0,13,0.6,31,0.774,129.861,7.935
+nea+nea2,nea_facl_short + cuts,1,All 13 areas,Moderate,21.68,124,103,0.831,0.755,0.886,10.0,8.589,10.34,124,5.72,453,0.552,312.081,18.36
+nea+nea2,nea_facl_short + cuts,1,All 13 areas,Heavy,21.68,20,14,0.7,0.481,0.855,5.0,7.0,10.0,35,1.615,104,0.721,312.081,18.36
+nea,nea_facl_short + cuts,1,Airport circle,Moderate,14.11,6,3,0.5,0.188,0.812,2.5,5.0,10.0,7,0.496,18,0.667,21.538,1.771
+nea,nea_facl_short + cuts,1,Airport circle,Heavy,14.11,1,0,0.0,0.0,0.793,0.0,0.0,,2,0.142,3,1.0,21.538,1.771
+nea,nea_facl_short + cuts,1,5 primary areas,Moderate,14.11,37,29,0.784,0.628,0.886,10.0,8.243,10.517,36,2.551,135,0.57,148.782,10.273
+nea,nea_facl_short + cuts,1,5 primary areas,Heavy,14.11,6,4,0.667,0.3,0.903,5.0,4.167,6.25,10,0.708,23,0.783,148.782,10.273
+nea,nea_facl_short + cuts,1,All 13 areas,Moderate,14.11,82,70,0.854,0.761,0.914,10.0,9.085,10.643,91,6.447,335,0.576,365.863,23.238
+nea,nea_facl_short + cuts,1,All 13 areas,Heavy,14.11,15,11,0.733,0.48,0.891,5.0,8.0,10.909,29,2.055,84,0.702,365.863,23.238
+nea+nea2,optical flow,1,Airport circle,Moderate,21.68,11,6,0.545,0.28,0.787,5.0,3.182,5.833,1,0.046,8,0.125,17.161,0.415
+nea+nea2,optical flow,1,Airport circle,Heavy,21.68,2,0,0.0,0.0,0.658,0.0,0.0,,0,0.0,0,,17.161,0.415
+nea+nea2,optical flow,1,5 primary areas,Moderate,21.68,56,28,0.5,0.373,0.627,2.5,4.286,8.571,32,1.476,95,0.537,101.305,4.383
+nea+nea2,optical flow,1,5 primary areas,Heavy,21.68,9,0,0.0,0.0,0.299,0.0,0.0,,2,0.092,4,1.0,101.305,4.383
+nea+nea2,optical flow,1,All 13 areas,Moderate,21.68,124,47,0.379,0.298,0.467,0.0,2.944,7.766,67,3.091,163,0.589,236.84,9.78
+nea+nea2,optical flow,1,All 13 areas,Heavy,21.68,20,4,0.2,0.081,0.416,0.0,2.0,10.0,6,0.277,17,0.529,236.84,9.78
+nea,optical flow,1,Airport circle,Moderate,14.11,6,3,0.5,0.188,0.812,2.5,2.5,5.0,0,0.0,3,0.0,17.641,0.567
+nea,optical flow,1,Airport circle,Heavy,14.11,1,0,0.0,0.0,0.793,0.0,0.0,,0,0.0,0,,17.641,0.567
+nea,optical flow,1,5 primary areas,Moderate,14.11,37,20,0.541,0.384,0.69,5.0,4.459,8.25,21,1.488,66,0.561,121.08,6.093
+nea,optical flow,1,5 primary areas,Heavy,14.11,6,0,0.0,0.0,0.39,0.0,0.0,,2,0.142,4,1.0,121.08,6.093
+nea,optical flow,1,All 13 areas,Moderate,14.11,82,33,0.402,0.303,0.511,0.0,3.049,7.576,46,3.259,110,0.6,287.008,13.461
+nea,optical flow,1,All 13 areas,Heavy,14.11,15,4,0.267,0.109,0.52,0.0,2.667,10.0,6,0.425,17,0.529,287.008,13.461
+nea2,nea_facl_short raw,0,Airport circle,Moderate,7.56,5,5,1.0,0.566,1.0,10.0,9.0,9.0,0,0.0,8,0.0,20.364,3.967
+nea2,nea_facl_short raw,0,Airport circle,Heavy,7.56,1,1,1.0,0.207,1.0,10.0,10.0,10.0,0,0.0,2,0.0,20.364,3.967
+nea2,nea_facl_short raw,0,5 primary areas,Moderate,7.56,19,12,0.632,0.41,0.809,5.0,6.053,9.583,3,0.397,26,0.115,103.537,29.091
+nea2,nea_facl_short raw,0,5 primary areas,Heavy,7.56,3,1,0.333,0.061,0.792,0.0,3.333,10.0,0,0.0,2,0.0,103.537,29.091
+nea2,nea_facl_short raw,0,All 13 areas,Moderate,7.56,42,26,0.619,0.468,0.75,5.0,5.714,9.231,14,1.851,71,0.31,239.074,61.884
+nea2,nea_facl_short raw,0,All 13 areas,Heavy,7.56,5,3,0.6,0.231,0.882,5.0,4.0,6.667,1,0.132,6,0.333,239.074,61.884
+nea2,nea_facl_short + cuts,0,Airport circle,Moderate,7.56,5,5,1.0,0.566,1.0,10.0,9.0,9.0,1,0.132,9,0.111,20.628,3.967
+nea2,nea_facl_short + cuts,0,Airport circle,Heavy,7.56,1,1,1.0,0.207,1.0,10.0,10.0,10.0,0,0.0,2,0.0,20.628,3.967
+nea2,nea_facl_short + cuts,0,5 primary areas,Moderate,7.56,19,13,0.684,0.46,0.846,5.0,6.579,9.615,5,0.661,30,0.167,104.727,29.355
+nea2,nea_facl_short + cuts,0,5 primary areas,Heavy,7.56,3,1,0.333,0.061,0.792,0.0,3.333,10.0,3,0.397,5,0.6,104.727,29.355
+nea2,nea_facl_short + cuts,0,All 13 areas,Moderate,7.56,42,29,0.69,0.54,0.809,5.0,6.19,8.966,20,2.645,84,0.345,242.116,62.413
+nea2,nea_facl_short + cuts,0,All 13 areas,Heavy,7.56,5,3,0.6,0.231,0.882,5.0,4.0,6.667,5,0.661,14,0.714,242.116,62.413
+nea2,optical flow,0,Airport circle,Moderate,7.56,5,3,0.6,0.231,0.882,5.0,4.0,6.667,0,0.0,3,0.0,16.926,1.322
+nea2,optical flow,0,Airport circle,Heavy,7.56,1,0,0.0,0.0,0.793,0.0,0.0,,0,0.0,0,,16.926,1.322
+nea2,optical flow,0,5 primary areas,Moderate,7.56,19,8,0.421,0.231,0.637,0.0,3.947,9.375,2,0.264,17,0.235,71.273,13.091
+nea2,optical flow,0,5 primary areas,Heavy,7.56,3,0,0.0,0.0,0.562,0.0,0.0,,0,0.0,0,,71.273,13.091
+nea2,optical flow,0,All 13 areas,Moderate,7.56,42,13,0.31,0.191,0.46,0.0,2.619,8.462,5,0.661,30,0.333,162.909,28.033
+nea2,optical flow,0,All 13 areas,Heavy,7.56,5,0,0.0,0.0,0.434,0.0,0.0,,0,0.0,0,,162.909,28.033
+nea2,nea_facl_short raw,1,Airport circle,Moderate,7.56,5,5,1.0,0.566,1.0,10.0,9.0,9.0,2,0.264,11,0.182,18.512,0.529
+nea2,nea_facl_short raw,1,Airport circle,Heavy,7.56,1,1,1.0,0.207,1.0,10.0,10.0,10.0,0,0.0,2,0.0,18.512,0.529
+nea2,nea_facl_short raw,1,5 primary areas,Moderate,7.56,19,13,0.684,0.46,0.846,5.0,6.842,10.0,10,1.322,37,0.324,93.355,3.57
+nea2,nea_facl_short raw,1,5 primary areas,Heavy,7.56,3,1,0.333,0.061,0.792,0.0,3.333,10.0,0,0.0,2,0.0,93.355,3.57
+nea2,nea_facl_short raw,1,All 13 areas,Moderate,7.56,42,30,0.714,0.564,0.828,5.0,6.905,9.667,30,3.967,103,0.466,208.0,9.124
+nea2,nea_facl_short raw,1,All 13 areas,Heavy,7.56,5,3,0.6,0.231,0.882,5.0,4.0,6.667,2,0.264,8,0.5,208.0,9.124
+nea2,nea_facl_short + cuts,1,Airport circle,Moderate,7.56,5,5,1.0,0.566,1.0,10.0,11.0,11.0,2,0.264,12,0.167,18.777,0.529
+nea2,nea_facl_short + cuts,1,Airport circle,Heavy,7.56,1,1,1.0,0.207,1.0,10.0,10.0,10.0,0,0.0,2,0.0,18.777,0.529
+nea2,nea_facl_short + cuts,1,5 primary areas,Moderate,7.56,19,14,0.737,0.512,0.882,10.0,7.895,10.714,10,1.322,41,0.317,94.545,3.57
+nea2,nea_facl_short + cuts,1,5 primary areas,Heavy,7.56,3,1,0.333,0.061,0.792,0.0,3.333,10.0,3,0.397,8,0.75,94.545,3.57
+nea2,nea_facl_short + cuts,1,All 13 areas,Moderate,7.56,42,33,0.786,0.641,0.883,5.0,7.619,9.697,33,4.364,118,0.483,211.702,9.256
+nea2,nea_facl_short + cuts,1,All 13 areas,Heavy,7.56,5,3,0.6,0.231,0.882,5.0,4.0,6.667,6,0.793,20,0.8,211.702,9.256
+nea2,optical flow,1,Airport circle,Moderate,7.56,5,3,0.6,0.231,0.882,5.0,4.0,6.667,1,0.132,5,0.2,16.264,0.132
+nea2,optical flow,1,Airport circle,Heavy,7.56,1,0,0.0,0.0,0.793,0.0,0.0,,0,0.0,0,,16.264,0.132
+nea2,optical flow,1,5 primary areas,Moderate,7.56,19,8,0.421,0.231,0.637,0.0,3.947,9.375,11,1.455,29,0.483,64.397,1.19
+nea2,optical flow,1,5 primary areas,Heavy,7.56,3,0,0.0,0.0,0.562,0.0,0.0,,0,0.0,0,,64.397,1.19
+nea2,optical flow,1,All 13 areas,Moderate,7.56,42,14,0.333,0.21,0.484,0.0,2.738,8.214,21,2.777,53,0.566,143.207,2.909
+nea2,optical flow,1,All 13 areas,Heavy,7.56,5,0,0.0,0.0,0.434,0.0,0.0,,0,0.0,0,,143.207,2.909

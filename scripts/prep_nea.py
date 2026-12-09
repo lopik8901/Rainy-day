@@ -2,6 +2,7 @@
 
   python scripts/prep_nea.py            the 70 km frames and the sample index (below)
   python scripts/prep_nea.py crops      extra training patches cut from the 240 km frames (see crops())
+  python scripts/prep_nea.py crops all  every rainy patch instead of 3,000, to crops240_all.npy (about 6 GB; crops240.npy is untouched)
 
 Reads the collector's archive (read-only) and writes proc/nea/frames.npy, uint8 [slots, 96, 96], one slot per
 5 minutes from the first frame; proc/nea/meta.npz (valid[slots], first timestamp); proc/nea/index.csv.
@@ -68,7 +69,7 @@ def levels(path, lut):
     return out, unknown
 
 
-def crops(n_storm=2400, n_quiet=600):
+def crops(n_storm=2400, n_quiet=600, name="crops240"):
     """More training examples from the same months: 96 x 96 patches cut from the 240 km frames (1 km per pixel).
 
     Each 480 x 480 frame is split into a 5 x 5 grid of tiles, so storms anywhere within 240 km of Singapore
@@ -76,7 +77,7 @@ def crops(n_storm=2400, n_quiet=600):
     training period only (before 1 Nov 2026). A tile is 'rainy' if some frame has echo on at least 5% of it and
     'storm' if some target frame has at least 0.5% of it at Moderate or more (level 17). Storm tiles are
     favoured: n_storm of them and n_quiet other rainy tiles are drawn at random (fixed seed).
-    Writes proc/nea/crops240.npy, uint8 [n, 25, 96, 96] on the same level x 255/33 scale, and crops240.csv.
+    Writes proc/nea/<name>.npy, uint8 [n, 25, 96, 96] on the same level x 255/33 scale, and <name>.csv.
     """
     lut = legend()
     files = [p for p in sorted((SRC / "240km" / "png").rglob("*.png")) if p.name.split("_")[1][:8] < SPLITS[0][1].replace("-", "")]
@@ -114,17 +115,20 @@ def crops(n_storm=2400, n_quiet=600):
     want = {}
     for m in chosen:
         want.setdefault(m[0], []).append(m)
-    out, rows = [], []
+    # written patch by patch straight to the file: every rainy patch together is about 6 GB, more than fits in memory
+    out = np.lib.format.open_memmap(OUT / f"{name}.npy", "w+", np.uint8, (len(chosen), SEQ, 96, 96))
+    rows, hits = [], np.zeros(3)
     for s, w in windows(False):
         for _, ty, tx, storm in want.get(s, []):
-            out.append(np.rint((w * keep)[:, ty * 96:(ty + 1) * 96, tx * 96:(tx + 1) * 96] * SCALE).astype(np.uint8))
+            a = out[len(rows)] = np.rint((w * keep)[:, ty * 96:(ty + 1) * 96, tx * 96:(tx + 1) * 96] * SCALE).astype(np.uint8)
+            hits += [(a[13:] >= t).sum() for t in (8, 131, 201)]
             rows.append([str(times[0] + dt.timedelta(minutes=5 * s)), ty, tx, int(storm)])
-    np.save(OUT / "crops240.npy", np.stack(out))
-    with open(OUT / "crops240.csv", "w", newline="") as f:
+    assert len(rows) == len(out)
+    out.flush()
+    with open(OUT / f"{name}.csv", "w", newline="") as f:
         csv.writer(f).writerows([["time", "tile_row", "tile_col", "storm"], *rows])
-    a = np.stack(out)[:, 13:]
-    print(f"saved {len(out)} patches ({sum(r[3] for r in rows)} storm); share of target cells at or above 8 / 131 / 201:",
-          [round(float((a >= t).mean()), 4) for t in (8, 131, 201)])
+    print(f"saved {len(rows)} patches ({sum(r[3] for r in rows)} storm); share of target cells at or above 8 / 131 / 201:",
+          [round(float(h / out[:, 13:].size), 4) for h in hits])
 
 
 if __name__ == "__main__":
@@ -137,6 +141,9 @@ if __name__ == "__main__":
     (OUT / "selfcheck.png").unlink()
     if sys.argv[1:] == ["crops"]:
         crops()
+        raise SystemExit
+    if sys.argv[1:] == ["crops", "all"]:
+        crops(10 ** 9, 10 ** 9, "crops240_all")  # more than exist, so every rainy patch is kept
         raise SystemExit
     files = sorted((SRC / "70km" / "png").rglob("*.png"))
     times = [dt.datetime.strptime(p.name[5:20], "%Y%m%dT%H%M%S") for p in files]

@@ -157,6 +157,8 @@ def simvp_forecaster(ds):
 
 def main(ds, limit=None, simvp=(), blend=None, tag=None):
     c = CFG[ds]
+    # a deploy model was trained on the first NEA test period, so only the second one can judge it
+    assert ds == "nea2" or not any("deploy" in name.split("_") for name in simvp), "score deploy models on nea2 only"
     home = ds.rstrip("2")  # nea2 is NEA data, so a model trained on nea is not zero-shot there
     label = lambda name: "simvp" if name == ds else f"simvp_{name}" if name.startswith(home) else f"simvp_{name}_zero_shot"
     models = {label(name): simvp_forecaster(name) for name in simvp}

@@ -12,6 +12,8 @@
 #     layer dependencies are removed.
 #   - timm's DropPath and trunc_normal_ are replaced by a local DropPath and torch.nn.init.trunc_normal_.
 #   - Unused arguments (**kwargs, input_resolution, layer_i, attn_shortcut options) are dropped.
+#   - out_ch: the readout may give a different number of channels per frame than the input has
+#     (train.py's prob option). Left at None the model is the original, so older checkpoints load as before.
 # Layer structure, initialisation and default hyper-parameters are otherwise unchanged.
 import math
 
@@ -216,14 +218,14 @@ class Decoder(nn.Module):
 
 
 class SimVP_Model(nn.Module):
-    """SimVP: input [B, T, C, H, W] -> output of the same shape (T predicted frames)."""
+    """SimVP: input [B, T, C, H, W] -> output of the same shape (T predicted frames), or with out_ch channels."""
 
     def __init__(self, in_shape, hid_S=16, hid_T=256, N_S=4, N_T=4, mlp_ratio=8.0, drop=0.0, drop_path=0.0,
-                 spatio_kernel_enc=3, spatio_kernel_dec=3):
+                 spatio_kernel_enc=3, spatio_kernel_dec=3, out_ch=None):
         super().__init__()
         T, C, H, W = in_shape
         self.enc = Encoder(C, hid_S, N_S, spatio_kernel_enc)
-        self.dec = Decoder(hid_S, C, N_S, spatio_kernel_dec)
+        self.dec = Decoder(hid_S, out_ch or C, N_S, spatio_kernel_dec)
         self.hid = MidMetaNet(T * hid_S, hid_T, N_T, mlp_ratio=mlp_ratio, drop=drop, drop_path=drop_path)
 
     def forward(self, x_raw):
@@ -231,4 +233,4 @@ class SimVP_Model(nn.Module):
         embed, skip = self.enc(x_raw.view(B * T, C, H, W))
         _, C_, H_, W_ = embed.shape
         hid = self.hid(embed.view(B, T, C_, H_, W_)).reshape(B * T, C_, H_, W_)
-        return self.dec(hid, skip).reshape(B, T, C, H, W)
+        return self.dec(hid, skip).reshape(B, T, -1, H, W)

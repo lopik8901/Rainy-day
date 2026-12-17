@@ -1,0 +1,12 @@
+# Install a GPU-compatible PyTorch build separately for your GPU/OS.
+numpy>=2.0
+torch>=2.2
+timm==1.0.32
+safetensors>=0.4
+scipy>=1.12
+matplotlib>=3.8
+netCDF4>=1.6
+h5py>=3.10
+cdsapi>=0.7.7
+# Install onnxruntime-gpu OR your provider-specific ONNX Runtime separately.
+# Existing Rainy-day evaluation also needs its original requirements (pysteps).

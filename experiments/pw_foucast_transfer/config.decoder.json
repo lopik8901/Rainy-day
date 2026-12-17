@@ -1,0 +1,37 @@
+{
+  "rainy_repo": "../..",
+  "nea_root": "~/rainy-day-data/proc/nea",
+  "work_root": "~/pw-foucast-nea-data",
+  "pretrained": "~/pw-foucast-reproduction/model.safetensors",
+  "manifest": "outputs/manifest.csv",
+  "loss_leads_min": [
+    10
+  ],
+  "evaluation_leads_min": [
+    10
+  ],
+  "require_full_context": false,
+  "bbox": [
+    103.342685,
+    1.97854,
+    104.602315,
+    0.719515
+  ],
+  "initialization_interval_hours": 6,
+  "initialization_lag_hours": 0,
+  "pangu_model": "~/pw-foucast-nea-data/pangu_weather_1.onnx",
+  "onnx_provider": "CUDAExecutionProvider",
+  "batch_size": 2,
+  "epochs": 10,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.0001,
+  "patience": 3,
+  "spectral_weight": 0.57,
+  "seed": 1,
+  "workers": 0,
+  "torch_threads": 6,
+  "trainable": "decoder",
+  "guidance": "valid",
+  "training_stage": "matching",
+  "selection": "val_csi"
+}

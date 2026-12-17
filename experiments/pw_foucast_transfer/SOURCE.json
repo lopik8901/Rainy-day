@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/Onemissed/PW-FouCast",
+  "commit": "8205b3fceae6c8daf6626048e1016ff3098b04d6",
+  "official_model_sha256": "05b2d57318a8a84c75a74352ca8685a62605257ac2e40d3bcde94dae4615c06d",
+  "checkpoint_sha256": "b50bb14b3aa4b4e12690259a8e23ffb113da7dc0f5230400918a32b14ece911a",
+  "normalization_source": "evaluation/scores_sevir.py",
+  "official_model_normalized_sha256": "37f59ed9c836f530a550d05e6ebb09dc135383d64219d74c8ee1becb0fafb15f"
+}

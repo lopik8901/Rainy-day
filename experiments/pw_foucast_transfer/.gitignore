@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+outputs/
+*.pt
+*.safetensors
+*.onnx
+*.npy
+*.npz
+*.nc
